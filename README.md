@@ -1,0 +1,108 @@
+# Judgment Geometry
+
+An executable research pilot for studying how aesthetic judgments change under
+controlled interventions—and whether those response patterns transfer across
+artifacts, evaluators, contexts, and criteria.
+
+This project does **not** generate art and does not assign objects a universal
+"beauty score." It renders editorial layouts from explicit parameters, changes
+one or more declared factors, collects repeated pairwise judgments, and
+evaluates models on the pattern of judgment changes.
+
+## What is implemented
+
+- A deterministic editorial-layout renderer with structural, perceptual, and
+  contextual interventions.
+- A participant-facing forced-choice study with consent, progress, keyboard
+  controls, reliability trials, and de-identified export.
+- Intervention-defined benchmark splits for unseen artifacts, evaluators,
+  contexts, and compound shifts.
+- Pooled and evaluator-conditioned Bradley–Terry baselines.
+- Metrics for pairwise prediction, calibration, intervention response, and
+  directional alignment.
+- A synthetic evaluator benchmark so the full pipeline can be verified before
+  collecting human-subject data.
+- A dependency-free local pilot server that stores response payloads atomically.
+- A preregistration draft, data dictionary, analysis plan, ethics checklist,
+  and explicit novelty boundary.
+
+## Quick start
+
+Requirements: Python 3.11 or newer. The core pipeline has no third-party
+runtime dependencies.
+
+```bash
+make test
+make generate
+make demo
+make serve
+```
+
+Then open <http://127.0.0.1:8000/web/>.
+
+Generated trials are written to `data/trials.json`. Synthetic benchmark output
+is written to `results/synthetic_benchmark.json`. Pilot responses submitted to
+the local server are stored under `data/responses/`, which is intentionally
+ignored by Git.
+
+## Research object
+
+Let a renderer produce an artifact \(x = R_d(z,\theta)\), where \(d\) is the
+domain, \(z\) is fixed content, and \(\theta\) contains controllable design
+parameters. A symmetric pairwise intervention compares
+
+\[
+R_d(z,\theta+\delta v)
+\quad\text{with}\quad
+R_d(z,\theta-\delta v).
+\]
+
+Under a local random-utility model, the choices identify the direction—not a
+universal cardinal magnitude—of an evaluator's preference response around
+\(\theta\). Repeating this over interventions produces an empirical response
+signature. The benchmark asks whether that signature remains predictive for a
+new artifact, evaluator, context, criterion, or domain.
+
+## Repository map
+
+```text
+data/                         generated trial manifests and local responses
+docs/                         protocol, preregistration, ethics, and analysis
+results/                      generated benchmark reports
+scripts/                      trial generation, benchmark, and pilot server
+src/judgment_geometry/        core renderer, models, splits, and metrics
+tests/                        dependency-free automated tests
+web/                          participant-facing study
+```
+
+## Human-subjects boundary
+
+The synthetic benchmark and local interface are software artifacts, not an
+approved human-subject study. Before recruiting participants:
+
+1. obtain the applicable IRB or ethics determination;
+2. replace the draft consent language with approved language;
+3. conduct a pilot-based power analysis;
+4. establish secure, institution-approved hosting and data retention;
+5. preregister outcomes, exclusions, and the intervention taxonomy.
+
+The included local server is for supervised pilot development. It is not
+hardened or approved for public deployment.
+
+## Defensible novelty claim
+
+Existing work separately studies cross-domain aesthetic preference,
+personalized scoring, expert–novice differences, contextual framing, and model
+bias. This project tests their intersection: item-matched controlled
+interventions, repeated within-person expert and novice judgments, direct model
+comparison, and prospective prediction under explicitly held-out shifts.
+
+The claim is about the operationalization and benchmark—not the invention of
+aesthetics, preference learning, invariance, or out-of-distribution learning.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Stimulus photography is not
+bundled; any future image assets must carry compatible licenses and documented
+provenance.
+

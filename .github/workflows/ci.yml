@@ -1,0 +1,28 @@
+name: reproducibility
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate deterministic trials
+        run: python scripts/generate_trials.py --seed 20260731 --evaluators 1 --trials 40 --output /tmp/trials.json
+      - name: Run synthetic benchmark
+        run: python scripts/run_synthetic_benchmark.py --seed 20260731 --output /tmp/benchmark.json
+      - name: Verify generated records
+        run: PYTHONPATH=src python -c "from judgment_geometry.io import read_trials; assert len(read_trials('/tmp/trials.json')) == 40" && python -m json.tool /tmp/benchmark.json >/dev/null
