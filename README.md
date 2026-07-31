@@ -1,114 +1,633 @@
 # Judgment Geometry
 
-**Controlled visual interventions for measuring how aesthetic judgment changes
-under artifact, evaluator, context, and criterion shift.**
+<p align="center">
+  <strong>COMPUTATIONAL AESTHETICS · DISCRETE GEOMETRY · HUMAN JUDGMENT</strong>
+</p>
 
-Judgment Geometry is an executable research pilot. It treats an aesthetic label
-as a conditional human response, not as a timeless property embedded in an
-image. The system renders matched editorial layouts, changes exactly one
-declared parameter, collects repeated pairwise choices, and is designed to test whether a
-model reproduces the *direction and structure* of those judgment changes under
-held-out conditions.
+<p align="center">
+  <em>A computational experiment in what rankings erase.</em>
+</p>
 
-This is not an image generator, a universal beauty scorer, or a claim that taste
-has been solved. It is a measurement and benchmarking system for a narrower
-question:
+<p align="center">
+  <img
+    src="docs/assets/01-score-vs-field.svg"
+    width="100%"
+    alt="A scalar aesthetic ranking contrasted with a closed field of style judgments"
+  />
+</p>
 
-> If the same artifact is changed in a controlled way, can we predict how a
-> particular person—under a particular question and presentation context—will
-> respond to that change?
+<p align="center"><sub>FIGURE 01 · A scalar order compresses artifacts; a judgment field preserves oriented relations.</sub></p>
 
-> **Current status:** the renderer, trial compiler, browser study, local response
-> server, normalization pipeline, synthetic benchmark, audits, and research
-> documentation are implemented. The checked-in human-study design remains
-> `analysis_ready: false`. No human findings are claimed, and recruitment must
-> not begin without the required ethics determination, power analysis, and
-> perceptibility pilot.
+<p align="center">
+  <strong>
+    <a href="#run-the-mathematical-proof-in-30-seconds">RUN THE LOOP</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="docs/mathematical-framework.md">READ THE MATH</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="docs/protocol.md">OPEN THE PROTOCOL</a>
+  </strong>
+</p>
 
-## New research layer: Does taste admit a potential?
+## Can taste be reduced to a number?
 
-The existing intervention benchmark asks how judgment changes along individual
-style directions. The added geometry layer asks a harder question:
+Computer science is very good at ranking images.
 
-> Can one scalar score reproduce a person's judgments around a closed loop of
-> controlled style changes?
-
-For two compatible renderer transformations \(T_i\) and \(T_j\), construct the
-complete four-state face
-
-\[
-x,\qquad T_ix,\qquad T_jx,\qquad T_iT_jx=T_jT_ix.
-\]
-
-For evaluator \(e\), criterion \(q\), and fixed context \(c\), attach oriented
-choice log-odds to each edge:
+It can predict which cover wins, which interface converts, which photograph is
+preferred, and which design looks more polished. Nearly every system makes the
+same quiet assumption:
 
 \[
-\omega_{e,q,c}(v,w)=\operatorname{logit}P_e(w\succ v\mid q,c).
+\boxed{
+\text{there exists one scalar }U(x)\text{ that explains the judgments}
+}
 \]
 
-If those judgments come from one endpoint score \(U\), every face must cancel:
+Judgment Geometry does not accept that assumption for free. It turns it into an
+experiment.
+
+The project renders the **same content** under controlled style transformations,
+asks people to judge the transitions, and measures whether those judgments can
+be integrated back into one consistent score.
+
+\[
+\boxed{
+\text{Does there exist }U:V\rightarrow\mathbb R
+\text{ such that }
+\omega(v,w)=U(w)-U(v)
+\text{ for every measured edge?}
+}
+\]
+
+If yes, taste is locally scoreable.
+
+If no, the choices contain reliable geometric structure that an aesthetic
+ranking must delete.
+
+| The object | The measurement | The test | The model target |
+|---|---|---|---|
+| Controlled style states | Repeated pairwise choices | Does every loop cancel? | Match the human 2-form |
+| Vertices and edges | Oriented choice log-odds | \(d\omega=0\) or \(d\omega\neq0\) | Right geometry, not only right winner |
+
+> **Research status**
+>
+> The renderer, browser pilot, response pipeline, shift benchmark, validated
+> style-square core, potential projection, circulation metrics, and synthetic
+> demonstration are implemented. The checked-in human manifest still contains
+> isolated edges, so it cannot yet support a human curvature result.
+> **No human finding is claimed.** Recruitment remains blocked on ethics review,
+> perceptibility validation, model-recovery simulation, power analysis, and a
+> face-complete manifest.
+
+## Act I · The score makes a promise
+
+Imagine one editorial cover.
+
+The photograph stays. The headline stays. The words stay. Only the formal
+decisions move: more margin, less density, wider whitespace, stronger hierarchy.
+
+A conventional aesthetic model looks at the resulting covers and gives each one
+a number. The numbers look neutral. They are not. They make a powerful promise:
+every local comparison among those covers can be explained by the same hidden
+order.
+
+The first act builds a space where that promise can be tested.
+
+### 01 · Begin with one design
+
+Fix the words, imagery, template, and content identity. Let only registered
+style controls move:
+
+\[
+x=R(b,\boldsymbol\theta,c),
+\qquad
+\boldsymbol\theta
+=
+(\theta_{\text{margin}},
+\theta_{\text{density}},
+\theta_{\text{type}},
+\ldots).
+\]
+
+Here:
+
+- \(b\) is the fixed content package;
+- \(\boldsymbol\theta\) is the vector of controllable style coordinates;
+- \(c\) is the fixed presentation context;
+- \(R\) is the deterministic renderer.
+
+The point is not to generate another image. The point is to create a measured
+neighborhood around the same artifact.
+
+> **Translation**
+>
+> Hold the idea still. Move the style.
+
+---
+
+### 02 · Make two style moves
+
+Choose two compatible transformations:
+
+\[
+T_i=\text{change margin},
+\qquad
+T_j=\text{change whitespace}.
+\]
+
+Apply each move alone and together:
+
+\[
+x,\qquad T_ix,\qquad T_jx,\qquad T_iT_jx.
+\]
+
+The two edit orders must reach the same registered terminal state:
+
+\[
+T_iT_jx=T_jT_ix.
+\]
+
+That equality creates a real square in the experimental object—not a metaphor,
+not a mood board, and not four unrelated images.
+
+<p align="center">
+  <img
+    src="docs/assets/02-style-loop.svg"
+    width="100%"
+    alt="Four controlled editorial layouts arranged as an oriented style-transformation square"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 02 · Two certified style moves generate four states and one closed experimental face.</sub></p>
+
+| Corner | Renderer state | Plain-language reading |
+|---|---|---|
+| \(x\) | Neither transformation | The starting design |
+| \(T_ix\) | Style move \(i\) only | Change one formal decision |
+| \(T_jx\) | Style move \(j\) only | Change the other decision |
+| \(T_iT_jx\) | Both moves | Combine them without changing content |
+
+The four states are vertices. A one-variable comparison is an edge. Their
+closed boundary is a **style face**.
+
+---
+
+## Act II · The loop tests the promise
+
+Four versions are not yet geometry. The geometry begins when the versions are
+connected by controlled comparisons.
+
+One person sees the edges at different moments in the study. The interface never
+announces a loop. It simply asks the same precise question each time. Only later
+does the analysis restore the orientation and discover whether the four answers
+close.
+
+### 03 · Put human judgment on the edges
+
+For evaluator \(e\), criterion \(q\), and fixed context \(c\), define the
+oriented judgment on an edge \(v\rightarrow w\):
+
+\[
+\boxed{
+\omega_{e,q,c}(v,w)
+=
+\operatorname{logit}
+P_e(w\succ v\mid q,c)
+}
+\]
+
+Reversing an edge reverses its sign:
+
+\[
+\omega(w,v)=-\omega(v,w).
+\]
+
+This object is a discrete 1-form, or 1-cochain. The phrase sounds abstract; the
+measurement is concrete.
+
+| Formal language | What is actually stored |
+|---|---|
+| Vertex | One renderer-complete version of the same content |
+| Oriented edge | One registered low-to-high style comparison |
+| \(\omega(v,w)\) | How strongly the head defeats the tail on the log-odds scale |
+| Stratum \(s=(e,q,c)\) | One person, one question, one context |
+
+One click is not an individual probability. The human experiment therefore
+needs repeats, side randomization, hierarchical estimation, and uncertainty
+propagation before \(\omega\) can be treated as measured.
+
+> **Translation**
+>
+> A style edit is not labeled “good” or “bad.” It receives a direction and a
+> strength for a specific person answering a specific question.
+
+---
+
+### 04 · Walk around the loop
+
+Orient the face
+
+\[
+x\rightarrow T_ix\rightarrow T_iT_jx\rightarrow T_jx\rightarrow x.
+\]
+
+Now sum the four measured edge effects with their boundary signs:
+
+\[
+\boxed{
+\begin{aligned}
+F_{ij,e,q,c}(x)
+=\;&
+\omega(x,T_ix)
++\omega(T_ix,T_iT_jx)\\
+&-\omega(T_jx,T_iT_jx)
+-\omega(x,T_jx).
+\end{aligned}
+}
+\]
+
+This is the face circulation, discrete curl, or judgment 2-form:
+
+\[
+F=d\omega.
+\]
+
+If one scalar utility explains every edge,
+
+\[
+\omega(v,w)=U(w)-U(v),
+\]
+
+then the loop telescopes:
 
 \[
 \begin{aligned}
-F_{ij}(x)
-=\;&\omega(x,T_ix)
-+\omega(T_ix,T_iT_jx)\\
-&-\omega(T_jx,T_iT_jx)
--\omega(x,T_jx)
-=0.
+\oint_{\partial f}\omega
+=\;&
+[U(T_ix)-U(x)]\\
+&+[U(T_iT_jx)-U(T_ix)]\\
+&-[U(T_iT_jx)-U(T_jx)]\\
+&-[U(T_jx)-U(x)]\\
+=\;&0.
 \end{aligned}
 \]
 
-A reliable nonzero \(F\) is a local **integrability defect**: no one-number
-Bradley–Terry ranking can represent all four choices on that style face. The
-public translation is **Can taste actually be scored?**
+The experiment therefore has two interpretable outcomes:
 
-This is an additive research layer. It does not replace the renderer, browser
-study, response pipeline, shift benchmark, or single-edge intervention
-profiles. Those components become the infrastructure for a later face-complete
-human experiment. The checked-in human manifest still contains isolated
-comparisons and therefore cannot yet support a circulation claim.
+| Result | Mathematical reading | Human translation |
+|---|---|---|
+| \(F\approx0\) within uncertainty | The field is locally integrable | One score can explain this style neighborhood |
+| \(F\neq0\) reliably | No endpoint-only scalar potential fits all four edges | The ranking throws away a structured loop |
 
-The detailed math, statistical design, plain-language translation, falsifiers,
-and experiment specification are in
-[docs/mathematical-framework.md](docs/mathematical-framework.md). The scoped
-literature boundary is in
-[docs/novelty-boundary.md](docs/novelty-boundary.md).
+#### The result reviewers will try to confuse
 
-Run the dependency-free integrable-versus-non-integrable demonstration:
+A scalar utility can be nonlinear and contain a large mixed interaction:
+
+\[
+U(\theta_i,\theta_j)
+=
+\alpha\theta_i+\beta\theta_j
++\gamma\theta_i\theta_j
++\eta\theta_i^2\theta_j.
+\]
+
+Its mixed finite difference may be nonzero:
+
+\[
+\Delta_i\Delta_jU\neq0,
+\]
+
+while its gradient still satisfies:
+
+\[
+d(dU)=0.
+\]
+
+So ordinary factorial interaction is **not** circulation. Judgment Geometry
+tests scalar representability itself, not whether two design variables merely
+interact.
+
+It also does not claim psychological path dependence. That would require
+sequentially exposing people to different edit histories. Static edge choices
+measure circulation, not memory.
+
+---
+
+## Act III · A geometry appears
+
+If every measured loop closes, the hidden score survives.
+
+If a loop refuses to close beyond its uncertainty, the failure has a location:
+this evaluator, this question, this content anchor, and this pair of style
+directions. Instead of calling the person inconsistent, the experiment asks
+which mathematical representation failed.
+
+### 05 · Make “geometry” literal
+
+Let \(B_1\) be the vertex–edge incidence matrix and \(B_2\) the edge–face
+incidence matrix. A valid cell complex satisfies:
+
+\[
+\boxed{B_1B_2=0}
+\qquad
+\text{—the boundary of a boundary is empty.}
+\]
+
+The discrete operators are:
+
+\[
+d_0U=B_1^\top U,
+\qquad
+d_1\omega=B_2^\top\omega.
+\]
+
+Therefore:
+
+\[
+d_1d_0U
+=
+B_2^\top B_1^\top U
+=0.
+\]
+
+For a noisy empirical edge field, fit the best scalar explanation:
+
+\[
+U^*
+=
+\arg\min_{\mathbf1^\top U=0}
+\sum_{a\in E}
+w_a
+\left[
+\widehat\omega_a-(B_1^\top U)_a
+\right]^2.
+\]
+
+Then:
+
+\[
+\widehat\omega
+=
+\underbrace{B_1^\top U^*}_{\text{scoreable}}
++
+\underbrace{r}_{\text{what the score cannot represent}}.
+\]
+
+A compact integrability diagnostic is:
+
+\[
+\rho_{\mathrm{potential}}
+=
+1-
+\frac{\lVert r\rVert_W^2}
+{\lVert\widehat\omega\rVert_W^2}.
+\]
+
+This projection is implemented without third-party dependencies.
+
+---
+
+### 06 · Expand one loop into a style-curvature matrix
+
+With \(d\) registered style directions, every direction pair contributes one
+oriented face value. Arrange the \(\binom d2\) values into a skew-symmetric
+matrix:
+
+\[
+\boxed{
+\mathbf F(x)_{ij}=F_{ij}(x),
+\qquad
+\mathbf F(x)_{ji}=-F_{ij}(x),
+\qquad
+\mathbf F(x)_{ii}=0
+}
+\]
+
+<p align="center">
+  <img
+    src="docs/assets/03-curvature-matrix.svg"
+    width="100%"
+    alt="A skew-symmetric style-curvature matrix comparing pairs of visual style directions"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 03 · Pairwise style circulation becomes an antisymmetric local 2-form.</sub></p>
+
+The matrix asks:
+
+- Which pairs of style decisions make one-number ranking fail?
+- Is the defect concentrated in typography, composition, contrast, or their
+  crossings?
+- Does the same signed structure recur across different content?
+- Do “beautiful,” “timeless,” and “coherent” produce different 2-forms?
+- Does a computational model preserve the human matrix or flatten it?
+
+Its Frobenius norm
+
+\[
+\lVert\mathbf F(x)\rVert_F
+\]
+
+summarizes local non-integrability, but the full matrix is the real object.
+Collapsing the matrix immediately into one number would repeat the original
+mistake.
+
+A future transfer model can enforce antisymmetry with an exterior
+factorization:
+
+\[
+\mathbf F_s(x)
+\approx
+\sum_{\ell=1}^{r}
+a_{\ell,s}(x)\wedge b_{\ell,s}(x),
+\]
+
+\[
+(a\wedge b)_{ij}
+=
+a_i b_j-a_j b_i.
+\]
+
+Translated: many observed loops may be mixtures of a few recurring
+two-dimensional tensions in style space.
+
+---
+
+## Act IV · The machine faces the same test
+
+The final act changes the question asked of a computational model.
+
+Predicting the preferred cover is no longer enough. The model must preserve the
+same local failures of scoreability that appear in human judgment. A smooth
+ranking can be accurate edge by edge while deleting the structure connecting
+those edges.
+
+### 07 · Ask whether a machine has the right geometry
+
+Two models can reach the same pairwise accuracy and still encode different
+judgment structures.
+
+<p align="center">
+  <img
+    src="docs/assets/04-experiment-pipeline.svg"
+    width="100%"
+    alt="Research pipeline from controlled renders through human choices and judgment fields to human-model geometry comparison"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 04 · The benchmark follows controlled renders all the way to held-out human–model geometry.</sub></p>
+
+For the same held-out faces, compare the human and model 2-forms:
+
+\[
+\operatorname{align}_{2}
+=
+\operatorname{corr}
+\left(
+\widehat{\mathbf F}^{\,\mathrm H},
+\widehat{\mathbf F}^{\,\mathrm M}
+\right).
+\]
+
+The benchmark reports both levels:
+
+| Prediction level | Metric | Failure it reveals |
+|---|---|---|
+| Individual edges | Log loss, Brier score, calibration, accuracy | The model predicts the wrong winner |
+| Closed faces | Circulation error, sign agreement, 2-form alignment | The model predicts winners but erases the human structure |
+
+The central computational failure case is:
+
+\[
+\boxed{
+\text{high choice accuracy}
+\quad+\quad
+\text{low 2-form alignment}
+\quad=\quad
+\text{right answers, wrong geometry}
+}
+\]
+
+---
+
+### 08 · The experiment must defeat easier explanations
+
+Nonzero empirical circulation is not automatically a discovery. It can be
+manufactured by noise, aggregation, bad prompts, side bias, or invalid
+transformations.
+
+| Threat | Required defense |
+|---|---|
+| One binary click cannot identify a personal logit | Repeated edges and hierarchical shrinkage |
+| Pooled choices can create a Condorcet cycle | Estimate within evaluator before population aggregation |
+| Zero/one proportions create infinite logits | Regularized binomial estimation |
+| Display order can create direction | Mirrored sides and randomized schedules |
+| The two edits may not commute | Renderer-state and render-equivalence audit |
+| A style move may be imperceptible | Separate perceptibility preflight |
+| Many faces create false discoveries | Registered hierarchy or multiplicity correction |
+| Noise alone produces nonzero \(F\) | Parametric scalar-null simulation |
+
+The scalar null is allowed to win. If reliable circulation is absent, the
+correct conclusion is that the tested style neighborhood is well represented by
+a score.
+
+---
+
+## What is implemented now
+
+| Layer | Status | What it proves |
+|---|---|---|
+| Validated style vertices, edges, and faces | **Implemented** | Claimed squares have closed, correctly oriented boundaries |
+| Renderer-controlled square compiler | **Implemented** | Two declared style coordinates generate all four corners |
+| Face circulation \(F=d\omega\) | **Implemented** | Exact signed loop sums are computable |
+| Weighted scalar-potential projection | **Implemented** | Scoreable and residual edge energy can be separated |
+| Human–model 2-form alignment | **Implemented** | Two face fields can be compared beyond accuracy |
+| Integrable/non-integrable executable proof | **Implemented** | Mixed utility interaction is separated from circulation |
+| Existing browser and response infrastructure | **Implemented pilot** | Isolated controlled edges can be rendered and collected |
+| Face-complete browser manifest | **Not yet implemented** | Current human UI cannot claim a measured 2-form |
+| Hierarchical human circulation estimator | **Specified, not implemented** | Human uncertainty claims remain future work |
+| Human dataset or scientific result | **None** | This repository makes no empirical claim about people |
+
+This geometry layer is additive. It does not replace the existing renderer,
+browser study, response pipeline, evaluator-shift benchmark, or intervention
+profiles. It gives those components a sharper next experiment.
+
+---
+
+## Run the mathematical proof in 30 seconds
 
     make curvature-demo
 
-The command writes results/curvature_demo.json. The report contains the
-validated square, both oriented edge fields, every face circulation, the
-least-squares scalar-potential projection, residual energies, and executable
-checks that distinguish the two cases.
+The generated report compares two fields on the same controlled square.
 
-## Contents
+### Case A · nonlinear but integrable
 
-- [New research layer](#new-research-layer-does-taste-admit-a-potential)
-- [The CS idea](#the-cs-idea)
-- [What is new—and what is not](#what-is-newand-what-is-not)
-- [Implemented system at a glance](#implemented-system-at-a-glance)
-- [Intervention space](#intervention-space)
-- [Experimental design](#experimental-design)
-- [System architecture](#system-architecture)
-- [Quick start](#quick-start)
-- [Custom runs](#custom-runs)
-- [Computational benchmark](#computational-benchmark)
-- [Browser study](#browser-study)
-- [Response server and data integrity](#response-server-and-data-integrity)
-- [Response normalization](#response-normalization)
-- [Reproducibility and verification](#reproducibility-and-verification)
-- [Repository map](#repository-map)
-- [Research workflow](#research-workflow)
-- [Limitations](#limitations)
-- [Extending the benchmark](#extending-the-benchmark)
-- [Citation](#citation)
-- [License](#license)
+\[
+U(x,y)=1.25x-0.75y+2.40xy+0.80x^2y.
+\]
 
-## The CS idea
+The executable reference run returns:
+
+| Quantity | Value |
+|---|---:|
+| Scalar-utility mixed difference | \(0.1857818071\) |
+| Face circulation | \(0.0\) |
+| Potential residual energy | \(0.0\) |
+
+The interaction is real. The circulation is still zero because the field comes
+from a scalar.
+
+### Case B · deliberately non-integrable
+
+Perturb one oriented edge logit by \(0.5\). The reference run returns:
+
+| Quantity | Value |
+|---|---:|
+| Face circulation | \(0.5\) |
+| Potential residual energy | \(0.0625\) |
+| Potential residual fraction | \(0.0533483986\) |
+
+No scalar assignment to the four vertices can reproduce every perturbed edge.
+
+The full JSON report includes the complex, every edge, face orientation,
+potentials, residuals, energy checks, and deterministic configuration.
+
+---
+
+## The claim boundary
+
+The project does **not** claim to have invented pairwise preference, Hodge
+decomposition, annotator-specific ranking, discrete exterior calculus,
+preference cycles, cubical state complexes, controlled aesthetic experiments,
+or personalized style modeling.
+
+The proposed contribution is the experimental conjunction:
+
+> A controlled visual-style complex whose faces are produced by named,
+> renderer-verified transformations; within-evaluator and criterion-specific
+> judgment fields estimated from repeated choices; uncertainty-aware local
+> tests of scalar representability; and held-out human–model alignment of the
+> resulting judgment 2-form.
+
+The complete collision table, prohibited claims, search procedure, and
+submission wording live in
+[docs/novelty-boundary.md](docs/novelty-boundary.md).
+
+The full derivation, statistical estimand, efficient face design, translation
+table, and falsifiers live in
+[docs/mathematical-framework.md](docs/mathematical-framework.md).
+
+---
+
+## Technical reference
+
+- **Experiment:** [original pilot](#the-original-pilot-intervention-response-geometry) · [configuration](#implemented-system-at-a-glance) · [interventions](#intervention-space) · [design](#experimental-design)
+- **Run:** [quick start](#quick-start) · [architecture](#system-architecture) · [custom runs](#custom-runs)
+- **Evaluate:** [benchmark](#current-single-edge-computational-benchmark) · [browser](#browser-study) · [data](#response-server-and-data-integrity) · [verification](#reproducibility-and-verification)
+- **Research:** [claim boundary](#the-claim-boundary) · [workflow](#research-workflow) · [limitations](#limitations) · [extension](#extending-the-benchmark) · [citation](#citation)
+
+## The original pilot: intervention-response geometry
+
+> **IMPLEMENTED · SINGLE-EDGE INFRASTRUCTURE**
 
 Most computational-aesthetics systems learn a mapping of the form
 
@@ -184,23 +703,16 @@ The strongest computational question in the project is therefore:
 
 That separates ordinary prediction from mechanism-sensitive evaluation.
 
-## What is new—and what is not
+This remains the implemented single-edge layer. The closed-face layer above
+adds a literal cell complex and tests whether these local responses integrate
+into a scalar potential.
 
-For the added geometry layer, the provisional contribution is a controlled
-visual-style complex whose square cells come from renderer-verified style
-transformations; repeated evaluator- and criterion-specific edge estimates;
-uncertainty-aware tests of \(F=d\omega=0\); and human–model 2-form alignment on
-held-out content and style faces.
+### Original single-edge contribution boundary
 
-The individual ingredients are prior work. Pairwise ranking as an edge flow,
-Hodge decomposition, annotator-specific cyclic preference, context-dependent
-choice, factorial visual experiments, personalized aesthetics, and cubical
-state complexes are not inventions of this project. The contribution must be
-the experimental assembly, estimator, and evaluation target. See the
-[novelty boundary](docs/novelty-boundary.md) for direct collisions and wording
-rules.
+<details>
+<summary><strong>Open the narrower contribution and claim limits of the original pilot</strong></summary>
 
-The original single-edge pilot has its own narrower benchmark contribution:
+The original single-edge pilot has its own benchmark contribution:
 
 The proposed benchmark contribution—if every element is retained in a completed
 human study—is the conjunction of:
@@ -223,23 +735,7 @@ design. The scoped prior-work review, closest collisions, permitted wording, and
 claim-removal rules are documented in
 [docs/novelty-boundary.md](docs/novelty-boundary.md).
 
-### Implementation status
-
-| Component | Current status |
-|---|---|
-| Style-complex schemas and square compiler | Implemented synthetic core |
-| Face circulation and judgment 2-form comparison | Implemented synthetic core |
-| Dependency-free scalar-potential projection | Implemented synthetic core |
-| Face-complete human trial manifest | Not implemented; current manifest contains isolated edges |
-| Hierarchical human circulation estimator | Specified, not implemented |
-| Typed schemas and single-parameter trial compiler | Implemented |
-| Shared browser rendering contract | Implemented; control-signature audited |
-| Local forced-choice interface | Implemented research prototype |
-| Loopback response server | Implemented for supervised local testing |
-| Human-response normalization | Implemented; descriptive only |
-| Synthetic simulator and computational baselines | Implemented |
-| Confirmatory human mixed-effects analysis | Specified, not implemented |
-| Human recruitment, dataset, or empirical results | None; not authorized |
+</details>
 
 ## Implemented system at a glance
 
@@ -282,6 +778,20 @@ Every parameter is normalized to `[0, 1]`. The default requested half-magnitude
 is `0.12`, producing a low/high pair centered on the anchor when the boundary
 permits it.
 
+<p align="center">
+  <img
+    src="docs/assets/05-intervention-atlas.svg"
+    width="100%"
+    alt="An atlas of eight layout style coordinates and four separately indexed context cues"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 05 · Eight layout directions can form style faces. Four context cues remain separate field indices unless a new experiment explicitly registers them as transformations.</sub></p>
+
+> **Renderer-visible does not mean perceptually validated.** The software audit
+> confirms that an active control changed. Human perceptibility and construct
+> specificity still require separate validation.
+
 | Family | Variable | Browser-visible channel |
 |---|---|---|
 | Structural | `margin` | Outer editorial padding |
@@ -296,6 +806,20 @@ permits it.
 | Context | `provenance_prestige` | Provenance label, mark, and rule weight |
 | Context | `price_signal` | Displayed price cue |
 | Context | `presentation_polish` | Paper tone and keyline weight |
+
+For the closed-face geometry experiment, the eight layout parameters are
+candidate **style directions**. Evaluator, criterion, and fixed presentation
+context index the judgment field measured on those faces:
+
+\[
+\underbrace{(\theta_i,\theta_j)}_{\text{style-face coordinates}}
+\qquad\text{versus}\qquad
+\underbrace{(e,q,c)}_{\text{field stratum}}.
+\]
+
+The original pilot can also manipulate context cues as isolated interventions.
+They do not become style-cube axes merely because they are numeric. Any future
+cross-context face requires its own registered transformation and interpretation.
 
 The names of the four context controls are operational labels. For example, a
 parameter named `masthead_prestige` is not evidence that the rendered masthead
@@ -332,7 +856,7 @@ The validator requires:
 This makes a trial compiler error fail loudly instead of contaminating a later
 analysis.
 
-### Current factorial coverage
+### Current single-edge factorial coverage
 
 One assignment arm covers every registered cell once:
 
@@ -386,6 +910,21 @@ retaining the assignment arm as a separate factor.
 
 ## System architecture
 
+```mermaid
+flowchart LR
+    R["registered renders"] --> E["isolated controlled edges"]
+    E --> P["current shift benchmark"]
+    R --> F["certified four-edge faces"]
+    F --> W["judgment 1-form · ω"]
+    W --> D["face circulation · dω"]
+    D --> H["human 2-form"]
+    M["model edge probabilities"] --> Q["model 2-form"]
+    H --> A["held-out 2-form alignment"]
+    Q --> A
+```
+
+The existing data path underneath the geometry layer remains:
+
 ```text
 seed + registered configuration
              |
@@ -437,6 +976,7 @@ schedule regression tests, and the render-contract audit.
 
 ```bash
 make test
+make curvature-demo
 make generate
 make audit
 make demo
@@ -463,6 +1003,7 @@ cannot be fetched; the local server run should report 216 assigned comparisons.
 | Command | Action | Main outputs |
 |---|---|---|
 | `make test` | Runs Python unit tests, JavaScript syntax checks, and browser state/schedule regressions | Terminal report |
+| `make curvature-demo` | Demonstrates exact versus non-integrable edge fields on a validated style square | `results/curvature_demo.json` |
 | `make generate` | Regenerates the six-arm manifest, enforces complete coverage, and audits every render signature | `data/trials.json`, `results/trial_balance.json`, `results/stimulus_audit.json` |
 | `make audit` | Rechecks browser JavaScript, state routing, schedule behavior, and all manifest render signatures | `results/stimulus_audit.json` |
 | `make demo` | Runs the deterministic synthetic benchmark | `results/synthetic_benchmark.json`, `results/synthetic_benchmark_run_manifest.json` |
@@ -504,8 +1045,9 @@ python3 scripts/generate_trials.py \
 ```
 
 `--require-complete-cell-coverage` makes generation fail unless every arm has
-the complete registered design and every logical comparison has the requested
-mirrored repeats.
+the complete registered single-edge design and every logical comparison has the
+requested mirrored repeats. Here “complete” means criterion × context × variable
+coverage; it does not mean that the manifest contains closed style faces.
 
 ### Run a synthetic benchmark and preserve observations
 
@@ -540,7 +1082,22 @@ python3 scripts/analyze_responses.py \
 The analyzer is descriptive. It verifies and normalizes raw records; it does not
 silently run the preregistered confirmatory mixed-effects analysis.
 
-## Computational benchmark
+## Current single-edge computational benchmark
+
+> **SYNTHETIC · NO HUMAN INFERENCE**
+
+<p align="center">
+  <img
+    src="docs/assets/07-result-grammar.svg"
+    width="100%"
+    alt="Three synthetic result panels comparing an integrable nonlinear field, a non-integrable perturbation, and an accurate model with the wrong judgment 2-form"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 07 · Nonlinearity can close, a perturbed edge can create a defect, and high edge accuracy can still produce the wrong 2-form.</sub></p>
+
+> **Current benchmark:** isolated-edge prediction and intervention profiles.  
+> **Next benchmark:** face-complete circulation and held-out 2-form transfer.
 
 ### Synthetic evaluator model
 
@@ -635,6 +1192,18 @@ uncertainty, clustering, reliability limits, and multiplicity rules specified in
 [docs/analysis-plan.md](docs/analysis-plan.md).
 
 ## Browser study
+
+> **LOCAL PROTOTYPE · PAIRWISE · NOT FACE-COMPLETE**
+
+<p align="center">
+  <img
+    src="docs/assets/08-study-interface.svg"
+    width="100%"
+    alt="Browser-study sequence from consent through a matched pairwise choice and delayed mirrored repeat to a normalized oriented edge record"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 08 · Participants see pairs, not loops. Registered orientation and separated mirrored repeats reconstruct the edge record.</sub></p>
 
 The participant-facing application is plain HTML, CSS, and JavaScript. It
 contains:
@@ -742,7 +1311,7 @@ release tiers, and validation rules.
 
 The current repository passes:
 
-- 41 Python unit tests;
+- 51 Python unit tests;
 - browser application and audit-script syntax checks;
 - pure state-routing and schedule regression tests;
 - all 1,296 template-aware render-signature checks;
@@ -774,6 +1343,11 @@ envelopes are not expected to be byte-identical across separate executions.
 ├── data/
 │   └── trials.json                         frozen JSONL trial manifest
 ├── docs/
+│   ├── assets/                              editorial README figures
+│   │   ├── 01-score-vs-field.svg
+│   │   ├── 02-style-loop.svg
+│   │   ├── 03-curvature-matrix.svg
+│   │   └── 04-experiment-pipeline.svg
 │   ├── analysis-plan.md                    statistical and benchmark analysis
 │   ├── data-dictionary.md                  canonical schemas and release tiers
 │   ├── ethics-and-irb.md                   review and prelaunch requirements
@@ -782,6 +1356,7 @@ envelopes are not expected to be byte-identical across separate executions.
 │   ├── preregistration.md                  confirmatory hypotheses and rules
 │   └── protocol.md                         complete experimental protocol
 ├── results/
+│   ├── curvature_demo.json                 exact-versus-cyclic proof report
 │   ├── stimulus_audit.json                 renderer-contract audit
 │   ├── synthetic_benchmark.json            seven-split benchmark report
 │   ├── synthetic_benchmark_run_manifest.json
@@ -817,6 +1392,8 @@ envelopes are not expected to be byte-identical across separate executions.
 Local human-response files and derived response outputs are ignored by Git.
 
 ## Research workflow
+
+> **PRE-RECRUITMENT · NO HUMAN FINDINGS**
 
 The intended progression is:
 

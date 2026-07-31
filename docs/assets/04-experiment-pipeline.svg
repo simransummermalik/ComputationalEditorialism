@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+  role="img" aria-labelledby="pipeline-title pipeline-desc">
+  <title id="pipeline-title">Experimental pipeline from controlled render states to model comparison</title>
+  <desc id="pipeline-desc">A five-stage editorial diagram moves from four controlled layout render states, through repeated human pairwise choices, to an oriented edge field, a signed square circulation or 2-form, and comparison of human and model curvature. Red and cobalt accents distinguish positive and negative directions.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: Arial, Helvetica, sans-serif; fill: #11100e; }
+      .serif { font-family: Georgia, "Times New Roman", serif; fill: #11100e; }
+      .micro { font: 700 11px Arial, Helvetica, sans-serif; letter-spacing: 2.2px; }
+      .stage { font: 700 13px Arial, Helvetica, sans-serif; letter-spacing: 2.4px; }
+      .small { font: 400 13px Arial, Helvetica, sans-serif; }
+      .number { font: italic 42px Georgia, "Times New Roman", serif; }
+      .hair { stroke: #11100e; stroke-width: 1; }
+      .rule { stroke: #11100e; stroke-width: 1.5; }
+      .ink { fill: #11100e; }
+      .ivory { fill: #f4f0e7; }
+      .red { fill: #df3328; }
+      .blue { fill: #1d48cf; }
+      .paper { fill: #e8e2d7; }
+      .light { fill: #f4f0e7; }
+    </style>
+    <marker id="arrow-ink" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 Z" fill="#11100e"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 Z" fill="#df3328"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 Z" fill="#1d48cf"/>
+    </marker>
+    <pattern id="pipeline-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#11100e" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" class="ivory"/>
+  <rect width="1600" height="900" fill="url(#pipeline-grid)"/>
+  <rect width="1600" height="12" class="ink"/>
+  <rect x="1080" width="520" height="12" class="blue"/>
+
+  <g aria-label="Plate heading">
+    <text x="68" y="57" class="stage sans">JUDGMENT GEOMETRY / PLATE 04</text>
+    <text x="68" y="132" class="serif" font-size="61" letter-spacing="-2">From render states to a 2-form.</text>
+    <text x="1294" y="56" class="micro sans">CONTROLLED / ORIENTED / TESTABLE</text>
+    <line x1="68" y1="166" x2="1532" y2="166" class="rule"/>
+  </g>
+
+  <!-- Continuous narrative spine -->
+  <line x1="122" y1="241" x2="1480" y2="241" stroke="#11100e" stroke-width="2"/>
+  <line x1="122" y1="241" x2="653" y2="241" stroke="#df3328" stroke-width="5"/>
+  <line x1="653" y1="241" x2="1180" y2="241" stroke="#1d48cf" stroke-width="5"/>
+  <circle cx="122" cy="241" r="7" class="red"/>
+  <circle cx="403" cy="241" r="7" class="red"/>
+  <circle cx="684" cy="241" r="7" class="blue"/>
+  <circle cx="965" cy="241" r="7" class="blue"/>
+  <circle cx="1246" cy="241" r="7" class="ink"/>
+
+  <!-- Stage 01 -->
+  <g aria-label="Stage one controlled render states">
+    <text x="74" y="218" class="number serif">01</text>
+    <text x="122" y="217" class="stage sans">RENDER STATES</text>
+    <text x="74" y="281" class="small sans">One anchor. Two axes. Four corners.</text>
+
+    <rect x="74" y="315" width="230" height="290" fill="none" stroke="#11100e" stroke-width="1.5"/>
+    <line x1="94" y1="572" x2="270" y2="572" stroke="#11100e" marker-end="url(#arrow-red)"/>
+    <line x1="94" y1="572" x2="94" y2="345" stroke="#11100e" marker-end="url(#arrow-red)"/>
+    <text x="279" y="578" class="micro sans" text-anchor="end">MARGIN +</text>
+    <text x="88" y="338" class="micro sans">TYPE +</text>
+
+    <!-- Four miniature editorial pages -->
+    <g transform="translate(104 467)">
+      <rect width="62" height="80" fill="#f9f6ef" stroke="#11100e"/>
+      <rect x="7" y="8" width="48" height="5" class="ink"/>
+      <rect x="7" y="18" width="31" height="30" class="paper"/>
+      <rect x="7" y="54" width="44" height="2" class="ink"/>
+      <rect x="7" y="61" width="36" height="2" class="ink"/>
+      <text x="31" y="94" class="micro sans" text-anchor="middle">v00</text>
+    </g>
+    <g transform="translate(206 467)">
+      <rect width="62" height="80" fill="#f9f6ef" stroke="#11100e"/>
+      <rect x="12" y="8" width="38" height="5" class="ink"/>
+      <rect x="12" y="18" width="27" height="30" class="paper"/>
+      <rect x="12" y="54" width="35" height="2" class="ink"/>
+      <rect x="12" y="61" width="29" height="2" class="ink"/>
+      <text x="31" y="94" class="micro sans" text-anchor="middle">v10</text>
+    </g>
+    <g transform="translate(104 354)">
+      <rect width="62" height="80" fill="#f9f6ef" stroke="#11100e"/>
+      <rect x="7" y="8" width="48" height="8" class="ink"/>
+      <rect x="7" y="22" width="31" height="27" class="paper"/>
+      <rect x="7" y="55" width="44" height="2" class="ink"/>
+      <rect x="7" y="62" width="36" height="2" class="ink"/>
+      <text x="31" y="94" class="micro sans" text-anchor="middle">v01</text>
+    </g>
+    <g transform="translate(206 354)">
+      <rect width="62" height="80" fill="#f9f6ef" stroke="#11100e"/>
+      <rect x="12" y="8" width="38" height="8" class="ink"/>
+      <rect x="12" y="22" width="27" height="27" class="paper"/>
+      <rect x="12" y="55" width="35" height="2" class="ink"/>
+      <rect x="12" y="62" width="29" height="2" class="ink"/>
+      <text x="31" y="94" class="micro sans" text-anchor="middle">v11</text>
+    </g>
+  </g>
+
+  <line x1="335" y1="284" x2="335" y2="652" class="hair"/>
+
+  <!-- Stage 02 -->
+  <g aria-label="Stage two human pairwise choices">
+    <text x="355" y="218" class="number serif">02</text>
+    <text x="403" y="217" class="stage sans">HUMAN CHOICES</text>
+    <text x="355" y="281" class="small sans">Repeat each edge; preserve orientation.</text>
+
+    <rect x="355" y="315" width="230" height="290" fill="#11100e"/>
+    <text x="375" y="343" class="micro" fill="#f4f0e7">WHICH FEELS MORE TIMELESS?</text>
+    <g transform="translate(375 370)">
+      <rect width="82" height="111" fill="#f4f0e7"/>
+      <rect x="10" y="12" width="62" height="7" class="ink"/>
+      <rect x="10" y="27" width="40" height="47" fill="#d8d1c5"/>
+      <rect x="10" y="84" width="59" height="3" class="ink"/>
+      <rect x="10" y="93" width="45" height="3" class="ink"/>
+      <text x="41" y="129" class="micro" fill="#f4f0e7" text-anchor="middle">TAIL</text>
+    </g>
+    <text x="470" y="429" class="serif light" font-size="25">or</text>
+    <g transform="translate(483 370)">
+      <rect width="82" height="111" fill="#f4f0e7"/>
+      <rect x="15" y="12" width="52" height="7" class="ink"/>
+      <rect x="15" y="27" width="35" height="47" fill="#d8d1c5"/>
+      <rect x="15" y="84" width="49" height="3" class="ink"/>
+      <rect x="15" y="93" width="39" height="3" class="ink"/>
+      <text x="41" y="129" class="micro" fill="#f4f0e7" text-anchor="middle">HEAD</text>
+    </g>
+    <rect x="375" y="528" width="190" height="48" fill="#df3328"/>
+    <text x="470" y="559" class="stage" fill="#fffaf0" text-anchor="middle">HEAD  /  67%</text>
+    <text x="355" y="634" class="micro sans">INDEX</text>
+    <text x="424" y="627" class="small sans">evaluator × criterion</text>
+    <text x="424" y="646" class="small sans">× context</text>
+  </g>
+
+  <line x1="616" y1="284" x2="616" y2="652" class="hair"/>
+
+  <!-- Stage 03 -->
+  <g aria-label="Stage three oriented edge field">
+    <text x="636" y="218" class="number serif">03</text>
+    <text x="684" y="217" class="stage sans">EDGE FIELD</text>
+    <text x="636" y="281" class="small sans">Choices become signed comparison logits.</text>
+
+    <rect x="636" y="315" width="230" height="290" fill="none" stroke="#11100e" stroke-width="1.5"/>
+    <path d="M684 530 L814 530 L814 388 L684 388 Z" fill="#e8e2d7" stroke="#11100e" stroke-width="2"/>
+    <line x1="684" y1="530" x2="806" y2="530" stroke="#df3328" stroke-width="4" marker-end="url(#arrow-red)"/>
+    <line x1="814" y1="530" x2="814" y2="396" stroke="#1d48cf" stroke-width="4" marker-end="url(#arrow-blue)"/>
+    <line x1="684" y1="388" x2="806" y2="388" stroke="#df3328" stroke-width="4" marker-end="url(#arrow-red)"/>
+    <line x1="684" y1="530" x2="684" y2="396" stroke="#1d48cf" stroke-width="4" marker-end="url(#arrow-blue)"/>
+    <circle cx="684" cy="530" r="8" class="ink"/>
+    <circle cx="814" cy="530" r="8" class="ink"/>
+    <circle cx="814" cy="388" r="8" class="ink"/>
+    <circle cx="684" cy="388" r="8" class="ink"/>
+    <text x="749" y="555" class="micro sans" text-anchor="middle">+.62</text>
+    <text x="838" y="463" class="micro sans">−.18</text>
+    <text x="749" y="375" class="micro sans" text-anchor="middle">+.31</text>
+    <text x="672" y="463" class="micro sans" text-anchor="end">−.25</text>
+    <text x="656" y="633" class="sans" font-size="15">ℓ<tspan baseline-shift="sub" font-size="11">e,q,c</tspan>(tail → head)</text>
+  </g>
+
+  <line x1="897" y1="284" x2="897" y2="652" class="hair"/>
+
+  <!-- Stage 04 -->
+  <g aria-label="Stage four signed 2-form">
+    <text x="917" y="218" class="number serif">04</text>
+    <text x="965" y="217" class="stage sans">2-FORM</text>
+    <text x="917" y="281" class="small sans">Take the signed boundary sum.</text>
+
+    <rect x="917" y="315" width="230" height="290" fill="#df3328"/>
+    <path d="M943 341 H1121 V519 H943 Z" fill="#f4f0e7" stroke="#11100e" stroke-width="2"/>
+    <path d="M943 519 L1121 341 V519 Z" fill="#1d48cf" opacity=".94"/>
+    <path d="M943 519 L1121 341" stroke="#11100e" stroke-width="2"/>
+    <text x="1032" y="409" class="serif" font-size="56" font-style="italic" text-anchor="middle">Ω</text>
+    <text x="1032" y="466" class="sans" font-size="30" font-weight="700" text-anchor="middle">+.38</text>
+    <text x="1032" y="548" class="micro" fill="#fffaf0" text-anchor="middle">THE LOOP LEAVES A REMAINDER</text>
+    <text x="917" y="626" class="sans" font-size="14">Ω = ℓ<tspan baseline-shift="sub" font-size="10">bottom</tspan> + ℓ<tspan baseline-shift="sub" font-size="10">right</tspan></text>
+    <text x="917" y="647" class="sans" font-size="14">− ℓ<tspan baseline-shift="sub" font-size="10">top</tspan> − ℓ<tspan baseline-shift="sub" font-size="10">left</tspan></text>
+  </g>
+
+  <line x1="1178" y1="284" x2="1178" y2="652" class="hair"/>
+
+  <!-- Stage 05 -->
+  <g aria-label="Stage five model comparison">
+    <text x="1198" y="218" class="number serif">05</text>
+    <text x="1246" y="217" class="stage sans">MODEL COMPARISON</text>
+    <text x="1198" y="281" class="small sans">Compare two-forms, not only choices.</text>
+
+    <rect x="1198" y="315" width="334" height="290" fill="none" stroke="#11100e" stroke-width="1.5"/>
+    <line x1="1238" y1="548" x2="1461" y2="548" class="hair"/>
+    <line x1="1238" y1="548" x2="1238" y2="350" class="hair"/>
+    <line x1="1250" y1="533" x2="1448" y2="365" stroke="#11100e" stroke-dasharray="6 6"/>
+    <circle cx="1275" cy="510" r="8" class="blue"/>
+    <circle cx="1314" cy="472" r="8" class="red"/>
+    <circle cx="1350" cy="458" r="8" class="blue"/>
+    <circle cx="1391" cy="407" r="8" class="red"/>
+    <circle cx="1428" cy="391" r="8" class="blue"/>
+    <circle cx="1453" cy="358" r="8" class="red"/>
+    <text x="1470" y="567" class="micro sans" text-anchor="end">HUMAN Ω</text>
+    <text x="1217" y="357" class="micro sans" transform="rotate(-90 1217 357)">MODEL Ω</text>
+
+    <rect x="1198" y="621" width="334" height="73" class="ink"/>
+    <text x="1220" y="650" class="micro" fill="#f4f0e7">COSINE</text>
+    <text x="1298" y="650" class="stage" fill="#ff4b3e">.82</text>
+    <text x="1351" y="650" class="micro" fill="#f4f0e7">r</text>
+    <text x="1373" y="650" class="stage" fill="#6d8cff">.76</text>
+    <text x="1423" y="650" class="micro" fill="#f4f0e7">MAE</text>
+    <text x="1483" y="650" class="stage" fill="#f4f0e7">.09</text>
+    <text x="1220" y="677" class="small" fill="#f4f0e7">Does the model miss the same closures?</text>
+  </g>
+
+  <!-- Bottom protocol rail -->
+  <g aria-label="Experimental safeguards">
+    <line x1="68" y1="735" x2="1532" y2="735" class="rule"/>
+    <text x="68" y="776" class="micro sans">THE CONTRACT</text>
+
+    <circle cx="224" cy="772" r="13" class="red"/>
+    <text x="224" y="777" class="micro" fill="#fffaf0" text-anchor="middle">1</text>
+    <text x="250" y="777" class="small sans">hold content fixed</text>
+    <line x1="388" y1="772" x2="430" y2="772" stroke="#11100e" marker-end="url(#arrow-ink)"/>
+
+    <circle cx="456" cy="772" r="13" class="red"/>
+    <text x="456" y="777" class="micro" fill="#fffaf0" text-anchor="middle">2</text>
+    <text x="482" y="777" class="small sans">change one axis per edge</text>
+    <line x1="672" y1="772" x2="714" y2="772" stroke="#11100e" marker-end="url(#arrow-ink)"/>
+
+    <circle cx="740" cy="772" r="13" class="blue"/>
+    <text x="740" y="777" class="micro" fill="#fffaf0" text-anchor="middle">3</text>
+    <text x="766" y="777" class="small sans">repeat and orient choices</text>
+    <line x1="954" y1="772" x2="996" y2="772" stroke="#11100e" marker-end="url(#arrow-ink)"/>
+
+    <circle cx="1022" cy="772" r="13" class="blue"/>
+    <text x="1022" y="777" class="micro" fill="#fffaf0" text-anchor="middle">4</text>
+    <text x="1048" y="777" class="small sans">sum every closed face</text>
+    <line x1="1215" y1="772" x2="1257" y2="772" stroke="#11100e" marker-end="url(#arrow-ink)"/>
+
+    <circle cx="1283" cy="772" r="13" class="ink"/>
+    <text x="1283" y="777" class="micro" fill="#fffaf0" text-anchor="middle">5</text>
+    <text x="1309" y="777" class="small sans">compare held-out structure</text>
+
+    <text x="68" y="847" class="serif" font-size="25">A scalar score asks “which wins?”</text>
+    <text x="574" y="847" class="serif" font-size="25">The 2-form asks “where does judgment fail to close?”</text>
+    <rect x="1454" y="819" width="78" height="42" class="ink"/>
+    <text x="1493" y="846" class="micro" fill="#f4f0e7" text-anchor="middle">END</text>
+  </g>
+</svg>

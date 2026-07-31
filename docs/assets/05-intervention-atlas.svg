@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="atlas-title atlas-desc">
+  <title id="atlas-title">Intervention atlas: eight layout coordinates and four separate context cues</title>
+  <desc id="atlas-desc">Eight ivory mini-panels visualize controlled low-to-high changes in margin, alignment, type scale, whitespace, density, hierarchy, image-to-text ratio, and contrast. A separate black column lists masthead prestige, provenance prestige, price signal, and presentation polish as context indexes, explicitly not axes of the style square.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .paper-hi { fill: #faf7ef; }
+      .ink { fill: #101010; }
+      .muted { fill: #6d685f; }
+      .soft { fill: #cbc4b8; }
+      .soft-dark { fill: #817b72; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .rule { stroke: #101010; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+      .hairline { stroke: #101010; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+      .paper-line { stroke: #f2eee4; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+      .soft-line { stroke: #aaa398; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+      .blue-line { stroke: #2247ff; stroke-width: 3; fill: none; vector-effect: non-scaling-stroke; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+      .micro { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.7px; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1.5px; }
+      .context-label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 17px; }
+      .display { font-family: Georgia, "Times New Roman", serif; font-size: 68px; font-weight: 400; letter-spacing: -2px; }
+      .index { font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-style: italic; }
+    </style>
+    <marker id="atlas-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2247ff"/>
+    </marker>
+  </defs>
+
+  <rect class="paper" width="1600" height="900"/>
+
+  <!-- Editorial furniture -->
+  <path class="hairline" d="M60 50H1540 M60 850H1540"/>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 05</text>
+  <text x="1540" y="35" text-anchor="end" class="micro muted">CONTROL THE OBJECT · INDEX THE FRAME</text>
+  <text x="60" y="878" class="micro muted">8 LAYOUT COORDINATES</text>
+  <text x="1540" y="878" text-anchor="end" class="micro muted">4 CONTEXT CUES / NOT STYLE AXES</text>
+
+  <!-- Hero -->
+  <text x="60" y="124" class="display ink">INTERVENTION ATLAS<tspan class="cobalt">.</tspan></text>
+  <text x="60" y="165" class="body ink">Change one visual coordinate at a time. Keep the surrounding frame legible—and separate.</text>
+  <rect x="60" y="196" width="1070" height="36" fill="#101010"/>
+  <text x="78" y="220" class="micro paper">STYLE / LAYOUT VARIABLES · ELIGIBLE SQUARE AXES</text>
+  <rect x="1160" y="196" width="380" height="36" fill="#2247ff"/>
+  <text x="1178" y="220" class="micro paper">CONTEXT VARIABLES · FIELD INDEX c</text>
+
+  <!-- 01 MARGIN -->
+  <g aria-label="Margin control, low to high">
+    <rect x="60" y="260" width="250" height="245" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="60" y="260" width="250" height="42" fill="#101010"/>
+    <text x="76" y="287" class="micro paper">01</text>
+    <text x="112" y="287" class="label paper">MARGIN</text>
+    <rect x="78" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="84" y="333" width="82" height="10" fill="#101010"/>
+    <rect x="84" y="350" width="34" height="57" class="soft"/>
+    <path class="hairline" d="M124 351H166 M124 360H162 M124 369H166 M84 416H166 M84 425H158 M84 434H166 M84 443H151"/>
+    <rect x="198" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="218" y="345" width="54" height="8" fill="#101010"/>
+    <rect x="218" y="362" width="22" height="39" class="soft"/>
+    <path class="hairline" d="M246 363H272 M246 372H268 M246 381H272 M218 411H272 M218 420H266 M218 429H272"/>
+    <path class="blue-line" d="M177 390H192" marker-end="url(#atlas-arrow)"/>
+    <text x="78" y="482" class="micro muted">LOW</text>
+    <text x="292" y="482" text-anchor="end" class="micro cobalt">HIGH</text>
+  </g>
+
+  <!-- 02 ALIGNMENT -->
+  <g aria-label="Alignment control, flush to centered">
+    <rect x="330" y="260" width="250" height="245" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="330" y="260" width="250" height="42" fill="#101010"/>
+    <text x="346" y="287" class="micro paper">02</text>
+    <text x="382" y="287" class="label paper">ALIGNMENT</text>
+    <rect x="348" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="357" y="338" width="63" height="12" fill="#101010"/>
+    <path class="hairline" d="M357 361H430 M357 371H419 M357 381H430 M357 401H425 M357 411H414 M357 421H430 M357 431H407"/>
+    <rect x="468" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="484" y="338" width="62" height="12" fill="#101010"/>
+    <path class="hairline" d="M479 361H551 M485 371H545 M479 381H551 M482 401H548 M487 411H543 M479 421H551 M490 431H540"/>
+    <path class="blue-line" d="M447 390H462" marker-end="url(#atlas-arrow)"/>
+    <text x="348" y="482" class="micro muted">FLUSH</text>
+    <text x="562" y="482" text-anchor="end" class="micro cobalt">CENTER</text>
+  </g>
+
+  <!-- 03 TYPE SCALE -->
+  <g aria-label="Type scale control, small to large">
+    <rect x="600" y="260" width="250" height="245" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="600" y="260" width="250" height="42" fill="#101010"/>
+    <text x="616" y="287" class="micro paper">03</text>
+    <text x="652" y="287" class="label paper">TYPE SCALE</text>
+    <rect x="618" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <text x="627" y="354" class="serif ink" font-size="17">FORM</text>
+    <path class="hairline" d="M627 365H703 M627 375H697 M627 385H703 M627 405H696 M627 415H703 M627 425H687 M627 435H700"/>
+    <rect x="738" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <text x="747" y="370" class="serif ink" font-size="31">FORM</text>
+    <path class="hairline" d="M747 385H823 M747 395H815 M747 415H823 M747 425H807 M747 435H820"/>
+    <path class="blue-line" d="M717 390H732" marker-end="url(#atlas-arrow)"/>
+    <text x="618" y="482" class="micro muted">QUIET</text>
+    <text x="832" y="482" text-anchor="end" class="micro cobalt">MONUMENTAL</text>
+  </g>
+
+  <!-- 04 WHITESPACE -->
+  <g aria-label="Whitespace control, compressed to open">
+    <rect x="870" y="260" width="260" height="245" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="870" y="260" width="260" height="42" fill="#101010"/>
+    <text x="886" y="287" class="micro paper">04</text>
+    <text x="922" y="287" class="label paper">WHITESPACE</text>
+    <rect x="888" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="897" y="336" width="76" height="11" fill="#101010"/>
+    <path class="hairline" d="M897 355H973 M897 364H966 M897 373H973 M897 382H960 M897 391H973 M897 400H968 M897 409H973 M897 418H957 M897 427H973 M897 436H965"/>
+    <rect x="1008" y="326" width="94" height="128" class="paper" stroke="#101010"/>
+    <rect x="1017" y="337" width="76" height="11" fill="#101010"/>
+    <path class="hairline" d="M1017 368H1093 M1017 378H1084 M1017 410H1093 M1017 420H1079"/>
+    <rect x="1017" y="438" width="35" height="5" fill="#2247ff"/>
+    <path class="blue-line" d="M987 390H1002" marker-end="url(#atlas-arrow)"/>
+    <text x="888" y="482" class="micro muted">TIGHT</text>
+    <text x="1102" y="482" text-anchor="end" class="micro cobalt">OPEN</text>
+  </g>
+
+  <!-- 05 DENSITY -->
+  <g aria-label="Density control, sparse to dense">
+    <rect x="60" y="525" width="250" height="275" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="60" y="525" width="250" height="42" fill="#101010"/>
+    <text x="76" y="552" class="micro paper">05</text>
+    <text x="112" y="552" class="label paper">DENSITY</text>
+    <rect x="78" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <rect x="87" y="602" width="76" height="12" fill="#101010"/>
+    <rect x="87" y="626" width="76" height="46" class="soft"/>
+    <path class="hairline" d="M87 691H163 M87 702H153 M87 713H163"/>
+    <rect x="198" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <rect x="207" y="602" width="76" height="9" fill="#101010"/>
+    <rect x="207" y="619" width="34" height="45" class="soft"/>
+    <path class="hairline" d="M247 620H283 M247 629H278 M247 638H283 M247 647H274 M207 674H283 M207 683H278 M207 692H283 M207 701H270 M207 710H283 M207 719H276"/>
+    <path class="blue-line" d="M177 663H192" marker-end="url(#atlas-arrow)"/>
+    <text x="78" y="774" class="micro muted">SPARSE</text>
+    <text x="292" y="774" text-anchor="end" class="micro cobalt">DENSE</text>
+  </g>
+
+  <!-- 06 HIERARCHY -->
+  <g aria-label="Hierarchy control, flat to pronounced">
+    <rect x="330" y="525" width="250" height="275" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="330" y="525" width="250" height="42" fill="#101010"/>
+    <text x="346" y="552" class="micro paper">06</text>
+    <text x="382" y="552" class="label paper">HIERARCHY</text>
+    <rect x="348" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <path class="hairline" d="M357 607H433 M357 619H428 M357 631H433 M357 653H430 M357 665H433 M357 687H425 M357 699H433 M357 711H420" stroke-width="2"/>
+    <rect x="468" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <rect x="477" y="604" width="76" height="18" fill="#101010"/>
+    <rect x="477" y="636" width="54" height="8" fill="#817b72"/>
+    <path class="hairline" d="M477 658H553 M477 668H548 M477 678H553 M477 700H537 M477 710H553"/>
+    <rect x="477" y="720" width="31" height="4" fill="#2247ff"/>
+    <path class="blue-line" d="M447 663H462" marker-end="url(#atlas-arrow)"/>
+    <text x="348" y="774" class="micro muted">FLAT</text>
+    <text x="562" y="774" text-anchor="end" class="micro cobalt">STRONG</text>
+  </g>
+
+  <!-- 07 IMAGE / TEXT -->
+  <g aria-label="Image to text ratio control, text led to image led">
+    <rect x="600" y="525" width="250" height="275" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="600" y="525" width="250" height="42" fill="#101010"/>
+    <text x="616" y="552" class="micro paper">07</text>
+    <text x="652" y="552" class="label paper">IMAGE / TEXT</text>
+    <rect x="618" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <rect x="627" y="603" width="76" height="31" class="soft"/>
+    <path class="hairline" d="M627 647H703 M627 657H696 M627 667H703 M627 677H690 M627 687H703 M627 697H698 M627 707H703 M627 717H683"/>
+    <rect x="738" y="591" width="94" height="143" class="paper" stroke="#101010"/>
+    <rect x="747" y="603" width="76" height="94" class="soft"/>
+    <circle cx="785" cy="636" r="14" class="paper"/>
+    <path d="M761 697L785 649L809 697Z" fill="#101010"/>
+    <path class="hairline" d="M747 711H823 M747 721H807"/>
+    <path class="blue-line" d="M717 663H732" marker-end="url(#atlas-arrow)"/>
+    <text x="618" y="774" class="micro muted">TEXT-LED</text>
+    <text x="832" y="774" text-anchor="end" class="micro cobalt">IMAGE-LED</text>
+  </g>
+
+  <!-- 08 CONTRAST -->
+  <g aria-label="Contrast control, soft to sharp">
+    <rect x="870" y="525" width="260" height="275" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="870" y="525" width="260" height="42" fill="#101010"/>
+    <text x="886" y="552" class="micro paper">08</text>
+    <text x="922" y="552" class="label paper">CONTRAST</text>
+    <rect x="888" y="591" width="94" height="143" fill="#e5dfd4" stroke="#817b72"/>
+    <rect x="897" y="603" width="76" height="13" fill="#aaa398"/>
+    <rect x="897" y="628" width="34" height="54" fill="#c8c1b5"/>
+    <path d="M938 630H973 M938 640H968 M938 650H973 M897 698H973 M897 708H963 M897 718H973" stroke="#aaa398" fill="none"/>
+    <rect x="1008" y="591" width="94" height="143" class="paper" stroke="#101010" stroke-width="2"/>
+    <rect x="1017" y="603" width="76" height="13" fill="#101010"/>
+    <rect x="1017" y="628" width="34" height="54" fill="#101010"/>
+    <path class="hairline" d="M1058 630H1093 M1058 640H1088 M1058 650H1093 M1017 698H1093 M1017 708H1083 M1017 718H1093"/>
+    <path class="blue-line" d="M987 663H1002" marker-end="url(#atlas-arrow)"/>
+    <text x="888" y="774" class="micro muted">SOFT</text>
+    <text x="1102" y="774" text-anchor="end" class="micro cobalt">SHARP</text>
+  </g>
+
+  <!-- Context index, explicitly outside the coordinate atlas -->
+  <g aria-label="Context variables are field indexes, not style-square axes">
+    <rect x="1160" y="260" width="380" height="540" fill="#101010"/>
+    <rect x="1160" y="260" width="10" height="540" fill="#e33c2f"/>
+    <text x="1192" y="296" class="kicker cobalt">SEPARATE FRAME</text>
+    <text x="1192" y="326" class="serif paper" font-size="28">Context selects the field.</text>
+    <text x="1192" y="352" class="small paper">It does not become a style coordinate.</text>
+    <path class="paper-line" d="M1192 374H1508"/>
+
+    <g aria-label="Masthead prestige context cue">
+      <circle cx="1217" cy="422" r="18" fill="#2247ff"/>
+      <text x="1217" y="429" text-anchor="middle" class="index paper">c1</text>
+      <text x="1250" y="413" class="context-label paper">MASTHEAD PRESTIGE</text>
+      <text x="1250" y="437" class="micro muted">WHOSE NAME FRAMES IT?</text>
+      <rect x="1438" y="397" width="66" height="42" class="paper"/>
+      <text x="1471" y="426" text-anchor="middle" class="serif ink" font-size="28">V</text>
+    </g>
+    <path class="paper-line" d="M1192 460H1508"/>
+
+    <g aria-label="Provenance prestige context cue">
+      <circle cx="1217" cy="505" r="18" fill="#2247ff"/>
+      <text x="1217" y="512" text-anchor="middle" class="index paper">c2</text>
+      <text x="1250" y="496" class="context-label paper">PROVENANCE PRESTIGE</text>
+      <text x="1250" y="520" class="micro muted">WHO AUTHENTICATED IT?</text>
+      <circle cx="1471" cy="502" r="25" fill="none" stroke="#f2eee4" stroke-width="2"/>
+      <circle cx="1471" cy="502" r="15" fill="none" stroke="#f2eee4"/>
+      <text x="1471" y="507" text-anchor="middle" class="micro paper">OK</text>
+    </g>
+    <path class="paper-line" d="M1192 544H1508"/>
+
+    <g aria-label="Price signal context cue">
+      <circle cx="1217" cy="589" r="18" fill="#2247ff"/>
+      <text x="1217" y="596" text-anchor="middle" class="index paper">c3</text>
+      <text x="1250" y="580" class="context-label paper">PRICE SIGNAL</text>
+      <text x="1250" y="604" class="micro muted">WHAT VALUE IS IMPLIED?</text>
+      <rect x="1437" y="568" width="68" height="38" fill="none" stroke="#f2eee4" stroke-width="2"/>
+      <circle cx="1449" cy="587" r="4" fill="#e33c2f"/>
+      <text x="1476" y="593" text-anchor="middle" class="serif paper" font-size="22">$$$</text>
+    </g>
+    <path class="paper-line" d="M1192 628H1508"/>
+
+    <g aria-label="Presentation polish context cue">
+      <circle cx="1217" cy="673" r="18" fill="#2247ff"/>
+      <text x="1217" y="680" text-anchor="middle" class="index paper">c4</text>
+      <text x="1250" y="664" class="context-label paper">PRESENTATION POLISH</text>
+      <text x="1250" y="688" class="micro muted">HOW FINISHED IS IT?</text>
+      <rect x="1442" y="651" width="60" height="44" fill="none" stroke="#f2eee4" stroke-width="2"/>
+      <path class="paper-line" d="M1449 660H1495 M1449 668H1490 M1449 683H1495"/>
+      <circle cx="1502" cy="651" r="5" fill="#e33c2f"/>
+    </g>
+
+    <rect x="1192" y="728" width="316" height="42" fill="#f2eee4"/>
+    <text x="1350" y="755" text-anchor="middle" class="micro ink">INDEX c · NEVER AN (i,j) AXIS</text>
+  </g>
+
+  <!-- Registration marks -->
+  <path class="hairline" d="M40 50H52 M46 44V56 M1548 50H1560 M1554 44V56"/>
+  <circle cx="1130" cy="800" r="4" fill="#e33c2f"/>
+</svg>

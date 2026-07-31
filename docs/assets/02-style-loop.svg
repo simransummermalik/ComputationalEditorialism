@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="style-loop-title style-loop-desc">
+  <title id="style-loop-title">The style loop: an oriented four-layout transformation square</title>
+  <desc id="style-loop-desc">Four controlled editorial layouts occupy the corners of a margin-by-whitespace square. Every black edge points toward the higher coordinate. A cobalt boundary loop shows the signed face circulation F equals d omega, with positive bottom and right edges and negative top and left edges.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .paper-hi { fill: #faf7ef; }
+      .ink { fill: #101010; }
+      .muted { fill: #6d685f; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .line { fill: none; stroke: #101010; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .hairline { fill: none; stroke: #101010; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .soft-line { fill: none; stroke: #b9b2a6; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .coordinate { fill: none; stroke: #101010; stroke-width: 3; vector-effect: non-scaling-stroke; }
+      .boundary { fill: none; stroke: #2247ff; stroke-width: 5; vector-effect: non-scaling-stroke; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+      .micro { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.7px; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 15px; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 18px; }
+      .display { font-family: Georgia, "Times New Roman", serif; font-size: 72px; font-weight: 400; letter-spacing: -2px; }
+      .formula { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-style: italic; }
+      .corner { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-style: italic; }
+    </style>
+    <marker id="arrow-black-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#101010"/>
+    </marker>
+    <marker id="arrow-blue-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2247ff"/>
+    </marker>
+    <clipPath id="clip-v01"><rect x="147" y="300" width="306" height="177"/></clipPath>
+    <clipPath id="clip-v11"><rect x="1147" y="300" width="306" height="177"/></clipPath>
+    <clipPath id="clip-v00"><rect x="147" y="625" width="306" height="177"/></clipPath>
+    <clipPath id="clip-v10"><rect x="1147" y="625" width="306" height="177"/></clipPath>
+  </defs>
+
+  <rect class="paper" width="1600" height="900"/>
+
+  <!-- Publication furniture -->
+  <path class="hairline" d="M60 50H1540 M60 850H1540"/>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 02</text>
+  <text x="1540" y="35" text-anchor="end" class="micro muted">CONTROLLED TRANSFORMATIONS · ORIENTED COCHAINS</text>
+  <text x="60" y="877" class="micro muted">FOUR LAYOUTS / ONE CLOSED EXPERIMENT</text>
+  <text x="1540" y="877" text-anchor="end" class="micro muted">F = dω</text>
+
+  <!-- Hero -->
+  <text x="60" y="132" class="display ink">THE STYLE LOOP<tspan class="cobalt">.</tspan></text>
+  <text x="60" y="171" class="body ink">Hold the content still. Move two coordinates. Test the return.</text>
+  <rect x="60" y="198" width="358" height="30" fill="#101010"/>
+  <text x="239" y="218" text-anchor="middle" class="micro paper">u = MARGIN · v = WHITESPACE</text>
+
+  <text x="880" y="92" class="kicker cobalt">READING THE SQUARE</text>
+  <circle cx="888" cy="125" r="5" fill="#101010"/>
+  <text x="908" y="131" class="small ink">Black arrows: stored positive-coordinate edge logits.</text>
+  <circle cx="888" cy="157" r="5" fill="#2247ff"/>
+  <text x="908" y="163" class="small ink">Cobalt loop: oriented face boundary and its signs.</text>
+  <circle cx="888" cy="189" r="5" fill="#e33c2f"/>
+  <text x="908" y="195" class="small ink">Red result: the closed-loop remainder.</text>
+  <path class="line" d="M60 250H1540"/>
+
+  <!-- Face field -->
+  <rect x="470" y="292" width="660" height="518" fill="#e8e2d7" stroke="#b9b2a6" stroke-width="1"/>
+  <text x="800" y="280" text-anchor="middle" class="micro muted">ORIENTED 2-CELL / f(u,v)</text>
+
+  <!-- TOP LEFT: v01, low margin / high whitespace -->
+  <g aria-label="Vertex v01: low margin and high whitespace">
+    <rect x="147" y="300" width="306" height="177" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <g clip-path="url(#clip-v01)">
+      <rect x="163" y="316" width="274" height="10" fill="#101010"/>
+      <text x="163" y="349" class="serif ink" font-size="25">THE NEW SILHOUETTE</text>
+      <path class="hairline" d="M163 361H437"/>
+      <rect x="163" y="379" width="112" height="74" fill="#c8c1b5"/>
+      <circle cx="219" cy="408" r="18" fill="#f2eee4"/>
+      <path d="M190 453L219 419L247 453Z" fill="#101010"/>
+      <path class="hairline" d="M298 382H437 M298 393H424 M298 418H437 M298 429H412 M298 440H430"/>
+      <rect x="298" y="448" width="58" height="5" fill="#2247ff"/>
+    </g>
+    <circle cx="147" cy="300" r="20" fill="#101010"/>
+    <text x="147" y="307" text-anchor="middle" class="corner paper">01</text>
+    <rect x="147" y="485" width="306" height="30" fill="#101010"/>
+    <text x="160" y="505" class="micro paper">v01 · MARGIN− / WHITESPACE+</text>
+  </g>
+
+  <!-- TOP RIGHT: v11, high margin / high whitespace -->
+  <g aria-label="Vertex v11: high margin and high whitespace">
+    <rect x="1147" y="300" width="306" height="177" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <g clip-path="url(#clip-v11)">
+      <rect x="1186" y="327" width="228" height="8" fill="#101010"/>
+      <text x="1186" y="365" class="serif ink" font-size="20">THE NEW</text>
+      <text x="1186" y="390" class="serif ink" font-size="20">SILHOUETTE</text>
+      <rect x="1326" y="352" width="88" height="101" fill="#c8c1b5"/>
+      <circle cx="1370" cy="388" r="16" fill="#f2eee4"/>
+      <path d="M1344 453L1370 399L1396 453Z" fill="#101010"/>
+      <path class="hairline" d="M1186 415H1303 M1186 427H1291 M1186 439H1303"/>
+      <rect x="1186" y="448" width="52" height="5" fill="#2247ff"/>
+    </g>
+    <circle cx="1453" cy="300" r="20" fill="#101010"/>
+    <text x="1453" y="307" text-anchor="middle" class="corner paper">11</text>
+    <rect x="1147" y="485" width="306" height="30" fill="#101010"/>
+    <text x="1160" y="505" class="micro paper">v11 · MARGIN+ / WHITESPACE+</text>
+  </g>
+
+  <!-- BOTTOM LEFT: v00, low margin / low whitespace -->
+  <g aria-label="Vertex v00: low margin and low whitespace">
+    <rect x="147" y="625" width="306" height="177" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <g clip-path="url(#clip-v00)">
+      <rect x="160" y="638" width="280" height="11" fill="#101010"/>
+      <text x="160" y="676" class="serif ink" font-size="23">THE NEW SILHOUETTE</text>
+      <path class="hairline" d="M160 685H440"/>
+      <rect x="160" y="694" width="126" height="94" fill="#c8c1b5"/>
+      <circle cx="223" cy="728" r="20" fill="#f2eee4"/>
+      <path d="M190 788L223 740L256 788Z" fill="#101010"/>
+      <path class="hairline" d="M300 696H440 M300 706H433 M300 716H440 M300 726H425 M300 736H440 M300 746H432 M300 756H440 M300 766H420 M300 776H438"/>
+      <rect x="300" y="783" width="68" height="5" fill="#2247ff"/>
+    </g>
+    <circle cx="147" cy="802" r="20" fill="#101010"/>
+    <text x="147" y="809" text-anchor="middle" class="corner paper">00</text>
+    <rect x="147" y="587" width="306" height="30" fill="#101010"/>
+    <text x="160" y="607" class="micro paper">v00 · MARGIN− / WHITESPACE−</text>
+  </g>
+
+  <!-- BOTTOM RIGHT: v10, high margin / low whitespace -->
+  <g aria-label="Vertex v10: high margin and low whitespace">
+    <rect x="1147" y="625" width="306" height="177" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <g clip-path="url(#clip-v10)">
+      <rect x="1185" y="646" width="230" height="9" fill="#101010"/>
+      <text x="1185" y="687" class="serif ink" font-size="20">THE NEW</text>
+      <text x="1185" y="712" class="serif ink" font-size="20">SILHOUETTE</text>
+      <rect x="1315" y="668" width="100" height="110" fill="#c8c1b5"/>
+      <circle cx="1365" cy="705" r="17" fill="#f2eee4"/>
+      <path d="M1336 778L1365 717L1394 778Z" fill="#101010"/>
+      <path class="hairline" d="M1185 735H1292 M1185 745H1285 M1185 755H1292 M1185 765H1274 M1185 775H1290"/>
+      <rect x="1185" y="783" width="59" height="5" fill="#2247ff"/>
+    </g>
+    <circle cx="1453" cy="802" r="20" fill="#101010"/>
+    <text x="1453" y="809" text-anchor="middle" class="corner paper">10</text>
+    <rect x="1147" y="587" width="306" height="30" fill="#101010"/>
+    <text x="1160" y="607" class="micro paper">v10 · MARGIN+ / WHITESPACE−</text>
+  </g>
+
+  <!-- Stored positive-coordinate edges: u points right, v points up -->
+  <path class="coordinate" d="M486 388H1113" marker-end="url(#arrow-black-loop)"/>
+  <path class="coordinate" d="M486 714H1113" marker-end="url(#arrow-black-loop)"/>
+  <path class="coordinate" d="M300 568V535" marker-end="url(#arrow-black-loop)"/>
+  <path class="coordinate" d="M1300 568V535" marker-end="url(#arrow-black-loop)"/>
+
+  <rect x="744" y="365" width="112" height="28" class="paper" stroke="#101010"/>
+  <text x="800" y="384" text-anchor="middle" class="micro ink">ωu(01)</text>
+  <rect x="744" y="700" width="112" height="28" class="paper" stroke="#101010"/>
+  <text x="800" y="719" text-anchor="middle" class="micro ink">ωu(00)</text>
+  <rect x="255" y="538" width="90" height="26" class="paper" stroke="#101010"/>
+  <text x="300" y="556" text-anchor="middle" class="micro ink">ωv(00)</text>
+  <rect x="1255" y="538" width="90" height="26" class="paper" stroke="#101010"/>
+  <text x="1300" y="556" text-anchor="middle" class="micro ink">ωv(10)</text>
+
+  <!-- Cobalt face-boundary traversal, offset inside the square -->
+  <path class="boundary" d="M500 680H1095" marker-end="url(#arrow-blue-loop)"/>
+  <path class="boundary" d="M1110 665V527" marker-end="url(#arrow-blue-loop)"/>
+  <path class="boundary" d="M1095 421H500" marker-end="url(#arrow-blue-loop)"/>
+  <path class="boundary" d="M490 436V574" marker-end="url(#arrow-blue-loop)"/>
+
+  <g aria-label="Boundary coefficient plus one on bottom edge">
+    <circle cx="540" cy="680" r="16" fill="#2247ff"/>
+    <text x="540" y="686" text-anchor="middle" class="sans paper" font-size="17" font-weight="700">+</text>
+  </g>
+  <g aria-label="Boundary coefficient plus one on right edge">
+    <circle cx="1110" cy="625" r="16" fill="#2247ff"/>
+    <text x="1110" y="631" text-anchor="middle" class="sans paper" font-size="17" font-weight="700">+</text>
+  </g>
+  <g aria-label="Boundary coefficient minus one on top edge">
+    <circle cx="1060" cy="421" r="16" fill="#2247ff"/>
+    <text x="1060" y="427" text-anchor="middle" class="sans paper" font-size="17" font-weight="700">−</text>
+  </g>
+  <g aria-label="Boundary coefficient minus one on left edge">
+    <circle cx="490" cy="475" r="16" fill="#2247ff"/>
+    <text x="490" y="481" text-anchor="middle" class="sans paper" font-size="17" font-weight="700">−</text>
+  </g>
+
+  <!-- Face measurement -->
+  <rect x="585" y="489" width="430" height="137" fill="#101010"/>
+  <rect x="585" y="489" width="9" height="137" fill="#e33c2f"/>
+  <text x="800" y="527" text-anchor="middle" class="micro paper">SIGNED FACE CIRCULATION</text>
+  <text x="800" y="573" text-anchor="middle" class="formula paper">F(u,v) = dω</text>
+  <text x="800" y="603" text-anchor="middle" class="sans paper" font-size="15">ωu(00) + ωv(10) − ωu(01) − ωv(00)</text>
+
+  <!-- Coordinate/readout labels -->
+  <path class="hairline" d="M482 829H1118" marker-end="url(#arrow-black-loop)"/>
+  <text x="800" y="822" text-anchor="middle" class="micro ink">u / MARGIN / LOW → HIGH</text>
+  <path class="hairline" d="M92 780V315" marker-end="url(#arrow-black-loop)"/>
+  <text x="80" y="548" transform="rotate(-90 80 548)" text-anchor="middle" class="micro ink">v / WHITESPACE / LOW → HIGH</text>
+
+  <rect x="1470" y="300" width="70" height="502" fill="#101010"/>
+  <text x="1505" y="551" transform="rotate(90 1505 551)" text-anchor="middle" class="micro paper">F = 0: POTENTIAL · F ≠ 0: ROUTE DEPENDENCE</text>
+  <rect x="1470" y="300" width="70" height="10" fill="#e33c2f"/>
+
+  <!-- Registration details -->
+  <path class="hairline" d="M40 50H52 M46 44V56 M1548 50H1560 M1554 44V56"/>
+  <circle cx="470" cy="810" r="4" fill="#e33c2f"/>
+</svg>

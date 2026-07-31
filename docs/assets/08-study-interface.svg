@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+  role="img" aria-labelledby="study-interface-title study-interface-desc">
+  <title id="study-interface-title">Browser study flow for normalized pairwise judgments</title>
+  <desc id="study-interface-desc">An editorial storyboard moves from consent to a browser showing item-matched layouts, a right-side choice, a delayed repeat with the layouts mirrored left to right, and a normalized record that stores preference for the positively oriented high-margin endpoint instead of screen side.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .paper-hi { fill: #faf7ef; }
+      .ink { fill: #111111; }
+      .muted { fill: #6b665e; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: 3px; }
+      .micro { font: 700 11px Arial, Helvetica, sans-serif; letter-spacing: 1.7px; }
+      .small { font: 400 14px Arial, Helvetica, sans-serif; }
+      .body { font: 400 17px Arial, Helvetica, sans-serif; }
+      .display { font: 400 59px Georgia, "Times New Roman", serif; letter-spacing: -1.8px; }
+      .step { font: italic 35px Georgia, "Times New Roman", serif; }
+      .rule { fill: none; stroke: #111111; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .hair { fill: none; stroke: #111111; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .soft { fill: none; stroke: #bcb5a9; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    </style>
+    <marker id="si-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#111111"/>
+    </marker>
+    <marker id="si-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e33c2f"/>
+    </marker>
+    <marker id="si-arrow-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2247ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" class="paper"/>
+  <path d="M60 50H1540 M60 850H1540" class="hair"/>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 08</text>
+  <text x="1540" y="35" text-anchor="end" class="micro muted">BROWSER STUDY · SIDE-INVARIANT RECORDS</text>
+
+  <text x="60" y="124" class="display ink">THE CLICK IS RAW. THE EDGE IS THE DATA<tspan class="cobalt">.</tspan></text>
+  <text x="60" y="163" class="body muted">Item-match every comparison, mirror the repeat, then normalize away the screen.</text>
+  <path d="M60 197H1540" class="rule"/>
+
+  <!-- Story spine -->
+  <line x1="98" y1="237" x2="1500" y2="237" class="hair" marker-end="url(#si-arrow)"/>
+  <circle cx="98" cy="237" r="7" class="red"/>
+  <circle cx="327" cy="237" r="7" class="red"/>
+  <circle cx="717" cy="237" r="7" class="cobalt"/>
+  <circle cx="1020" cy="237" r="7" class="cobalt"/>
+  <circle cx="1370" cy="237" r="7" class="ink"/>
+
+  <!-- 01 Consent -->
+  <g aria-label="Consent screen">
+    <text x="60" y="225" class="step ink">01</text>
+    <text x="98" y="268" class="micro ink">CONSENT</text>
+    <rect x="60" y="294" width="210" height="365" class="paper-hi" stroke="#111111" stroke-width="2"/>
+    <rect x="60" y="294" width="210" height="32" class="ink"/>
+    <circle cx="77" cy="310" r="4" class="red"/>
+    <circle cx="91" cy="310" r="4" fill="#f2eee4"/>
+    <circle cx="105" cy="310" r="4" fill="#f2eee4"/>
+    <text x="78" y="363" class="serif ink" font-size="23">Before you begin</text>
+    <path d="M78 382H244" class="hair"/>
+    <rect x="78" y="407" width="13" height="13" fill="none" stroke="#111111"/>
+    <path d="M81 413L86 418L96 404" fill="none" stroke="#2247ff" stroke-width="2"/>
+    <text x="104" y="418" class="small ink">I am 18 or older.</text>
+    <rect x="78" y="446" width="13" height="13" fill="none" stroke="#111111"/>
+    <path d="M81 452L86 457L96 443" fill="none" stroke="#2247ff" stroke-width="2"/>
+    <text x="104" y="457" class="small ink">I consent to participate.</text>
+    <text x="78" y="500" class="small muted">
+      <tspan x="78" dy="0">Anonymous choices.</tspan>
+      <tspan x="78" dy="21">No identifying text.</tspan>
+      <tspan x="78" dy="21">Exit at any time.</tspan>
+    </text>
+    <rect x="78" y="581" width="174" height="48" class="ink"/>
+    <text x="165" y="611" class="micro paper" text-anchor="middle">BEGIN STUDY →</text>
+  </g>
+
+  <line x1="292" y1="294" x2="292" y2="659" class="soft"/>
+
+  <!-- 02 Matched layouts plus 03 choice -->
+  <g aria-label="Matched layout comparison and choice">
+    <text x="304" y="225" class="step ink">02</text>
+    <text x="343" y="268" class="micro ink">MATCHED LAYOUTS</text>
+    <text x="670" y="225" class="step cobalt">03</text>
+    <text x="710" y="268" class="micro cobalt">CHOICE</text>
+
+    <rect x="304" y="294" width="500" height="365" class="paper-hi" stroke="#111111" stroke-width="2"/>
+    <rect x="304" y="294" width="500" height="32" class="ink"/>
+    <circle cx="322" cy="310" r="4" class="red"/>
+    <circle cx="336" cy="310" r="4" fill="#f2eee4"/>
+    <circle cx="350" cy="310" r="4" fill="#f2eee4"/>
+    <rect x="385" y="302" width="338" height="16" rx="8" fill="#3a3a3a"/>
+    <text x="554" y="314" class="micro paper" text-anchor="middle">study.local / compare / 12</text>
+    <text x="554" y="355" class="micro ink" text-anchor="middle">WHICH LAYOUT FEELS MORE TIMELESS?</text>
+
+    <!-- Low-margin left layout -->
+    <g aria-label="Low margin layout shown on the left">
+      <rect x="329" y="380" width="205" height="207" fill="#f5f1e8" stroke="#111111"/>
+      <rect x="341" y="394" width="181" height="8" class="ink"/>
+      <text x="341" y="425" class="serif ink" font-size="20">NEW SILHOUETTE</text>
+      <rect x="341" y="440" width="82" height="90" fill="#cbc4b8"/>
+      <circle cx="382" cy="474" r="15" class="paper"/>
+      <path d="M357 530L382 487L407 530Z" class="ink"/>
+      <path d="M435 443H516 M435 454H506 M435 465H516 M435 490H516 M435 501H499 M435 512H512" class="hair"/>
+      <rect x="341" y="546" width="174" height="4" class="ink"/>
+      <rect x="341" y="558" width="142" height="3" class="ink"/>
+      <text x="431.5" y="610" class="micro muted" text-anchor="middle">LEFT / MARGIN LOW</text>
+    </g>
+
+    <!-- High-margin right layout, selected -->
+    <g aria-label="High margin layout shown on the right and selected">
+      <rect x="574" y="380" width="205" height="207" fill="#f5f1e8" stroke="#e33c2f" stroke-width="4"/>
+      <rect x="604" y="401" width="145" height="7" class="ink"/>
+      <text x="604" y="438" class="serif ink" font-size="18">NEW SILHOUETTE</text>
+      <rect x="604" y="455" width="65" height="78" fill="#cbc4b8"/>
+      <circle cx="636.5" cy="484" r="13" class="paper"/>
+      <path d="M615 533L636 495L658 533Z" class="ink"/>
+      <path d="M681 458H749 M681 469H742 M681 480H749 M681 500H749 M681 511H735 M681 522H747" class="hair"/>
+      <rect x="604" y="548" width="144" height="4" class="ink"/>
+      <rect x="604" y="560" width="119" height="3" class="ink"/>
+      <rect x="626" y="571" width="101" height="27" class="red"/>
+      <text x="676.5" y="589" class="micro paper" text-anchor="middle">SELECTED ✓</text>
+      <text x="676.5" y="616" class="micro red" text-anchor="middle">RIGHT / MARGIN HIGH</text>
+    </g>
+
+    <rect x="329" y="628" width="450" height="20" fill="#e8e2d7"/>
+    <text x="554" y="642" class="micro muted" text-anchor="middle">SAME CONTENT · SAME CONTEXT · MARGIN ONLY</text>
+  </g>
+
+  <line x1="828" y1="294" x2="828" y2="659" class="soft"/>
+
+  <!-- 04 Delayed mirrored repeat -->
+  <g aria-label="Delayed repeat with left and right positions mirrored">
+    <text x="842" y="225" class="step ink">04</text>
+    <text x="882" y="268" class="micro ink">DELAYED + MIRRORED</text>
+    <rect x="842" y="294" width="330" height="365" class="paper-hi" stroke="#111111" stroke-width="2"/>
+    <rect x="842" y="294" width="330" height="32" class="cobalt"/>
+    <text x="860" y="315" class="micro paper">SESSION 02 / +7 DAYS</text>
+    <text x="1007" y="355" class="micro ink" text-anchor="middle">SAME LOGICAL COMPARISON</text>
+
+    <path d="M891 392C934 363 976 363 1013 392" fill="none" stroke="#2247ff" stroke-width="2" marker-end="url(#si-arrow-cobalt)"/>
+    <path d="M1122 392C1079 363 1037 363 1000 392" fill="none" stroke="#e33c2f" stroke-width="2" marker-end="url(#si-arrow-red)"/>
+    <rect x="958" y="351" width="98" height="28" class="paper-hi"/>
+    <text x="1007" y="370" class="micro muted" text-anchor="middle">SWAP SIDES</text>
+
+    <!-- High now left -->
+    <rect x="868" y="410" width="127" height="155" fill="#f5f1e8" stroke="#e33c2f" stroke-width="3"/>
+    <rect x="888" y="426" width="87" height="6" class="ink"/>
+    <rect x="888" y="443" width="44" height="62" fill="#cbc4b8"/>
+    <path d="M940 446H975 M940 456H970 M940 466H975 M940 486H972 M940 496H962" class="hair"/>
+    <rect x="888" y="519" width="87" height="3" class="ink"/>
+    <rect x="888" y="532" width="87" height="22" class="red"/>
+    <text x="931.5" y="547" class="micro paper" text-anchor="middle">SELECTED</text>
+
+    <!-- Low now right -->
+    <rect x="1019" y="410" width="127" height="155" fill="#f5f1e8" stroke="#111111"/>
+    <rect x="1028" y="420" width="109" height="6" class="ink"/>
+    <rect x="1028" y="437" width="52" height="72" fill="#cbc4b8"/>
+    <path d="M1088 440H1137 M1088 450H1131 M1088 460H1137 M1088 480H1134 M1088 490H1125" class="hair"/>
+    <rect x="1028" y="519" width="109" height="3" class="ink"/>
+    <text x="931.5" y="589" class="micro red" text-anchor="middle">LEFT / HIGH</text>
+    <text x="1082.5" y="589" class="micro muted" text-anchor="middle">RIGHT / LOW</text>
+    <rect x="868" y="615" width="278" height="25" class="cobalt"/>
+    <text x="1007" y="632" class="micro paper" text-anchor="middle">RAW AGREEMENT AFTER MIRROR: YES</text>
+  </g>
+
+  <line x1="1196" y1="294" x2="1196" y2="659" class="soft"/>
+
+  <!-- 05 Normalized edge record -->
+  <g aria-label="Normalized oriented edge record">
+    <text x="1210" y="225" class="step ink">05</text>
+    <text x="1250" y="268" class="micro ink">ORIENTED RECORD</text>
+    <rect x="1210" y="294" width="330" height="365" class="ink"/>
+    <rect x="1210" y="294" width="9" height="365" class="red"/>
+    <text x="1239" y="328" class="micro paper">NORMALIZE SCREEN SIDE AWAY</text>
+    <path d="M1239 345H1511" stroke="#f2eee4" stroke-opacity=".35"/>
+
+    <text x="1239" y="378" class="micro muted">EDGE</text>
+    <text x="1239" y="401" class="sans paper" font-size="15">margin_low → margin_high</text>
+    <text x="1239" y="438" class="micro muted">PREFERENCE</text>
+    <text x="1239" y="461" class="sans paper" font-size="15">head / +1</text>
+    <text x="1372" y="438" class="micro muted">REPEAT</text>
+    <text x="1372" y="461" class="sans paper" font-size="15">+1 / agrees</text>
+
+    <text x="1239" y="498" class="micro muted">EVALUATOR</text>
+    <text x="1239" y="521" class="sans paper" font-size="15">E042</text>
+    <text x="1372" y="498" class="micro muted">CRITERION</text>
+    <text x="1372" y="521" class="sans paper" font-size="15">timeless</text>
+
+    <text x="1239" y="558" class="micro muted">CONTEXT</text>
+    <text x="1239" y="581" class="sans paper" font-size="15">neutral</text>
+    <text x="1372" y="558" class="micro muted">SIDE</text>
+    <text x="1372" y="581" class="sans paper" font-size="15">discarded</text>
+
+    <rect x="1239" y="606" width="272" height="30" class="paper"/>
+    <text x="1375" y="626" class="micro ink" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="9">E042,time,neutral</tspan>(low→high) &gt; 0</text>
+  </g>
+
+  <!-- Bottom normalization rail -->
+  <g aria-label="Raw side choices normalized to the same logical preference">
+    <path d="M60 703H1540" class="rule"/>
+    <text x="60" y="742" class="micro muted">NORMALIZATION TEST</text>
+
+    <rect x="60" y="765" width="332" height="53" class="paper-hi" stroke="#111111"/>
+    <text x="79" y="787" class="micro muted">RAW / SESSION 01</text>
+    <text x="79" y="808" class="sans ink" font-size="16">RIGHT selected · high on right</text>
+
+    <line x1="410" y1="791" x2="461" y2="791" class="hair" marker-end="url(#si-arrow)"/>
+
+    <rect x="480" y="765" width="332" height="53" class="paper-hi" stroke="#111111"/>
+    <text x="499" y="787" class="micro muted">RAW / SESSION 02</text>
+    <text x="499" y="808" class="sans ink" font-size="16">LEFT selected · high on left</text>
+
+    <line x1="830" y1="791" x2="881" y2="791" class="hair" marker-end="url(#si-arrow)"/>
+
+    <rect x="900" y="765" width="640" height="53" class="ink"/>
+    <text x="921" y="787" class="micro paper">NORMALIZED / BOTH OBSERVATIONS</text>
+    <text x="921" y="809" class="sans paper" font-size="16">HIGH preferred over LOW · oriented value +1 · agreement true</text>
+  </g>
+
+  <text x="60" y="876" class="micro muted">SIDE BALANCE IS A DESIGN PROPERTY</text>
+  <text x="1540" y="876" text-anchor="end" class="micro muted">LOGICAL COMPARISON ≠ SCREEN ARRANGEMENT</text>
+</svg>

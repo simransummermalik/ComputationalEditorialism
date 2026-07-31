@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+  role="img" aria-labelledby="result-grammar-title result-grammar-desc">
+  <title id="result-grammar-title">A result grammar for judgment curvature</title>
+  <desc id="result-grammar-desc">Three editorial panels distinguish an integrable nonlinear edge field with zero circulation, a field with one edge perturbed by one half producing circulation one half and residual energy zero point zero six two five, and a model with ninety-two percent pairwise accuracy but the wrong signed 2-form.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .paper-hi { fill: #faf7ef; }
+      .ink { fill: #111111; }
+      .muted { fill: #69645c; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: 3px; }
+      .micro { font: 700 12px Arial, Helvetica, sans-serif; letter-spacing: 1.8px; }
+      .small { font: 400 15px Arial, Helvetica, sans-serif; }
+      .body { font: 400 18px Arial, Helvetica, sans-serif; }
+      .panel-title { font: 400 34px Georgia, "Times New Roman", serif; letter-spacing: -.6px; }
+      .display { font: 400 61px Georgia, "Times New Roman", serif; letter-spacing: -2px; }
+      .metric { font: 400 48px Georgia, "Times New Roman", serif; }
+      .rule { fill: none; stroke: #111111; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .hair { fill: none; stroke: #111111; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .soft { fill: none; stroke: #bbb4a8; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .edge { fill: none; stroke: #111111; stroke-width: 3; vector-effect: non-scaling-stroke; }
+      .edge-red { fill: none; stroke: #e33c2f; stroke-width: 5; vector-effect: non-scaling-stroke; }
+    </style>
+    <marker id="rg-arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#111111"/>
+    </marker>
+    <marker id="rg-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e33c2f"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" class="paper"/>
+  <path d="M60 50H1540 M60 850H1540" class="hair"/>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 07</text>
+  <text x="1540" y="35" text-anchor="end" class="micro muted">RESULT GRAMMAR · THREE CLAIMS</text>
+
+  <text x="60" y="126" class="display ink">SAME SQUARE. DIFFERENT EVIDENCE<tspan class="red">.</tspan></text>
+  <text x="60" y="167" class="body muted">Do not collapse exactness, perturbation, and predictive accuracy into one result.</text>
+  <path d="M60 203H1540" class="rule"/>
+
+  <!-- Panel 01: integrable nonlinear field -->
+  <g aria-label="Integrable nonlinear field with zero circulation">
+    <rect x="60" y="235" width="466" height="548" class="paper-hi" stroke="#111111" stroke-width="2"/>
+    <rect x="60" y="235" width="466" height="10" class="cobalt"/>
+    <text x="84" y="281" class="micro cobalt">01 / INTEGRABLE</text>
+    <text x="84" y="327" class="panel-title ink">Nonlinear, yet exact.</text>
+    <text x="84" y="356" class="small muted">Unequal slopes can still come from one potential.</text>
+
+    <rect x="119" y="405" width="210" height="188" fill="#e9e3d8" stroke="#111111"/>
+    <line x1="142" y1="565" x2="306" y2="565" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <line x1="306" y1="565" x2="306" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <line x1="142" y1="430" x2="306" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <line x1="142" y1="565" x2="142" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <circle cx="142" cy="565" r="7" class="ink"/>
+    <circle cx="306" cy="565" r="7" class="ink"/>
+    <circle cx="306" cy="430" r="7" class="ink"/>
+    <circle cx="142" cy="430" r="7" class="ink"/>
+    <text x="224" y="587" class="micro ink" text-anchor="middle">+.90</text>
+    <text x="321" y="501" class="micro ink">+.50</text>
+    <text x="224" y="418" class="micro ink" text-anchor="middle">+.70</text>
+    <text x="127" y="501" class="micro ink" text-anchor="end">+.70</text>
+
+    <rect x="354" y="405" width="144" height="188" class="ink"/>
+    <text x="426" y="443" class="micro paper" text-anchor="middle">CIRCULATION</text>
+    <text x="426" y="511" class="metric paper" text-anchor="middle">F = 0</text>
+    <path d="M378 537H474" stroke="#2247ff" stroke-width="4"/>
+    <text x="426" y="568" class="micro paper" text-anchor="middle">RESIDUAL 0</text>
+
+    <text x="84" y="645" class="micro ink">CHECK</text>
+    <text x="84" y="677" class="serif ink" font-size="24">.90 + .50 − .70 − .70 = 0</text>
+    <text x="84" y="724" class="small muted">
+      <tspan x="84" dy="0">Interaction in the scalar potential changes edge</tspan>
+      <tspan x="84" dy="22">slopes; it does not create closed-loop curvature.</tspan>
+    </text>
+    <rect x="84" y="755" width="192" height="28" class="cobalt"/>
+    <text x="180" y="774" class="micro paper" text-anchor="middle">NONLINEAR ≠ CURVED</text>
+  </g>
+
+  <!-- Panel 02: perturbed nonintegrable field -->
+  <g aria-label="Perturbed nonintegrable field with circulation one half">
+    <rect x="567" y="235" width="466" height="548" class="paper-hi" stroke="#111111" stroke-width="2"/>
+    <rect x="567" y="235" width="466" height="10" class="red"/>
+    <text x="591" y="281" class="micro red">02 / NON-INTEGRABLE</text>
+    <text x="591" y="327" class="panel-title ink">One edge breaks closure.</text>
+    <text x="591" y="356" class="small muted">Add +.50 to the bottom edge; refit the potential.</text>
+
+    <rect x="626" y="405" width="210" height="188" fill="#e9e3d8" stroke="#111111"/>
+    <line x1="649" y1="565" x2="813" y2="565" class="edge-red" marker-end="url(#rg-arrow-red)"/>
+    <line x1="813" y1="565" x2="813" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <line x1="649" y1="430" x2="813" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <line x1="649" y1="565" x2="649" y2="430" class="edge" marker-end="url(#rg-arrow-ink)"/>
+    <circle cx="649" cy="565" r="7" class="ink"/>
+    <circle cx="813" cy="565" r="7" class="ink"/>
+    <circle cx="813" cy="430" r="7" class="ink"/>
+    <circle cx="649" cy="430" r="7" class="ink"/>
+    <text x="731" y="587" class="micro red" text-anchor="middle">+1.40</text>
+    <text x="828" y="501" class="micro ink">+.50</text>
+    <text x="731" y="418" class="micro ink" text-anchor="middle">+.70</text>
+    <text x="634" y="501" class="micro ink" text-anchor="end">+.70</text>
+    <rect x="692" y="535" width="78" height="23" class="red"/>
+    <text x="731" y="551" class="micro paper" text-anchor="middle">Δ +.50</text>
+
+    <rect x="861" y="405" width="144" height="188" class="red"/>
+    <text x="933" y="443" class="micro paper" text-anchor="middle">CIRCULATION</text>
+    <text x="933" y="511" class="metric paper" text-anchor="middle">F = .50</text>
+    <path d="M885 537H981" stroke="#111111" stroke-width="4"/>
+    <text x="933" y="568" class="micro paper" text-anchor="middle">RESIDUAL .0625</text>
+
+    <text x="591" y="645" class="micro ink">CHECK</text>
+    <text x="591" y="677" class="serif ink" font-size="24">1.40 + .50 − .70 − .70 = .50</text>
+    <text x="591" y="724" class="small muted">
+      <tspan x="591" dy="0">Least squares spreads the cycle error across four</tspan>
+      <tspan x="591" dy="22">edges: 4 × .125² = .0625 residual energy.</tspan>
+    </text>
+    <rect x="591" y="755" width="205" height="28" class="red"/>
+    <text x="693.5" y="774" class="micro paper" text-anchor="middle">THE LOOP IS THE SIGNAL</text>
+  </g>
+
+  <!-- Panel 03: high accuracy, wrong 2-form -->
+  <g aria-label="High pairwise accuracy model with an incorrect signed 2-form">
+    <rect x="1074" y="235" width="466" height="548" class="ink" stroke="#111111" stroke-width="2"/>
+    <rect x="1074" y="235" width="466" height="10" class="cobalt"/>
+    <text x="1098" y="281" class="micro paper">03 / FALSE COMFORT</text>
+    <text x="1098" y="327" class="panel-title paper">Accurate edges. Wrong face.</text>
+    <text x="1098" y="356" class="small paper">Most choices match while their closure structure flips.</text>
+
+    <text x="1098" y="420" class="micro paper">PAIRWISE ACCURACY</text>
+    <text x="1098" y="490" class="serif paper" font-size="70">92%</text>
+    <rect x="1098" y="514" width="394" height="16" fill="#494949"/>
+    <rect x="1098" y="514" width="362" height="16" class="cobalt"/>
+    <text x="1098" y="557" class="small paper">23 of 25 local decisions correct</text>
+
+    <rect x="1098" y="590" width="174" height="95" class="red"/>
+    <text x="1116" y="618" class="micro paper">HUMAN 2-FORM</text>
+    <text x="1116" y="665" class="serif paper" font-size="37">F = +.50</text>
+    <rect x="1290" y="590" width="202" height="95" class="cobalt"/>
+    <text x="1308" y="618" class="micro paper">MODEL 2-FORM</text>
+    <text x="1308" y="665" class="serif paper" font-size="37">F̂ = −.08</text>
+
+    <text x="1098" y="724" class="micro paper">TWO-FORM COSINE</text>
+    <text x="1273" y="724" class="micro red">−.18 / SIGN MISMATCH</text>
+    <path d="M1098 743H1492" stroke="#f2eee4" stroke-opacity=".35"/>
+    <text x="1098" y="772" class="micro paper">ACCURACY DID NOT TEST THE CLAIM</text>
+  </g>
+
+  <text x="60" y="832" class="micro muted">READ LEFT → RIGHT</text>
+  <text x="272" y="832" class="serif ink" font-size="23">Exactness asks whether a potential exists.</text>
+  <text x="744" y="832" class="serif ink" font-size="23">Curvature asks where it fails.</text>
+  <text x="1125" y="832" class="serif ink" font-size="23">Accuracy asks neither.</text>
+  <text x="60" y="876" class="micro muted">F = SIGNED FACE CIRCULATION</text>
+  <text x="1540" y="876" text-anchor="end" class="micro muted">REPORT EDGES · FACES · RESIDUALS</text>
+</svg>

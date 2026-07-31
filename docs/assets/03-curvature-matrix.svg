@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+  role="img" aria-labelledby="curvature-title curvature-desc">
+  <title id="curvature-title">Curvature matrix for paired style interventions</title>
+  <desc id="curvature-desc">An editorial heatmap shows an antisymmetric six by six matrix of signed square circulations across margin, type scale, whitespace, density, hierarchy, and image ratio. Red cells are positive, cobalt cells are negative, and the diagonal is zero. An explanation states that nonzero circulation means the edge field cannot be integrated into a single scalar potential on that face.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: Arial, Helvetica, sans-serif; fill: #11100e; }
+      .serif { font-family: Georgia, "Times New Roman", serif; fill: #11100e; }
+      .micro { font: 700 12px Arial, Helvetica, sans-serif; letter-spacing: 2.4px; }
+      .eyebrow { font: 700 14px Arial, Helvetica, sans-serif; letter-spacing: 3px; }
+      .axis { font: 700 13px Arial, Helvetica, sans-serif; letter-spacing: 1.6px; }
+      .cell { font: 700 17px Arial, Helvetica, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .rule { stroke: #11100e; stroke-width: 1.4; }
+      .hair { stroke: #11100e; stroke-width: 1; }
+      .ivory { fill: #f4f0e7; }
+      .ink { fill: #11100e; }
+      .red { fill: #df3328; }
+      .blue { fill: #1d48cf; }
+      .paper { fill: #e9e4d9; }
+      .light { fill: #fffaf0; }
+      .hot { fill: #ff4b3e; }
+    </style>
+    <pattern id="fine-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#11100e" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" class="ivory"/>
+  <rect width="1600" height="12" class="ink"/>
+  <rect width="520" height="12" class="red"/>
+  <rect x="0" y="0" width="1600" height="900" fill="url(#fine-grid)"/>
+
+  <g aria-label="Plate heading">
+    <text x="72" y="58" class="eyebrow sans">JUDGMENT GEOMETRY / PLATE 03</text>
+    <text x="72" y="137" class="serif" font-size="67" letter-spacing="-2.4">Curvature, made visible.</text>
+    <text x="1198" y="63" class="micro sans">ORIENTED 2-FORM</text>
+    <text x="1194" y="139" class="serif" font-size="74" font-style="italic">Ω = dℓ</text>
+    <line x1="72" y1="172" x2="1528" y2="172" class="rule"/>
+  </g>
+
+  <g aria-label="Antisymmetric curvature heatmap">
+    <text x="72" y="214" class="micro sans">FIRST MOVE ↓ / SECOND MOVE →</text>
+    <text x="220" y="242" class="axis sans" text-anchor="middle">M</text>
+    <text x="308" y="242" class="axis sans" text-anchor="middle">T</text>
+    <text x="396" y="242" class="axis sans" text-anchor="middle">W</text>
+    <text x="484" y="242" class="axis sans" text-anchor="middle">D</text>
+    <text x="572" y="242" class="axis sans" text-anchor="middle">H</text>
+    <text x="660" y="242" class="axis sans" text-anchor="middle">I</text>
+
+    <text x="162" y="290" class="axis sans" text-anchor="end" dominant-baseline="middle">M</text>
+    <text x="162" y="378" class="axis sans" text-anchor="end" dominant-baseline="middle">T</text>
+    <text x="162" y="466" class="axis sans" text-anchor="end" dominant-baseline="middle">W</text>
+    <text x="162" y="554" class="axis sans" text-anchor="end" dominant-baseline="middle">D</text>
+    <text x="162" y="642" class="axis sans" text-anchor="end" dominant-baseline="middle">H</text>
+    <text x="162" y="730" class="axis sans" text-anchor="end" dominant-baseline="middle">I</text>
+
+    <!-- Row M -->
+    <rect x="176" y="246" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="220" y="290" class="cell sans">0</text>
+    <rect x="264" y="246" width="88" height="88" fill="#f1c9c2" stroke="#11100e"/>
+    <text x="308" y="290" class="cell sans">+.08</text>
+    <rect x="352" y="246" width="88" height="88" fill="#e66b5f" stroke="#11100e"/>
+    <text x="396" y="290" class="cell sans light">+.31</text>
+    <rect x="440" y="246" width="88" height="88" fill="#9db1ed" stroke="#11100e"/>
+    <text x="484" y="290" class="cell sans">−.18</text>
+    <rect x="528" y="246" width="88" height="88" fill="#d52f27" stroke="#11100e"/>
+    <text x="572" y="290" class="cell sans light">+.44</text>
+    <rect x="616" y="246" width="88" height="88" fill="#c6d0f2" stroke="#11100e"/>
+    <text x="660" y="290" class="cell sans">−.11</text>
+
+    <!-- Row T -->
+    <rect x="176" y="334" width="88" height="88" fill="#d8a59d" stroke="#11100e"/>
+    <text x="220" y="378" class="cell sans">−.08</text>
+    <rect x="264" y="334" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="308" y="378" class="cell sans">0</text>
+    <rect x="352" y="334" width="88" height="88" fill="#7793e5" stroke="#11100e"/>
+    <text x="396" y="378" class="cell sans light">−.22</text>
+    <rect x="440" y="334" width="88" height="88" fill="#df554a" stroke="#11100e"/>
+    <text x="484" y="378" class="cell sans light">+.36</text>
+    <rect x="528" y="334" width="88" height="88" fill="#aebdec" stroke="#11100e"/>
+    <text x="572" y="378" class="cell sans">−.15</text>
+    <rect x="616" y="334" width="88" height="88" fill="#eb8177" stroke="#11100e"/>
+    <text x="660" y="378" class="cell sans">+.27</text>
+
+    <!-- Row W -->
+    <rect x="176" y="422" width="88" height="88" fill="#4669d6" stroke="#11100e"/>
+    <text x="220" y="466" class="cell sans light">−.31</text>
+    <rect x="264" y="422" width="88" height="88" fill="#ef958c" stroke="#11100e"/>
+    <text x="308" y="466" class="cell sans">+.22</text>
+    <rect x="352" y="422" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="396" y="466" class="cell sans">0</text>
+    <rect x="440" y="422" width="88" height="88" fill="#214bcd" stroke="#11100e"/>
+    <text x="484" y="466" class="cell sans light">−.41</text>
+    <rect x="528" y="422" width="88" height="88" fill="#f0b2aa" stroke="#11100e"/>
+    <text x="572" y="466" class="cell sans">+.12</text>
+    <rect x="616" y="422" width="88" height="88" fill="#efa098" stroke="#11100e"/>
+    <text x="660" y="466" class="cell sans">+.19</text>
+
+    <!-- Row D -->
+    <rect x="176" y="510" width="88" height="88" fill="#eda69e" stroke="#11100e"/>
+    <text x="220" y="554" class="cell sans">+.18</text>
+    <rect x="264" y="510" width="88" height="88" fill="#2e55d0" stroke="#11100e"/>
+    <text x="308" y="554" class="cell sans light">−.36</text>
+    <rect x="352" y="510" width="88" height="88" fill="#d83b31" stroke="#11100e"/>
+    <text x="396" y="554" class="cell sans light">+.41</text>
+    <rect x="440" y="510" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="484" y="554" class="cell sans">0</text>
+    <rect x="528" y="510" width="88" height="88" fill="#526fd5" stroke="#11100e"/>
+    <text x="572" y="554" class="cell sans light">−.29</text>
+    <rect x="616" y="510" width="88" height="88" fill="#f3d2cc" stroke="#11100e"/>
+    <text x="660" y="554" class="cell sans">+.06</text>
+
+    <!-- Row H -->
+    <rect x="176" y="598" width="88" height="88" fill="#173fc1" stroke="#11100e"/>
+    <text x="220" y="642" class="cell sans light">−.44</text>
+    <rect x="264" y="598" width="88" height="88" fill="#efaaa2" stroke="#11100e"/>
+    <text x="308" y="642" class="cell sans">+.15</text>
+    <rect x="352" y="598" width="88" height="88" fill="#bfcaf0" stroke="#11100e"/>
+    <text x="396" y="642" class="cell sans">−.12</text>
+    <rect x="440" y="598" width="88" height="88" fill="#e9796e" stroke="#11100e"/>
+    <text x="484" y="642" class="cell sans">+.29</text>
+    <rect x="528" y="598" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="572" y="642" class="cell sans">0</text>
+    <rect x="616" y="598" width="88" height="88" fill="#3c60d2" stroke="#11100e"/>
+    <text x="660" y="642" class="cell sans light">−.33</text>
+
+    <!-- Row I -->
+    <rect x="176" y="686" width="88" height="88" fill="#f0bbb4" stroke="#11100e"/>
+    <text x="220" y="730" class="cell sans">+.11</text>
+    <rect x="264" y="686" width="88" height="88" fill="#6480db" stroke="#11100e"/>
+    <text x="308" y="730" class="cell sans light">−.27</text>
+    <rect x="352" y="686" width="88" height="88" fill="#8ca1e7" stroke="#11100e"/>
+    <text x="396" y="730" class="cell sans">−.19</text>
+    <rect x="440" y="686" width="88" height="88" fill="#d4ddf6" stroke="#11100e"/>
+    <text x="484" y="730" class="cell sans">−.06</text>
+    <rect x="528" y="686" width="88" height="88" fill="#e86357" stroke="#11100e"/>
+    <text x="572" y="730" class="cell sans light">+.33</text>
+    <rect x="616" y="686" width="88" height="88" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="660" y="730" class="cell sans">0</text>
+
+    <path d="M176 246 L704 774" stroke="#11100e" stroke-width="2.5" stroke-opacity=".18"/>
+    <rect x="524" y="242" width="96" height="96" fill="none" stroke="#11100e" stroke-width="3"/>
+    <rect x="172" y="594" width="96" height="96" fill="none" stroke="#11100e" stroke-width="3"/>
+  </g>
+
+  <g aria-label="Axis key">
+    <line x1="72" y1="807" x2="746" y2="807" class="rule"/>
+    <text x="72" y="836" class="micro sans">AXES</text>
+    <text x="155" y="836" class="sans" font-size="13">M  MARGIN</text>
+    <text x="270" y="836" class="sans" font-size="13">T  TYPE SCALE</text>
+    <text x="416" y="836" class="sans" font-size="13">W  WHITESPACE</text>
+    <text x="72" y="867" class="sans" font-size="13">D  DENSITY</text>
+    <text x="205" y="867" class="sans" font-size="13">H  HIERARCHY</text>
+    <text x="358" y="867" class="sans" font-size="13">I  IMAGE RATIO</text>
+  </g>
+
+  <g aria-label="Interpretation">
+    <line x1="820" y1="205" x2="820" y2="852" class="rule"/>
+    <text x="864" y="217" class="micro sans">HOW TO READ THE FIELD</text>
+    <text x="864" y="286" class="serif" font-size="47" letter-spacing="-1.3">Swap the axes.</text>
+    <text x="864" y="337" class="serif" font-size="47" letter-spacing="-1.3">The sign must flip.</text>
+    <text x="864" y="386" class="sans" font-size="20">Ω<tspan baseline-shift="sub" font-size="13">ij</tspan> = −Ω<tspan baseline-shift="sub" font-size="13">ji</tspan></text>
+
+    <line x1="864" y1="419" x2="1496" y2="419" class="hair"/>
+    <rect x="864" y="448" width="19" height="19" class="red"/>
+    <text x="902" y="463" class="micro sans">POSITIVE / DECLARED FACE ORIENTATION</text>
+    <rect x="864" y="486" width="19" height="19" class="blue"/>
+    <text x="902" y="501" class="micro sans">NEGATIVE / REVERSED ORIENTATION</text>
+    <rect x="864" y="524" width="19" height="19" fill="#e9e4d9" stroke="#11100e"/>
+    <text x="902" y="539" class="micro sans">ZERO / LOCALLY INTEGRABLE</text>
+
+    <text x="864" y="599" class="serif" font-size="33">A nonzero face does not close.</text>
+    <text x="864" y="640" class="sans" font-size="17">
+      <tspan x="864" dy="0">The four oriented edge judgments cannot be recovered</tspan>
+      <tspan x="864" dy="25">from one scalar potential on that square.</tspan>
+    </text>
+
+    <rect x="864" y="702" width="632" height="105" fill="#11100e"/>
+    <text x="889" y="731" class="micro" fill="#f4f0e7">LARGEST OBSERVED CLOSURE</text>
+    <text x="889" y="776" class="serif light" font-size="31">margin × hierarchy</text>
+    <text x="1437" y="777" class="sans hot" font-size="31" font-weight="700" text-anchor="end">+.44</text>
+
+    <text x="864" y="842" class="micro sans">AUDIT BEFORE STORY</text>
+    <text x="1037" y="842" class="sans" font-size="14">noise · order · context · missing cells</text>
+  </g>
+</svg>

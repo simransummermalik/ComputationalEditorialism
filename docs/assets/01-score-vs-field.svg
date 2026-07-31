@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="score-field-title score-field-desc">
+  <title id="score-field-title">From scalar score to judgment field</title>
+  <desc id="score-field-desc">An editorial diagram contrasts a one-dimensional ranking of layouts with an oriented network of local judgments. The network closes around a face whose circulation is measured by F equals d omega.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .ink { fill: #111111; }
+      .muted { fill: #68645c; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .rule { stroke: #111111; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+      .hairline { stroke: #111111; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+      .ghost-rule { stroke: #bbb4a8; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+      .cobalt-line { stroke: #2247ff; stroke-width: 4; fill: none; vector-effect: non-scaling-stroke; }
+      .red-line { stroke: #e33c2f; stroke-width: 4; fill: none; vector-effect: non-scaling-stroke; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 3.2px; }
+      .micro { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 19px; }
+      .formula { font-family: Georgia, "Times New Roman", serif; font-size: 36px; font-style: italic; }
+      .display { font-family: Georgia, "Times New Roman", serif; font-size: 78px; font-weight: 400; letter-spacing: -2.5px; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 2.4px; }
+      .number { font-family: Georgia, "Times New Roman", serif; font-size: 42px; }
+    </style>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/>
+    </marker>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2247ff"/>
+    </marker>
+  </defs>
+
+  <rect class="paper" width="1600" height="900"/>
+
+  <!-- Editorial furniture -->
+  <path class="hairline" d="M70 52H1530 M70 848H1530"/>
+  <text x="70" y="37" class="kicker ink">JUDGMENT GEOMETRY / FIELD NOTE 01</text>
+  <text x="1530" y="37" text-anchor="end" class="micro muted">COMPUTATIONAL AESTHETICS · 2026</text>
+  <text x="70" y="874" class="micro muted">SCALAR ORDER</text>
+  <text x="1530" y="874" text-anchor="end" class="micro muted">ORIENTED RELATIONS / CLOSED TESTS</text>
+  <path class="hairline" d="M48 52H61 M54 46V59 M1539 52H1552 M1546 46V59"/>
+
+  <!-- Hero title -->
+  <text x="70" y="137" class="display ink">A SCORE</text>
+  <text x="70" y="216" class="display ink">IS NOT A GEOMETRY<tspan class="cobalt">.</tspan></text>
+  <text x="1030" y="120" class="kicker cobalt">THE CHANGE IN VIEW</text>
+  <text x="1030" y="157" class="body ink">Stop asking only which object wins.</text>
+  <text x="1030" y="184" class="body ink">Ask whether the edge judgments close.</text>
+  <text x="1030" y="219" class="small muted">The relation—not the object—is the measurement.</text>
+  <path class="rule" d="M70 255H1530"/>
+
+  <!-- Column architecture -->
+  <path class="hairline" d="M770 285V815"/>
+  <text x="70" y="306" class="kicker ink">01 / SCALAR RANKING</text>
+  <rect x="573" y="286" width="147" height="28" fill="#111111"/>
+  <text x="646.5" y="305" text-anchor="middle" class="micro paper">COMPRESSED</text>
+
+  <text x="820" y="306" class="kicker ink">02 / JUDGMENT FIELD</text>
+  <rect x="1361" y="286" width="169" height="28" fill="#2247ff"/>
+  <text x="1445.5" y="305" text-anchor="middle" class="micro paper">RELATIONAL</text>
+
+  <!-- Scalar side -->
+  <text x="70" y="375" class="formula ink">s(x) = 8.7</text>
+  <text x="235" y="362" class="micro muted">ONE OBJECT</text>
+  <text x="235" y="384" class="micro muted">ONE NUMBER</text>
+
+  <path class="rule" d="M105 443V748" marker-end="url(#arrow-ink)"/>
+  <text x="105" y="424" text-anchor="middle" class="micro ink">HIGH</text>
+  <text x="105" y="779" text-anchor="middle" class="micro ink">LOW</text>
+  <path class="ghost-rule" d="M95 489H700 M95 600H700 M95 711H700" stroke-dasharray="3 6"/>
+
+  <g aria-label="Rank one, layout A, score 8.7">
+    <rect x="146" y="446" width="574" height="86" fill="#f8f5ed" stroke="#111111" stroke-width="2"/>
+    <rect x="146" y="446" width="10" height="86" fill="#2247ff"/>
+    <text x="178" y="478" class="micro muted">RANK 01</text>
+    <text x="178" y="509" class="serif ink" font-size="28">LAYOUT A</text>
+    <text x="681" y="501" text-anchor="end" class="number ink">8.7</text>
+  </g>
+  <g aria-label="Rank two, layout B, score 7.9">
+    <rect x="146" y="557" width="574" height="86" fill="#f8f5ed" stroke="#111111" stroke-width="1"/>
+    <text x="178" y="589" class="micro muted">RANK 02</text>
+    <text x="178" y="620" class="serif ink" font-size="28">LAYOUT B</text>
+    <text x="681" y="612" text-anchor="end" class="number ink">7.9</text>
+  </g>
+  <g aria-label="Rank three, layout C, score 7.4">
+    <rect x="146" y="668" width="574" height="86" fill="#f8f5ed" stroke="#111111" stroke-width="1"/>
+    <text x="178" y="700" class="micro muted">RANK 03</text>
+    <text x="178" y="731" class="serif ink" font-size="28">LAYOUT C</text>
+    <text x="681" y="723" text-anchor="end" class="number ink">7.4</text>
+  </g>
+  <text x="146" y="802" class="small muted">A clean order. Closed relations disappear.</text>
+
+  <!-- Field side -->
+  <text x="820" y="375" class="formula ink">ω(i,j) = logit P[j &gt; i]</text>
+  <text x="820" y="408" class="micro muted">LOCAL / ORIENTED / CONTEXTUAL</text>
+
+  <!-- Four artifact nodes -->
+  <g aria-label="Artifact A">
+    <rect x="850" y="471" width="136" height="92" fill="#f8f5ed" stroke="#111111" stroke-width="2"/>
+    <rect x="864" y="484" width="108" height="14" fill="#111111"/>
+    <rect x="864" y="507" width="45" height="40" fill="#d6d0c4"/>
+    <path class="hairline" d="M918 509H972 M918 518H965 M918 527H972 M918 536H954"/>
+    <circle cx="850" cy="471" r="15" fill="#111111"/>
+    <text x="850" y="476" text-anchor="middle" class="micro paper">A</text>
+  </g>
+  <g aria-label="Artifact B">
+    <rect x="1334" y="471" width="136" height="92" fill="#f8f5ed" stroke="#111111" stroke-width="2"/>
+    <rect x="1348" y="484" width="108" height="14" fill="#111111"/>
+    <rect x="1411" y="507" width="45" height="40" fill="#d6d0c4"/>
+    <path class="hairline" d="M1348 509H1402 M1348 518H1395 M1348 527H1402 M1348 536H1384"/>
+    <circle cx="1470" cy="471" r="15" fill="#111111"/>
+    <text x="1470" y="476" text-anchor="middle" class="micro paper">B</text>
+  </g>
+  <g aria-label="Artifact C">
+    <rect x="1334" y="699" width="136" height="92" fill="#f8f5ed" stroke="#111111" stroke-width="2"/>
+    <rect x="1348" y="712" width="60" height="65" fill="#d6d0c4"/>
+    <path class="hairline" d="M1417 714H1456 M1417 723H1456 M1417 732H1448 M1417 754H1456 M1417 763H1441"/>
+    <circle cx="1470" cy="791" r="15" fill="#111111"/>
+    <text x="1470" y="796" text-anchor="middle" class="micro paper">C</text>
+  </g>
+  <g aria-label="Artifact D">
+    <rect x="850" y="699" width="136" height="92" fill="#f8f5ed" stroke="#111111" stroke-width="2"/>
+    <rect x="864" y="712" width="108" height="30" fill="#d6d0c4"/>
+    <path class="hairline" d="M864 752H972 M864 761H954 M864 770H966"/>
+    <circle cx="850" cy="791" r="15" fill="#111111"/>
+    <text x="850" y="796" text-anchor="middle" class="micro paper">D</text>
+  </g>
+
+  <!-- Oriented field edges -->
+  <path class="cobalt-line" d="M1008 517H1312" marker-end="url(#arrow-cobalt)"/>
+  <path class="rule" d="M1402 584V677" marker-end="url(#arrow-ink)"/>
+  <path class="rule" d="M1312 745H1008" marker-end="url(#arrow-ink)"/>
+  <path class="rule" d="M918 677V584" marker-end="url(#arrow-ink)"/>
+  <text x="1160" y="503" text-anchor="middle" class="micro cobalt">ωAB = +0.84</text>
+  <text x="1423" y="636" class="micro ink">ωBC</text>
+  <text x="1160" y="769" text-anchor="middle" class="micro ink">ωCD</text>
+  <text x="898" y="636" text-anchor="end" class="micro ink">ωDA</text>
+
+  <!-- Face readout -->
+  <rect x="1042" y="571" width="236" height="142" fill="#111111"/>
+  <text x="1160" y="611" text-anchor="middle" class="micro paper">CLOSED-FACE TEST</text>
+  <text x="1160" y="661" text-anchor="middle" class="serif paper" font-size="48" font-style="italic">F = dω</text>
+  <path d="M1080 678H1240" stroke="#2247ff" stroke-width="4"/>
+  <text x="1160" y="700" text-anchor="middle" class="micro paper">CIRCULATION ≠ 0</text>
+
+  <!-- Bottom contrast labels -->
+  <rect x="70" y="815" width="650" height="5" fill="#111111"/>
+  <rect x="820" y="815" width="710" height="5" fill="#2247ff"/>
+  <text x="70" y="841" class="micro ink">QUESTION: WHO WINS?</text>
+  <text x="820" y="841" class="micro ink">QUESTION: DOES THE ANSWER CLOSE?</text>
+
+  <!-- Small accent register -->
+  <circle cx="1512" cy="255" r="6" fill="#e33c2f"/>
+  <path class="red-line" d="M1495 255H1529"/>
+</svg>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="strata-title strata-desc">
+  <title id="strata-title">Style coordinates versus judgment strata</title>
+  <desc id="strata-desc">A four-corner style square uses i and j as the only movement coordinates. Three offset field sheets show that the same complex can carry different judgment fields. Separate selector columns identify evaluator e, criterion q, and context c as indexes choosing a field rather than axes changing the layout.</desc>
+
+  <defs>
+    <style>
+      .paper { fill: #f2eee4; }
+      .paper-hi { fill: #faf7ef; }
+      .paper-mid { fill: #e7e1d6; }
+      .paper-low { fill: #d9d2c6; }
+      .ink { fill: #101010; }
+      .muted { fill: #6d685f; }
+      .cobalt { fill: #2247ff; }
+      .red { fill: #e33c2f; }
+      .rule { fill: none; stroke: #101010; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .hairline { fill: none; stroke: #101010; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .soft-line { fill: none; stroke: #aaa398; stroke-width: 1; vector-effect: non-scaling-stroke; }
+      .blue-line { fill: none; stroke: #2247ff; stroke-width: 4; vector-effect: non-scaling-stroke; }
+      .red-line { fill: none; stroke: #e33c2f; stroke-width: 3; vector-effect: non-scaling-stroke; }
+      .dash { stroke-dasharray: 5 7; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+      .micro { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.7px; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1.3px; }
+      .body { font-family: Arial, Helvetica, sans-serif; font-size: 17px; }
+      .display { font-family: Georgia, "Times New Roman", serif; font-size: 62px; font-weight: 400; letter-spacing: -2px; }
+      .formula { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-style: italic; }
+      .corner { font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-style: italic; }
+    </style>
+    <marker id="strata-arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#101010"/>
+    </marker>
+    <marker id="strata-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2247ff"/>
+    </marker>
+  </defs>
+
+  <rect class="paper" width="1600" height="900"/>
+
+  <!-- Editorial furniture -->
+  <path class="hairline" d="M60 50H1540 M60 850H1540"/>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 06</text>
+  <text x="1540" y="35" text-anchor="end" class="micro muted">COORDINATES MOVE · STRATA SELECT</text>
+  <text x="60" y="878" class="micro muted">SAME COMPLEX / PARALLEL JUDGMENT FIELDS</text>
+  <text x="1540" y="878" text-anchor="end" class="micro muted">ω[e,q,c] OVER (i,j)</text>
+
+  <!-- Hero -->
+  <text x="60" y="119" class="display ink">THE SQUARE STAYS<tspan class="cobalt">.</tspan></text>
+  <text x="60" y="181" class="display ink">THE FIELD CHANGES<tspan class="red">.</tspan></text>
+  <text x="920" y="105" class="kicker cobalt">ONE CRITICAL DISTINCTION</text>
+  <text x="920" y="140" class="body ink">Style coordinates tell you where you moved.</text>
+  <text x="920" y="168" class="body ink">Evaluator, criterion, and context tell you</text>
+  <text x="920" y="196" class="body ink">which field supplied the judgment.</text>
+
+  <rect x="60" y="222" width="930" height="36" fill="#101010"/>
+  <text x="78" y="246" class="micro paper">MOVE INSIDE THE FIELD · STYLE COORDINATES (i,j)</text>
+  <rect x="1020" y="222" width="520" height="36" fill="#2247ff"/>
+  <text x="1038" y="246" class="micro paper">SELECT THE FIELD · STRATUM INDEX [e,q,c]</text>
+
+  <!-- Offset field sheets: same cell complex, different indexed fields -->
+  <g aria-label="Three judgment fields layered over the same style complex">
+    <rect x="170" y="340" width="800" height="430" class="paper-low" stroke="#e33c2f" stroke-width="3"/>
+    <rect x="135" y="305" width="800" height="430" class="paper-mid" stroke="#2247ff" stroke-width="3"/>
+    <rect x="100" y="270" width="800" height="430" class="paper-hi" stroke="#101010" stroke-width="3"/>
+
+    <!-- Visible sheet spines -->
+    <rect x="900" y="305" width="35" height="430" fill="#2247ff"/>
+    <text x="917.5" y="520" transform="rotate(90 917.5 520)" text-anchor="middle" class="micro paper">FIELD [e42 / qTIMELESS / cPRESTIGE] · SAME (i,j)</text>
+    <rect x="935" y="340" width="35" height="430" fill="#e33c2f"/>
+    <text x="952.5" y="555" transform="rotate(90 952.5 555)" text-anchor="middle" class="micro paper">FIELD [e08 / qLUXURY / cPRICE] · SAME (i,j)</text>
+    <rect x="100" y="270" width="800" height="38" fill="#101010"/>
+    <text x="118" y="295" class="micro paper">ACTIVE FIELD · [e17 / qBEAUTIFUL / cNEUTRAL]</text>
+    <text x="882" y="295" text-anchor="end" class="micro cobalt">ω[e17,qB,cN]</text>
+  </g>
+
+  <!-- Front field: the actual style coordinate square -->
+  <g aria-label="Style coordinate square with i horizontal and j vertical">
+    <!-- v01 -->
+    <rect x="174" y="347" width="122" height="82" class="paper" stroke="#101010" stroke-width="2"/>
+    <rect x="185" y="359" width="100" height="9" fill="#101010"/>
+    <rect x="185" y="377" width="38" height="38" fill="#c6bfb4"/>
+    <path class="hairline" d="M230 378H285 M230 387H278 M230 396H285 M230 405H270"/>
+    <circle cx="174" cy="347" r="17" fill="#101010"/>
+    <text x="174" y="353" text-anchor="middle" class="corner paper">01</text>
+    <text x="174" y="449" class="micro ink">(i−, j+)</text>
+
+    <!-- v11 -->
+    <rect x="704" y="347" width="122" height="82" class="paper" stroke="#101010" stroke-width="2"/>
+    <rect x="720" y="359" width="90" height="9" fill="#101010"/>
+    <path class="hairline" d="M720 378H810 M720 387H798 M720 396H810"/>
+    <rect x="773" y="404" width="37" height="13" fill="#c6bfb4"/>
+    <circle cx="826" cy="347" r="17" fill="#101010"/>
+    <text x="826" y="353" text-anchor="middle" class="corner paper">11</text>
+    <text x="826" y="449" text-anchor="end" class="micro ink">(i+, j+)</text>
+
+    <!-- v00 -->
+    <rect x="174" y="572" width="122" height="82" class="paper" stroke="#101010" stroke-width="2"/>
+    <rect x="185" y="584" width="100" height="9" fill="#101010"/>
+    <rect x="185" y="601" width="48" height="41" fill="#c6bfb4"/>
+    <path class="hairline" d="M240 602H285 M240 611H280 M240 620H285 M240 629H272 M240 638H285"/>
+    <circle cx="174" cy="654" r="17" fill="#101010"/>
+    <text x="174" y="660" text-anchor="middle" class="corner paper">00</text>
+    <text x="174" y="681" class="micro ink">(i−, j−)</text>
+
+    <!-- v10 -->
+    <rect x="704" y="572" width="122" height="82" class="paper" stroke="#101010" stroke-width="2"/>
+    <rect x="720" y="584" width="90" height="9" fill="#101010"/>
+    <rect x="720" y="601" width="36" height="41" fill="#c6bfb4"/>
+    <path class="hairline" d="M763 602H810 M763 611H804 M763 620H810 M763 629H797 M763 638H810"/>
+    <circle cx="826" cy="654" r="17" fill="#101010"/>
+    <text x="826" y="660" text-anchor="middle" class="corner paper">10</text>
+    <text x="826" y="681" text-anchor="end" class="micro ink">(i+, j−)</text>
+
+    <!-- Positive coordinate edges -->
+    <path class="blue-line" d="M315 388H683" marker-end="url(#strata-arrow-blue)"/>
+    <path class="blue-line" d="M315 613H683" marker-end="url(#strata-arrow-blue)"/>
+    <path class="rule" d="M235 557V449" marker-end="url(#strata-arrow-black)"/>
+    <path class="rule" d="M765 557V449" marker-end="url(#strata-arrow-black)"/>
+    <rect x="446" y="370" width="108" height="31" class="paper" stroke="#2247ff"/>
+    <text x="500" y="391" text-anchor="middle" class="micro cobalt">i / STYLE</text>
+    <rect x="446" y="597" width="108" height="31" class="paper" stroke="#2247ff"/>
+    <text x="500" y="618" text-anchor="middle" class="micro cobalt">i / STYLE</text>
+    <rect x="191" y="486" width="88" height="31" class="paper" stroke="#101010"/>
+    <text x="235" y="507" text-anchor="middle" class="micro ink">j / STYLE</text>
+    <rect x="721" y="486" width="88" height="31" class="paper" stroke="#101010"/>
+    <text x="765" y="507" text-anchor="middle" class="micro ink">j / STYLE</text>
+
+    <!-- Field value carried by this selected stratum -->
+    <rect x="356" y="456" width="288" height="98" fill="#101010"/>
+    <rect x="356" y="456" width="8" height="98" fill="#e33c2f"/>
+    <text x="500" y="485" text-anchor="middle" class="micro paper">FIELD ON THIS COMPLEX</text>
+    <text x="500" y="526" text-anchor="middle" class="formula paper">ω[e,q,c](i,j)</text>
+    <text x="500" y="545" text-anchor="middle" class="micro cobalt">EDGES CHANGE · VERTICES STAY</text>
+  </g>
+
+  <!-- Coordinate axes below/left of sheet -->
+  <path class="hairline" d="M174 721H826" marker-end="url(#strata-arrow-black)"/>
+  <text x="500" y="746" text-anchor="middle" class="micro ink">i · STYLE COORDINATE · LOW TO HIGH</text>
+  <path class="hairline" d="M72 654V347" marker-end="url(#strata-arrow-black)"/>
+  <text x="54" y="500" transform="rotate(-90 54 500)" text-anchor="middle" class="micro ink">j · STYLE COORDINATE · LOW TO HIGH</text>
+  <circle cx="100" cy="700" r="5" fill="#e33c2f"/>
+
+  <!-- Index selectors: these choose a parallel field, never move a vertex -->
+  <g aria-label="Evaluator, criterion, and context select a judgment field">
+    <rect x="1020" y="270" width="520" height="400" class="paper-hi" stroke="#101010" stroke-width="2"/>
+    <rect x="1020" y="270" width="520" height="44" fill="#101010"/>
+    <text x="1038" y="298" class="micro paper">FIELD SELECTORS · NO GEOMETRIC MOVEMENT</text>
+
+    <!-- evaluator -->
+    <rect x="1042" y="337" width="145" height="280" fill="#f2eee4" stroke="#101010" stroke-width="2"/>
+    <rect x="1042" y="337" width="145" height="10" fill="#101010"/>
+    <text x="1058" y="376" class="index ink">e</text>
+    <text x="1084" y="375" class="label ink">EVALUATOR</text>
+    <text x="1058" y="401" class="micro muted">WHO JUDGES?</text>
+    <rect x="1058" y="427" width="113" height="40" fill="#2247ff"/>
+    <text x="1114.5" y="452" text-anchor="middle" class="micro paper">E017 / ACTIVE</text>
+    <rect x="1058" y="479" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1114.5" y="504" text-anchor="middle" class="micro ink">E042</text>
+    <rect x="1058" y="531" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1114.5" y="556" text-anchor="middle" class="micro ink">E105</text>
+    <circle cx="1115" cy="593" r="7" fill="#101010"/>
+
+    <!-- criterion -->
+    <rect x="1208" y="337" width="145" height="280" fill="#f2eee4" stroke="#2247ff" stroke-width="2"/>
+    <rect x="1208" y="337" width="145" height="10" fill="#2247ff"/>
+    <text x="1224" y="376" class="index cobalt">q</text>
+    <text x="1256" y="375" class="label ink">CRITERION</text>
+    <text x="1219" y="401" class="micro muted">WHAT QUESTION?</text>
+    <rect x="1224" y="427" width="113" height="40" fill="#2247ff"/>
+    <text x="1280.5" y="452" text-anchor="middle" class="micro paper">BEAUTIFUL</text>
+    <rect x="1224" y="479" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1280.5" y="504" text-anchor="middle" class="micro ink">TIMELESS</text>
+    <rect x="1224" y="531" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1280.5" y="556" text-anchor="middle" class="micro ink">LUXURIOUS</text>
+    <circle cx="1281" cy="593" r="7" fill="#2247ff"/>
+
+    <!-- context -->
+    <rect x="1374" y="337" width="145" height="280" fill="#f2eee4" stroke="#e33c2f" stroke-width="2"/>
+    <rect x="1374" y="337" width="145" height="10" fill="#e33c2f"/>
+    <text x="1390" y="376" class="index red">c</text>
+    <text x="1422" y="375" class="label ink">CONTEXT</text>
+    <text x="1390" y="401" class="micro muted">WHICH FRAME?</text>
+    <rect x="1390" y="427" width="113" height="40" fill="#2247ff"/>
+    <text x="1446.5" y="452" text-anchor="middle" class="micro paper">NEUTRAL</text>
+    <rect x="1390" y="479" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1446.5" y="504" text-anchor="middle" class="micro ink">PRESTIGE</text>
+    <rect x="1390" y="531" width="113" height="40" fill="none" stroke="#101010"/>
+    <text x="1446.5" y="556" text-anchor="middle" class="micro ink">PRICE CUE</text>
+    <circle cx="1447" cy="593" r="7" fill="#e33c2f"/>
+
+    <!-- Three selectors combine into one indexed field -->
+    <path class="hairline dash" d="M1115 617V645H1280 M1281 617V645 M1447 617V645H1280"/>
+    <path class="hairline" d="M1280 645V684" marker-end="url(#strata-arrow-black)"/>
+  </g>
+
+  <rect x="1020" y="696" width="520" height="104" fill="#101010"/>
+  <rect x="1020" y="696" width="10" height="104" fill="#2247ff"/>
+  <text x="1280" y="729" text-anchor="middle" class="micro paper">THE SELECTED STRATUM</text>
+  <text x="1280" y="765" text-anchor="middle" class="formula paper">ω[e17,qB,cN]</text>
+  <text x="1280" y="789" text-anchor="middle" class="micro cobalt">SAME (i,j) · DIFFERENT EDGE VALUES</text>
+
+  <text x="1020" y="829" class="micro ink">WHERE = (i,j)</text>
+  <text x="1540" y="829" text-anchor="end" class="micro ink">WHICH FIELD = [e,q,c]</text>
+
+  <!-- Registration marks -->
+  <path class="hairline" d="M40 50H52 M46 44V56 M1548 50H1560 M1554 44V56"/>
+</svg>
