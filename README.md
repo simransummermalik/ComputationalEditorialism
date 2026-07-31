@@ -73,7 +73,7 @@ ranking must delete.
 > The renderer, browser pilot, response pipeline, shift benchmark, validated
 > style-square core, potential projection, circulation metrics, and synthetic
 > demonstration are implemented. The checked-in human manifest still contains
-> isolated edges, so it cannot yet support a human curvature result.
+> isolated edges, so it cannot yet support a human circulation result.
 > **No human finding is claimed.** Recruitment remains blocked on ethics review,
 > perceptibility validation, model-recovery simulation, power analysis, and a
 > face-complete manifest.
@@ -386,7 +386,7 @@ This projection is implemented without third-party dependencies.
 
 ---
 
-### 06 · Expand one loop into a style-curvature matrix
+### 06 · Expand one loop into a judgment 2-form matrix
 
 With \(d\) registered style directions, every direction pair contributes one
 oriented face value. Arrange the \(\binom d2\) values into a skew-symmetric
@@ -406,7 +406,7 @@ matrix:
   <img
     src="docs/assets/03-curvature-matrix.svg"
     width="100%"
-    alt="A skew-symmetric style-curvature matrix comparing pairs of visual style directions"
+    alt="A skew-symmetric square-circulation matrix comparing pairs of visual style directions"
   />
 </p>
 
@@ -418,7 +418,7 @@ The matrix asks:
 - Is the defect concentrated in typography, composition, contrast, or their
   crossings?
 - Does the same signed structure recur across different content?
-- Do “beautiful,” “timeless,” and “coherent” produce different 2-forms?
+- Do different registered judgment questions produce different 2-forms?
 - Does a computational model preserve the human matrix or flatten it?
 
 Its Frobenius norm
@@ -529,6 +529,24 @@ transformations.
 The scalar null is allowed to win. If reliable circulation is absent, the
 correct conclusion is that the tested style neighborhood is well represented by
 a score.
+
+---
+
+## Epilogue · The result is not a slogan
+
+The project does not need to announce that taste is objective, irrational,
+universal, or impossible to model.
+
+It can end in three scientifically useful places:
+
+| Ending | Evidence | Meaning |
+|---|---|---|
+| **The score survives** | Reliable faces satisfy \(F\approx0\) | Scalar ranking is adequate in the tested neighborhood |
+| **The score breaks locally** | Specific faces replicate with \(F\neq0\) | Scalar representability fails for named style-direction pairs |
+| **The model gets the geometry wrong** | Edge accuracy is high but 2-form alignment is low | Prediction hid a representational mismatch |
+
+The breakthrough is not the word “curvature.” It is an experiment capable of
+distinguishing these endings.
 
 ---
 
@@ -651,6 +669,20 @@ where:
 - \(q\) is the criterion being asked, such as `beautiful` or `timeless`;
 - \(c\) is the presentation context;
 - \(k\) is a controlled layout or context intervention.
+
+<p align="center">
+  <img
+    src="docs/assets/05-strata-vs-coordinates.svg"
+    width="100%"
+    alt="Style transformations form the square while evaluator, criterion, and context select separate judgment fields over the same complex"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 05 · Coordinates move the artifact. Evaluator, criterion, and context select which judgment field is measured over the same complex.</sub></p>
+
+> **Coordinates move artifacts. Strata select a field.** There are no arrows
+> between evaluators or criteria because the experiment does not define them as
+> geometric transformations.
 
 Let a deterministic renderer produce an artifact
 
@@ -780,13 +812,13 @@ permits it.
 
 <p align="center">
   <img
-    src="docs/assets/05-intervention-atlas.svg"
+    src="docs/assets/06-intervention-atlas.svg"
     width="100%"
     alt="An atlas of eight layout style coordinates and four separately indexed context cues"
   />
 </p>
 
-<p align="center"><sub>FIGURE 05 · Eight layout directions can form style faces. Four context cues remain separate field indices unless a new experiment explicitly registers them as transformations.</sub></p>
+<p align="center"><sub>FIGURE 06 · Eight layout directions can form style faces. Four context cues remain separate field indices unless a new experiment explicitly registers them as transformations.</sub></p>
 
 > **Renderer-visible does not mean perceptually validated.** The software audit
 > confirms that an active control changed. Human perceptibility and construct
@@ -925,6 +957,9 @@ flowchart LR
 
 The existing data path underneath the geometry layer remains:
 
+<details>
+<summary><strong>Open the complete implemented data path</strong></summary>
+
 ```text
 seed + registered configuration
              |
@@ -954,6 +989,8 @@ private raw JSON --> normalizer       reproducible benchmark report
        v
 private CSV + quality report + run manifest
 ```
+
+</details>
 
 The renderer audit imports the same pure `visualControls` function used by the
 browser. It does not maintain a second approximate renderer mapping. That makes
@@ -1029,6 +1066,9 @@ against the new server manifest.
 
 ## Custom runs
 
+<details>
+<summary><strong>Open alternate manifest, benchmark, and analysis commands</strong></summary>
+
 ### Generate another manifest
 
 ```bash
@@ -1081,6 +1121,8 @@ python3 scripts/analyze_responses.py \
 
 The analyzer is descriptive. It verifies and normalizes raw records; it does not
 silently run the preregistered confirmatory mixed-effects analysis.
+
+</details>
 
 ## Current single-edge computational benchmark
 
@@ -1191,6 +1233,24 @@ human data, effects must instead be estimated from observed choices with the
 uncertainty, clustering, reliability limits, and multiplicity rules specified in
 [docs/analysis-plan.md](docs/analysis-plan.md).
 
+### Closed-face benchmark contract
+
+The geometry layer adds result objects that cannot be recovered from the
+single-edge metric table alone:
+
+| Unit | Object | Required evaluation |
+|---|---|---|
+| Potential projection | \(U^*\) and residual \(r\) | Gradient/residual energy, calibration, null recovery |
+| Face | \(F=d\omega\) | Uncertainty interval, circulation error, reliable-face sign agreement |
+| Field | \(\mathbf F^{\mathrm H}\) versus \(\mathbf F^{\mathrm M}\) | 2-form cosine/correlation, scale error, reliability ceiling |
+| Transfer | Held-out content or direction pair | Face-complete generalization without linked-edge leakage |
+
+> **Pooling can manufacture geometry.** Population logits can circulate even
+> when every individual has a scalar utility. The inferential order must be
+> evaluator-level estimation first, population distribution second.
+
+These human metrics are a registered target, not an implemented human result.
+
 ## Browser study
 
 > **LOCAL PROTOTYPE · PAIRWISE · NOT FACE-COMPLETE**
@@ -1243,6 +1303,9 @@ batch.
 browser application and exact trial manifest and accepts pseudonymous batches at
 `POST /api/responses`.
 
+<details>
+<summary><strong>Open the server validation, privacy, and deployment boundary</strong></summary>
+
 Accepted batches must satisfy all of the following:
 
 - exact schema version `1.0`;
@@ -1278,6 +1341,8 @@ and incident-response controls.
 Concretely, the prototype does not provide TLS, investigator authentication,
 rate limiting, production access control, managed backups, centralized
 monitoring, or institution-approved deployment infrastructure.
+
+</details>
 
 ## Response normalization
 
@@ -1338,6 +1403,9 @@ envelopes are not expected to be byte-identical across separate executions.
 
 ## Repository map
 
+<details>
+<summary><strong>Open the complete repository tree</strong></summary>
+
 ```text
 .
 ├── data/
@@ -1347,7 +1415,11 @@ envelopes are not expected to be byte-identical across separate executions.
 │   │   ├── 01-score-vs-field.svg
 │   │   ├── 02-style-loop.svg
 │   │   ├── 03-curvature-matrix.svg
-│   │   └── 04-experiment-pipeline.svg
+│   │   ├── 04-experiment-pipeline.svg
+│   │   ├── 05-strata-vs-coordinates.svg
+│   │   ├── 06-intervention-atlas.svg
+│   │   ├── 07-result-grammar.svg
+│   │   └── 08-study-interface.svg
 │   ├── analysis-plan.md                    statistical and benchmark analysis
 │   ├── data-dictionary.md                  canonical schemas and release tiers
 │   ├── ethics-and-irb.md                   review and prelaunch requirements
@@ -1388,6 +1460,8 @@ envelopes are not expected to be byte-identical across separate executions.
     ├── study_logic.js                      pure state and schedule logic
     └── styles.css                          responsive editorial renderer
 ```
+
+</details>
 
 Local human-response files and derived response outputs are ignored by Git.
 

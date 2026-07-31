@@ -41,7 +41,7 @@
 
   <!-- Editorial furniture -->
   <path class="hairline" d="M60 50H1540 M60 850H1540"/>
-  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 06</text>
+  <text x="60" y="35" class="kicker ink">JUDGMENT GEOMETRY / PLATE 05</text>
   <text x="1540" y="35" text-anchor="end" class="micro muted">COORDINATES MOVE · STRATA SELECT</text>
   <text x="60" y="878" class="micro muted">SAME COMPLEX / PARALLEL JUDGMENT FIELDS</text>
   <text x="1540" y="878" text-anchor="end" class="micro muted">ω[e,q,c] OVER (i,j)</text>

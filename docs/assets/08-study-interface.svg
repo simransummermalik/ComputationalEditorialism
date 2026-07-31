@@ -138,7 +138,7 @@
     <text x="882" y="268" class="micro ink">DELAYED + MIRRORED</text>
     <rect x="842" y="294" width="330" height="365" class="paper-hi" stroke="#111111" stroke-width="2"/>
     <rect x="842" y="294" width="330" height="32" class="cobalt"/>
-    <text x="860" y="315" class="micro paper">SESSION 02 / +7 DAYS</text>
+    <text x="860" y="315" class="micro paper">LATER BLOCK / SEPARATED</text>
     <text x="1007" y="355" class="micro ink" text-anchor="middle">SAME LOGICAL COMPARISON</text>
 
     <path d="M891 392C934 363 976 363 1013 392" fill="none" stroke="#2247ff" stroke-width="2" marker-end="url(#si-arrow-cobalt)"/>
@@ -205,13 +205,13 @@
     <text x="60" y="742" class="micro muted">NORMALIZATION TEST</text>
 
     <rect x="60" y="765" width="332" height="53" class="paper-hi" stroke="#111111"/>
-    <text x="79" y="787" class="micro muted">RAW / SESSION 01</text>
+    <text x="79" y="787" class="micro muted">RAW / FIRST DISPLAY</text>
     <text x="79" y="808" class="sans ink" font-size="16">RIGHT selected · high on right</text>
 
     <line x1="410" y1="791" x2="461" y2="791" class="hair" marker-end="url(#si-arrow)"/>
 
     <rect x="480" y="765" width="332" height="53" class="paper-hi" stroke="#111111"/>
-    <text x="499" y="787" class="micro muted">RAW / SESSION 02</text>
+    <text x="499" y="787" class="micro muted">RAW / MIRRORED REPEAT</text>
     <text x="499" y="808" class="sans ink" font-size="16">LEFT selected · high on left</text>
 
     <line x1="830" y1="791" x2="881" y2="791" class="hair" marker-end="url(#si-arrow)"/>
