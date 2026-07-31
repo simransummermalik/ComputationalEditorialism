@@ -73,7 +73,8 @@ power analysis, timing result, or authorization to collect human data.
 ```
 
 `observation` is optional so the same record type can represent an assigned but
-unanswered trial.
+unanswered trial. The example shows the canonical Python `Observation` shape;
+the current browser batch does not collect `noticed` or `confidence`.
 
 ### Top level
 
@@ -187,8 +188,8 @@ they must not be encoded deceptively as a one-variable intervention.
 |---|---|---:|---|
 | `choice_left` | boolean | yes if `observation` exists | `true` if left selected and `false` if right selected. The canonical `Observation` class is currently binary. |
 | `choice_probability` | number | no | Predicted probability of choosing left, \([0,1]\). Primarily for synthetic/model observations; a deterministic human choice is not automatically a calibrated probability. |
-| `noticed` | boolean | yes if `observation` exists | Response to the implemented noticed/perceptibility field. It is not inferred from preference. |
-| `confidence` | number | yes if `observation` exists | Participant/model confidence normalized to \([0,1]\). |
+| `noticed` | boolean | yes in canonical `Observation`; optional in a server response | Explicit notice/perceptibility response when an approved instrument collects one. The current browser UI does not. It is never inferred from preference. |
+| `confidence` | number | yes in canonical `Observation`; optional in a server response | Explicit participant or model confidence normalized to \([0,1]\). The current browser UI does not collect it. |
 | `response_ms` | integer | yes if `observation` exists | Client-measured time from stable trial display to response; strictly positive. |
 
 Human, synthetic, and model observations must not be mixed without provenance.

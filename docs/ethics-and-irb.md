@@ -29,7 +29,9 @@ Recorded research data may include:
 
 - pairwise choice;
 - response latency;
-- optional confidence and whether an intervention was noticed;
+- optional confidence and intervention-notice fields only if they are later
+  added to the approved instrument; the current browser UI does not collect
+  either field;
 - coarse design-training/experience bands;
 - coarse device/browser information;
 - random participant and session pseudonyms.
@@ -229,9 +231,14 @@ The included server binds to loopback by default and writes under
 
 - does not provide TLS;
 - does not authenticate investigators;
-- validates only a minimal response envelope;
-- preserves additional client-supplied keys;
-- may expose client network addresses through ordinary process/access logging;
+- validates schema `1.0`, adult/consent linkage, exact manifest identity,
+  registered trial membership, single-arm membership, and strict field
+  allowlists;
+- strips additional client-supplied keys and derives cohort, assignment arm,
+  interface-check scores, and renderer provenance server-side;
+- overrides the default request log so the emitted line does not contain the
+  client-address field;
+- writes accepted response files atomically with mode `0600`;
 - is not designed for untrusted internet traffic.
 
 Therefore it may be used for local software testing but not public recruitment.
