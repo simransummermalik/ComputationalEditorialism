@@ -250,7 +250,7 @@ evidence of temporal stability. A claim about actual temporal drift requires
 longitudinal measurement or independently sampled historical cohorts with
 validated stimulus and context controls.
 
-### Preference geometry
+### Judgment geometry
 
 "Geometry" is justified only as the measured relation among response-effect
 vectors—directions, distances, angles, and stable/unstable transformation axes.
@@ -311,4 +311,3 @@ Before submission:
 7. narrow or delete "first" if the evidence no longer supports it.
 
 Originality should rest on the artifact and experiment, not on a brand name.
-

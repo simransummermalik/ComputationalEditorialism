@@ -12,19 +12,53 @@ import math
 import os
 import re
 import statistics
+import sys
 import tempfile
 from collections import Counter, defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
+import platform
 from typing import Any, Iterable
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+
+from judgment_geometry.io import read_trials  # noqa: E402
 
 
 SAFE_SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{8,128}$")
 SAFE_CHOICES = {"left", "right", "tie", "skip"}
+SAFE_PAID_EXPERIENCE = {"none", "under_one", "one_plus", "prefer_not"}
+SAFE_FORMAL_EXPERIENCE = {"none", "under_two", "two_plus", "prefer_not"}
 ATTENTION_EXPECTED = {"attention-01": "right", "attention-02": "left"}
 
 
 def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def source_tree_sha256() -> str:
+    digest = hashlib.sha256()
+    sources = [
+        Path(__file__).resolve(),
+        *sorted((REPOSITORY_ROOT / "src" / "judgment_geometry").glob("*.py")),
+    ]
+    for source in sources:
+        relative = source.relative_to(REPOSITORY_ROOT).as_posix()
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(source.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
 
 
 def first(value: dict[str, Any], *names: str, default: Any = None) -> Any:
@@ -39,37 +73,14 @@ def load_trial_metadata(path: Path | None) -> dict[str, dict[str, Any]]:
         return {}
     if not path.is_file():
         raise FileNotFoundError(f"trial manifest does not exist: {path}")
-    text = path.read_text(encoding="utf-8")
-    try:
-        raw = json.loads(text)
-        if isinstance(raw, dict):
-            trials = raw.get("trials", [raw])
-        else:
-            trials = raw
-    except json.JSONDecodeError:
-        trials = [
-            json.loads(line)
-            for line in text.splitlines()
-            if line.strip()
-        ]
-    if not isinstance(trials, list):
-        raise ValueError("trial manifest must be an array or contain a trials array")
-
     output: dict[str, dict[str, Any]] = {}
-    for record in trials:
-        if not isinstance(record, dict):
-            continue
-        trial = record.get("trial", record)
-        if not isinstance(trial, dict):
-            continue
-        trial_id = first(trial, "trial_id", "trialId", "id")
-        if trial_id is not None:
-            normalized_id = str(trial_id)
-            if normalized_id in output:
-                raise ValueError(f"duplicate trial_id in manifest: {normalized_id}")
-            value = dict(trial)
-            value["_logical_key"] = logical_trial_key(value)
-            output[normalized_id] = value
+    for parsed_trial in read_trials(path):
+        value = parsed_trial.to_dict()
+        normalized_id = parsed_trial.trial_id
+        if normalized_id in output:
+            raise ValueError(f"duplicate trial_id in manifest: {normalized_id}")
+        value["_logical_key"] = logical_trial_key(value)
+        output[normalized_id] = value
 
     if not output:
         raise ValueError("trial manifest contains no valid trials")
@@ -100,6 +111,17 @@ def logical_trial_key(trial: dict[str, Any]) -> str:
     return "|".join(str(value) for value in values)
 
 
+def derive_cohort(paid_experience: str, formal_experience: str) -> str:
+    if paid_experience == "one_plus" or formal_experience == "two_plus":
+        return "design_trained"
+    if (
+        paid_experience in {"none", "under_one"}
+        and formal_experience in {"none", "under_two"}
+    ):
+        return "novice"
+    return "unspecified"
+
+
 def iter_session_files(directory: Path) -> Iterable[Path]:
     if not directory.exists():
         raise FileNotFoundError(f"response directory does not exist: {directory}")
@@ -120,6 +142,8 @@ def normalize_sessions(
         payload = read_json(path)
         if not isinstance(payload, dict):
             raise ValueError(f"{path}: root must be an object")
+        if payload.get("schema_version") != "1.0":
+            raise ValueError(f"{path}: unsupported or missing schema_version")
         session_id = str(first(payload, "session_id", "sessionId", default=""))
         if not SAFE_SESSION_ID.fullmatch(session_id):
             raise ValueError(f"{path}: invalid session_id")
@@ -137,6 +161,32 @@ def normalize_sessions(
         cohort = payload.get("cohort", "unspecified")
         if cohort not in {"design_trained", "novice", "unspecified"}:
             raise ValueError(f"{path}: invalid cohort")
+        eligibility_adult = payload.get("eligibility_adult")
+        if eligibility_adult is not True:
+            raise ValueError(f"{path}: adult eligibility must be true")
+        paid_experience = payload.get("paid_experience")
+        formal_experience = payload.get("formal_experience")
+        if (paid_experience is None) != (formal_experience is None):
+            raise ValueError(f"{path}: incomplete experience bands")
+        if paid_experience is not None:
+            if paid_experience not in SAFE_PAID_EXPERIENCE:
+                raise ValueError(f"{path}: invalid paid_experience")
+            if formal_experience not in SAFE_FORMAL_EXPERIENCE:
+                raise ValueError(f"{path}: invalid formal_experience")
+            derived_cohort = derive_cohort(
+                paid_experience, formal_experience
+            )
+            if cohort != derived_cohort:
+                raise ValueError(f"{path}: cohort does not match experience bands")
+        else:
+            raise ValueError(f"{path}: human record is missing experience bands")
+        if (
+            not isinstance(payload.get("consent_version"), str)
+            or not payload.get("consent_version")
+            or not isinstance(payload.get("consented_at"), str)
+            or not payload.get("consented_at")
+        ):
+            raise ValueError(f"{path}: human record is missing consent linkage")
         study_version = payload.get("study_version")
         if study_version is not None and (
             not isinstance(study_version, str) or len(study_version) > 256
@@ -175,8 +225,13 @@ def normalize_sessions(
         session_record = {
             "session_id": session_id,
             "cohort": cohort,
+            "paid_experience": paid_experience,
+            "formal_experience": formal_experience,
             "study_version": study_version,
             "manifest_sha256": payload.get("manifest_sha256"),
+            "renderer_bundle_sha256": payload.get(
+                "renderer_bundle_sha256"
+            ),
             "response_count": len(responses),
             "received_at": payload.get("received_at"),
             "source_file": path.name,
@@ -307,6 +362,11 @@ def normalize_sessions(
                 }
             )
         session_record["assignment_arm"] = session_assignment_arm
+        supplied_assignment_arm = payload.get("assignment_arm")
+        if supplied_assignment_arm is not None and (
+            supplied_assignment_arm != session_assignment_arm
+        ):
+            raise ValueError(f"{path}: assignment_arm does not match manifest")
     return sessions, rows
 
 
@@ -436,7 +496,8 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         protected = {
             key: (
                 "'" + value
-                if isinstance(value, str) and value.startswith(("=", "+", "-", "@"))
+                if isinstance(value, str)
+                and value.lstrip().startswith(("=", "+", "-", "@"))
                 else value
             )
             for key, value in row.items()
@@ -478,6 +539,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("results/response_quality.json"),
     )
+    parser.add_argument(
+        "--run-manifest",
+        type=Path,
+        default=Path("results/analysis_run_manifest.json"),
+    )
     return parser.parse_args()
 
 
@@ -491,10 +557,58 @@ def main() -> None:
         expected_manifest_sha256=manifest_sha256,
     )
     report = summarize(sessions, rows)
+    response_files = list(iter_session_files(args.responses))
+    report["provenance"] = {
+        "manifest_sha256": manifest_sha256,
+        "raw_response_files": [
+            {"filename": path.name, "sha256": sha256_file(path)}
+            for path in response_files
+        ],
+        "source_tree_sha256": source_tree_sha256(),
+        "software": {
+            "python": platform.python_version(),
+            "schema_version": "1.0",
+        },
+        "analysis_config": {
+            "descriptive_only": True,
+            "random_seeds": [],
+            "duplicate_session_rule": "keep lexicographically first file",
+        },
+        "exclusion_log": [],
+    }
     write_csv(args.csv, rows)
+    report["provenance"]["normalized_csv_sha256"] = sha256_file(args.csv)
     atomic_private_text_write(
         args.summary,
         json.dumps(report, indent=2, sort_keys=True) + "\n",
+    )
+    run_manifest = {
+        "schema_version": "1.0",
+        "created_at": datetime.now(UTC).isoformat(),
+        "analysis": "judgment-geometry-descriptive-pilot",
+        "inputs": {
+            "trial_manifest": {
+                "filename": args.trials.name,
+                "sha256": manifest_sha256,
+            },
+            "response_files": report["provenance"]["raw_response_files"],
+        },
+        "source_tree_sha256": report["provenance"]["source_tree_sha256"],
+        "software": report["provenance"]["software"],
+        "outputs": {
+            "normalized_csv": {
+                "filename": args.csv.name,
+                "sha256": sha256_file(args.csv),
+            },
+            "quality_summary": {
+                "filename": args.summary.name,
+                "sha256": sha256_file(args.summary),
+            },
+        },
+    }
+    atomic_private_text_write(
+        args.run_manifest,
+        json.dumps(run_manifest, indent=2, sort_keys=True) + "\n",
     )
     print(
         f"Normalized {report['response_count']} responses "
@@ -502,6 +616,7 @@ def main() -> None:
     )
     print(f"CSV: {args.csv}")
     print(f"Quality report: {args.summary}")
+    print(f"Run manifest: {args.run_manifest}")
 
 
 if __name__ == "__main__":

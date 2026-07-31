@@ -16,6 +16,7 @@ import os
 import posixpath
 import re
 import secrets
+import sys
 import tempfile
 from datetime import UTC, datetime
 from http import HTTPStatus
@@ -25,15 +26,34 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPOSITORY_ROOT / "src"))
+
+from judgment_geometry.io import read_trials  # noqa: E402
+
+
 MAX_BODY_BYTES = 2_000_000
 SAFE_ID = re.compile(r"^[A-Za-z0-9_-]{8,128}$")
 SAFE_COHORTS = {"design_trained", "novice", "unspecified"}
 SAFE_RESPONSE_CHOICES = {"left", "right", "tie", "skip"}
+SAFE_PAID_EXPERIENCE = {"none", "under_one", "one_plus", "prefer_not"}
+SAFE_FORMAL_EXPERIENCE = {"none", "under_two", "two_plus", "prefer_not"}
 ATTENTION_EXPECTED = {"attention-01": "right", "attention-02": "left"}
 
 
 def utc_now() -> str:
     return datetime.now(UTC).isoformat()
+
+
+def derive_cohort(paid_experience: str, formal_experience: str) -> str:
+    if paid_experience == "one_plus" or formal_experience == "two_plus":
+        return "design_trained"
+    if (
+        paid_experience in {"none", "under_one"}
+        and formal_experience in {"none", "under_two"}
+    ):
+        return "novice"
+    return "unspecified"
 
 
 def validate_payload(value: Any) -> dict[str, Any]:
@@ -106,12 +126,26 @@ def validate_payload(value: Any) -> dict[str, Any]:
             cleaned["noticed"] = response["noticed"]
         clean_responses.append(cleaned)
 
-    version = value.get("schema_version", "1.0")
+    version = value.get("schema_version")
     if version != "1.0":
         raise ValueError(f"unsupported schema_version: {version!r}")
-    cohort = value.get("cohort", "unspecified")
-    if cohort not in SAFE_COHORTS:
+    submitted_cohort = value.get("cohort", "unspecified")
+    if submitted_cohort not in SAFE_COHORTS:
         raise ValueError(f"cohort must be one of {sorted(SAFE_COHORTS)}")
+    paid_experience = value.get("paid_experience")
+    formal_experience = value.get("formal_experience")
+    if (paid_experience is None) != (formal_experience is None):
+        raise ValueError(
+            "paid_experience and formal_experience must be supplied together"
+        )
+    if paid_experience is not None:
+        if paid_experience not in SAFE_PAID_EXPERIENCE:
+            raise ValueError("paid_experience is invalid")
+        if formal_experience not in SAFE_FORMAL_EXPERIENCE:
+            raise ValueError("formal_experience is invalid")
+        cohort = derive_cohort(paid_experience, formal_experience)
+    else:
+        cohort = submitted_cohort
 
     sanitized: dict[str, Any] = {
         "schema_version": "1.0",
@@ -120,6 +154,9 @@ def validate_payload(value: Any) -> dict[str, Any]:
         "responses": clean_responses,
         "received_at": utc_now(),
     }
+    if paid_experience is not None:
+        sanitized["paid_experience"] = paid_experience
+        sanitized["formal_experience"] = formal_experience
     adult = value.get("eligibility_adult")
     if adult is not None:
         if not isinstance(adult, bool):
@@ -198,6 +235,43 @@ def atomic_json_write(destination: Path, payload: dict[str, Any]) -> None:
         raise
 
 
+def load_manifest_registry(
+    manifest_path: Path,
+) -> tuple[str, dict[str, str]]:
+    """Return the raw-byte digest and trial-to-assignment-arm registry."""
+
+    raw = manifest_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    registry: dict[str, str] = {}
+    for trial in read_trials(manifest_path):
+        trial_id = trial.trial_id
+        assignment_arm = trial.assignment_arm or trial.evaluator_id
+        if trial_id in registry:
+            raise ValueError(f"manifest contains duplicate trial_id {trial_id!r}")
+        registry[trial_id] = assignment_arm
+    if not registry:
+        raise ValueError("manifest contains no trials")
+    return digest, registry
+
+
+def renderer_bundle_sha256(root: Path) -> str:
+    """Hash the exact browser sources that determine trial presentation."""
+
+    digest = hashlib.sha256()
+    for relative in (
+        "web/render_contract.js",
+        "web/study_logic.js",
+        "web/app.js",
+        "web/styles.css",
+    ):
+        source = root / relative
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(source.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
 def handler_factory(root: Path, response_dir: Path):
     manifest_path = root / "data" / "trials.json"
 
@@ -231,7 +305,6 @@ def handler_factory(root: Path, response_dir: Path):
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.end_headers()
             self.wfile.write(body)
@@ -298,21 +371,45 @@ def handler_factory(root: Path, response_dir: Path):
                     "consented_at"
                 ):
                     raise ValueError("consent version and time are required")
+                if "paid_experience" not in payload:
+                    raise ValueError(
+                        "coarse paid and formal experience bands are required"
+                    )
                 if not manifest_path.is_file():
                     raise ValueError("server trial manifest is unavailable")
-                expected_manifest_hash = hashlib.sha256(
-                    manifest_path.read_bytes()
-                ).hexdigest()
+                expected_manifest_hash, trial_registry = load_manifest_registry(
+                    manifest_path
+                )
                 supplied_manifest_hash = payload.get("manifest_sha256")
                 if supplied_manifest_hash != expected_manifest_hash:
                     raise ValueError("manifest_sha256 does not match server trials")
+                assignment_arms: set[str] = set()
+                for response in payload["responses"]:
+                    trial_id = response["trial_id"]
+                    if trial_id not in trial_registry:
+                        raise ValueError(
+                            f"response references unknown trial_id {trial_id!r}"
+                        )
+                    assignment_arms.add(trial_registry[trial_id])
+                if len(assignment_arms) != 1:
+                    raise ValueError("responses must belong to one assignment arm")
+                payload["assignment_arm"] = assignment_arms.pop()
+                payload["renderer_bundle_sha256"] = renderer_bundle_sha256(
+                    root
+                )
                 receipt = secrets.token_urlsafe(12)
                 timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S.%fZ")
                 destination = response_dir / (
                     f"{timestamp}_{payload['session_id']}_{receipt}.json"
                 )
                 atomic_json_write(destination, payload)
-            except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+            except (
+                UnicodeDecodeError,
+                json.JSONDecodeError,
+                KeyError,
+                TypeError,
+                ValueError,
+            ) as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
             except OSError:
@@ -328,11 +425,15 @@ def handler_factory(root: Path, response_dir: Path):
             )
 
         def end_headers(self) -> None:
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Frame-Options", "DENY")
+            # The controlled renderer sets per-trial CSS variables through the
+            # CSSOM; inline style permission is limited to styles, never scripts.
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                "default-src 'self'; script-src 'self'; "
+                "style-src 'self' 'unsafe-inline'; "
                 "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
                 "base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
             )
@@ -363,7 +464,7 @@ def parse_args() -> argparse.Namespace:
         "--response-dir",
         type=Path,
         default=Path("data/responses"),
-        help="directory for de-identified response JSON",
+        help="dedicated directory for pseudonymous response JSON",
     )
     return parser.parse_args()
 

@@ -34,6 +34,13 @@ Raw response files are read-only. All joins and derived variables are created by
 script. A trial is joined to the manifest by `trial_id`; no stimulus property is
 inferred from a filename.
 
+The implemented descriptive pipeline writes SHA-256 hashes for every raw
+response, the exact manifest bytes, the normalized CSV, the quality summary,
+and the analysis source tree; it also records software versions, deterministic
+configuration, and a separate run manifest. Confirmatory runs must additionally
+freeze and populate the preregistered row-level exclusion log and approved
+source commit/archive identifier.
+
 ## 3. Canonical response coding
 
 The screen-space choice is stored as left/right. For analysis, undo side

@@ -217,9 +217,11 @@ server must reject any batch unless it uses schema `1.0`, confirms
 SHA-256 of the raw manifest bytes. Choices are allowlisted strings only.
 Interface checks use a separate server-scored `quality_checks` array. The
 participant app may locally export coarse experience, device, vision, and
-viewport-band metadata, but the server strips them and persists only the
-session pseudonym, cohort, allowlisted responses/checks, consent linkage,
-manifest hash, and receipt metadata.
+viewport-band metadata. The server persists the two registered experience
+bands, rederives cohort rather than trusting the client label, and strips
+device, vision, viewport, and other unapproved metadata. It also persists the
+session pseudonym, allowlisted responses/checks, consent linkage, manifest hash,
+manifest-derived assignment arm, and receipt metadata.
 
 ## Exclusion rules
 

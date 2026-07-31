@@ -100,25 +100,3 @@ def default_contexts() -> list[ContextSpec]:
             presentation_polish=0.86,
         ),
     ]
-
-
-def layout_render_parameters(layout: LayoutSpec) -> dict[str, float | str]:
-    """Map normalized research parameters to deterministic renderer values.
-
-    The mapping is intentionally explicit so that a web renderer and a static
-    renderer can present exactly the same nominal stimulus.
-    """
-
-    alignments = ("left", "center", "right")
-    alignment_index = min(2, int(layout.alignment * 3.0))
-    return {
-        "template": layout.template,
-        "margin_px": round(20.0 + 76.0 * layout.margin, 3),
-        "text_align": alignments[alignment_index],
-        "headline_px": round(30.0 + 58.0 * layout.type_scale, 3),
-        "line_height": round(1.02 + 0.55 * layout.whitespace, 4),
-        "body_columns": 1 + min(3, int(layout.density * 4.0)),
-        "headline_weight": round(420.0 + 380.0 * layout.hierarchy, 3),
-        "image_fraction": round(0.25 + 0.65 * layout.image_text_ratio, 4),
-        "contrast_ratio_target": round(2.5 + 11.5 * layout.contrast, 3),
-    }

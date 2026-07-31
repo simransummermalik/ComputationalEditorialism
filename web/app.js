@@ -2,10 +2,11 @@
   "use strict";
 
   const SCHEMA_VERSION = "1.0";
-  const APP_VERSION = "1.1.0";
+  const APP_VERSION = "1.2.0";
   const CONSENT_VERSION = "2026-07-31";
   const STUDY_ID = "judgment-geometry-editorial-v1";
   const STORAGE_KEY = "judgment-geometry-session-v2";
+  const RECOVERY_KEY = "judgment-geometry-recovery-v2";
   const TRIAL_URLS = ["../data/trials.json", "./data/trials.json"];
 
   const FALLBACK_TRIALS = [
@@ -54,6 +55,17 @@
   const nowIso = () => new Date().toISOString();
   const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, Number(value) || 0));
   const safeText = value => String(value ?? "").slice(0, 160);
+  const visualControls = globalThis.JudgmentGeometryRenderer?.visualControls;
+  const studyLogic = globalThis.JudgmentGeometryStudyLogic;
+  if (typeof visualControls !== "function") {
+    throw new Error("renderer contract failed to load");
+  }
+  if (
+    typeof studyLogic?.savedRecordDisposition !== "function"
+    || typeof studyLogic?.resumeTarget !== "function"
+  ) {
+    throw new Error("study state logic failed to load");
+  }
 
   let trials = [];
   let schedule = [];
@@ -97,9 +109,15 @@
   function loadSaved() {
     try {
       const candidate = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (candidate?.schema_version === SCHEMA_VERSION && candidate?.app_version === APP_VERSION && candidate?.session_id && candidate.status !== "complete") {
-        return candidate;
-      }
+      if (candidate && typeof candidate === "object" && candidate.session_id) return candidate;
+    } catch (_) {}
+    return null;
+  }
+
+  function loadRecovery() {
+    try {
+      const candidate = JSON.parse(localStorage.getItem(RECOVERY_KEY));
+      if (candidate && typeof candidate === "object" && candidate.session_id) return candidate;
     } catch (_) {}
     return null;
   }
@@ -270,21 +288,28 @@
       : `Study data were unavailable; ${armTrials.length} demonstration comparisons loaded. Responses will be marked as demo data.`;
     $("#begin-button").disabled = false;
     $("#progress-total").textContent = schedule.length;
-    if (savedBeforeLoad && savedBeforeLoad.manifest_sha256 === loadedManifestSha256) {
+    const disposition = studyLogic.savedRecordDisposition(savedBeforeLoad, {
+      schemaVersion: SCHEMA_VERSION,
+      appVersion: APP_VERSION,
+      manifestSha256: loadedManifestSha256
+    });
+    if (disposition === "resume") {
       $("#resume-button").classList.remove("hidden");
+      if (savedBeforeLoad.status === "complete") {
+        $("#resume-button").textContent = "Recover completed session";
+      }
+    } else if (disposition === "fresh") {
+      // A fresh auto-save is not a resumable study and must never bypass consent.
+    } else if (disposition === "recover") {
+      if (savedBeforeLoad) {
+        localStorage.setItem(RECOVERY_KEY, JSON.stringify(savedBeforeLoad));
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      save();
     } else {
-      if (savedBeforeLoad) localStorage.removeItem(STORAGE_KEY);
       save();
     }
-  }
-
-  function logicalKey(trial) {
-    const i = trial.intervention ?? {};
-    return [
-      trial.evaluator_id, trial.anchor_id, trial.left_context?.publication,
-      trial.criterion, i.variable,
-      i.low_value ?? "", i.high_value ?? ""
-    ].join("|");
+    if (loadRecovery()) $("#recovery-button").classList.remove("hidden");
   }
 
   function assignedTrials(items) {
@@ -305,71 +330,8 @@
   }
 
   function prepareSchedule() {
-    schedule = buildSchedule(assignedTrials(trials));
+    schedule = studyLogic.buildSchedule(assignedTrials(trials), state.session_id);
     $("#progress-total").textContent = schedule.length;
-  }
-
-  function annotateRepeats(items) {
-    const firstSeen = new Map();
-    return items.map(trial => {
-      const key = logicalKey(trial);
-      const prior = firstSeen.get(key);
-      if (!prior) firstSeen.set(key, trial.trial_id);
-      return { ...trial, repeat_of: trial.repeat_of ?? (Number(trial.repetition) > 0 ? prior ?? null : null), logical_key: key };
-    });
-  }
-
-  function buildSchedule(items) {
-    const annotated = annotateRepeats(items);
-    const originals = seededShuffle(
-      annotated.filter(trial => !trial.repeat_of && Number(trial.repetition) === 0),
-      hashString(`${state.session_id}|originals`)
-    );
-    const repeats = annotated.filter(trial => trial.repeat_of || Number(trial.repetition) > 0);
-    const repeatsByKey = new Map(repeats.map(trial => [trial.logical_key, trial]));
-    const rotation = Math.max(1, Math.floor(originals.length / 2));
-    const repeatOrder = originals
-      .slice(rotation).concat(originals.slice(0, rotation))
-      .map(trial => repeatsByKey.get(trial.logical_key))
-      .filter(Boolean);
-    const placedRepeatIds = new Set(repeatOrder.map(trial => trial.trial_id));
-    repeatOrder.push(...seededShuffle(
-      repeats.filter(trial => !placedRepeatIds.has(trial.trial_id)),
-      hashString(`${state.session_id}|unmatched-repeats`)
-    ));
-    const remaining = annotated.filter(trial =>
-      Number(trial.repetition) === 0 && !originals.some(original => original.trial_id === trial.trial_id)
-    );
-    const ordered = originals.concat(seededShuffle(remaining, hashString(`${state.session_id}|remaining`)), repeatOrder);
-    const core = ordered.map(trial => ({ kind: "trial", trial }));
-    const checks = [
-      makeAttention("attention-01", "right"),
-      makeAttention("attention-02", "left")
-    ];
-    const atOne = Math.max(1, Math.floor(core.length * .33));
-    const atTwo = Math.max(atOne + 2, Math.floor(core.length * .72));
-    core.splice(atOne, 0, checks[0]);
-    core.splice(Math.min(atTwo, core.length), 0, checks[1]);
-    return core;
-  }
-
-  function seededShuffle(values, seed) {
-    const output = [...values];
-    const random = mulberry32(seed);
-    for (let i = output.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(random() * (i + 1));
-      [output[i], output[j]] = [output[j], output[i]];
-    }
-    return output;
-  }
-
-  function makeAttention(id, expected) {
-    return {
-      kind: "attention",
-      id,
-      expected,
-      question: `Attention check: choose the composition labeled OPTION ${expected === "left" ? "A" : "B"}.`
-    };
   }
 
   function criterionPrompt(criterion) {
@@ -428,27 +390,38 @@
     const contentSeed = hashString(spec.content_id);
     const copy = COPY[contentSeed % COPY.length];
     const palette = PALETTES[contentSeed % PALETTES.length];
-    const publication = publicationName(context.publication, context.masthead_prestige);
-    const ink = mixHex(palette[2], palette[0], (1 - spec.contrast) * .48);
-    const paper = context.presentation_polish > .68 ? "#f6f2e9" : "#ebe6da";
-    const align = spec.alignment < .333 ? "left" : spec.alignment < .666 ? "center" : "right";
+    const controls = visualControls(spec, context);
+    const ink = mixHex(palette[2], palette[0], controls.inkMixAmount);
+    const paper = mixHex("#dfd9cc", "#fbf8f0", controls.paperMixAmount);
 
     ed.style.setProperty("--ed-paper", paper);
     ed.style.setProperty("--ed-ink", ink);
     ed.style.setProperty("--ed-accent", palette[3]);
-    ed.style.setProperty("--ed-margin", `${3.8 + spec.margin * 7.2}cqw`);
-    ed.style.setProperty("--ed-gap", `${1.1 + spec.whitespace * 4.4}cqw`);
-    ed.style.setProperty("--ed-title", `${5.4 + spec.type_scale * 7.4 + spec.hierarchy * 1.8}cqw`);
-    ed.style.setProperty("--ed-title-weight", `${Math.round(350 + spec.hierarchy * 350)}`);
-    ed.style.setProperty("--image-share", `${31 + spec.image_text_ratio * 49}%`);
-    ed.style.setProperty("--image-scale", `${1 + spec.density * .08}`);
-    ed.style.setProperty("--vertical-align", spec.whitespace > .66 ? "center" : "flex-start");
-    ed.style.textAlign = align;
+    ed.style.setProperty("--ed-margin", `${controls.marginCqw}cqw`);
+    ed.style.setProperty("--ed-gap", `${controls.gapCqw}cqw`);
+    ed.style.setProperty("--ed-title", `${controls.titleCqw}cqw`);
+    ed.style.setProperty("--ed-title-weight", `${controls.titleWeight}`);
+    ed.style.setProperty("--image-share", `${controls.imageSharePercent}%`);
+    ed.style.setProperty("--poster-image-bottom", `${controls.posterImageBottomCqw}cqw`);
+    ed.style.setProperty("--image-scale", `${controls.imageScale}`);
+    ed.style.setProperty("--vertical-align", controls.verticalAlign);
+    ed.style.setProperty("--copy-shift", `${controls.copyShiftCqw}cqw`);
+    ed.style.setProperty("--copy-inset-start", `${controls.copyInsetStartCqw}cqw`);
+    ed.style.setProperty("--copy-inset-end", `${controls.copyInsetEndCqw}cqw`);
+    ed.style.setProperty("--masthead-size", `${controls.mastheadSizeCqw}cqw`);
+    ed.style.setProperty("--masthead-weight", `${controls.mastheadWeight}`);
+    ed.style.setProperty("--masthead-tracking", `${controls.mastheadTrackingEm}em`);
+    ed.style.setProperty("--provenance-width", `${controls.provenanceMarkPercent}%`);
+    ed.style.setProperty("--rail-rule", `${controls.provenanceRuleCqw}cqw`);
+    ed.style.setProperty("--polish-keyline", `${controls.polishKeylineCqw}cqw`);
+    ed.style.textAlign = controls.textAlign;
 
     const rail = el("div", "ed-rail");
-    rail.append(el("span", "", context.provenance_prestige > .66 ? "Independent research edition" : "Visual studies"));
-    rail.append(el("span", "", context.price_signal > .66 ? "$32 / No. 07" : "No. 07"));
-    const masthead = el("div", "ed-masthead", publication);
+    const provenance = el("span", "ed-provenance", controls.provenanceLabel);
+    provenance.append(el("span", "ed-provenance-mark"));
+    rail.append(provenance);
+    rail.append(el("span", "", controls.priceLabel));
+    const masthead = el("div", "ed-masthead", controls.publication);
     const body = el("div", "ed-body");
     const art = el("div", "ed-art");
     art.append(artSvg(contentSeed, palette, spec.density));
@@ -456,7 +429,7 @@
     const kicker = el("div", "ed-kicker", copy[2]);
     const headline = el("h2", "ed-headline", copy[0]);
     const deck = el("p", "ed-deck", copy[1]);
-    deck.style.lineHeight = String(1.08 + spec.whitespace * .52);
+    deck.style.lineHeight = String(controls.deckLineHeight);
     const rule = el("span", "ed-rule");
     const folio = el("span", "ed-folio", context.provenance_prestige > .66 ? "Studio archive · verified edition" : "Composition study");
     copyBlock.append(kicker, headline, deck, rule, folio);
@@ -470,12 +443,6 @@
     if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
-  }
-
-  function publicationName(value, prestige) {
-    if (prestige > .72 || value === "luxury") return "ÉLAN";
-    if (prestige > .42 || value === "editorial") return "FORM";
-    return "FIELD NOTES";
   }
 
   function artSvg(seed, palette, density) {
@@ -577,12 +544,14 @@
 
   function exportPayload() {
     return {
-      schema_version: SCHEMA_VERSION,
-      consent_version: CONSENT_VERSION,
+      schema_version: state.schema_version ?? SCHEMA_VERSION,
+      consent_version: state.consent_version ?? state.consent?.version ?? CONSENT_VERSION,
       consented_at: state.consent?.consented_at,
       eligibility_adult: state.consent?.adult === true,
-      study_version: APP_VERSION,
-      study_id: STUDY_ID,
+      paid_experience: state.metadata?.paid_experience,
+      formal_experience: state.metadata?.formal_experience,
+      study_version: state.app_version ?? "unknown-legacy",
+      study_id: state.study_id ?? STUDY_ID,
       session_id: state.session_id,
       cohort: cohortFor(state.metadata),
       started_at: state.started_at,
@@ -604,6 +573,11 @@
     save();
     showScreen("screen-complete");
     $("#progress-bar").style.width = "100%";
+    renderCompletionReceipt();
+    await submitResponses();
+  }
+
+  function renderCompletionReceipt() {
     const times = state.responses.map(r => r.response_ms).sort((a, b) => a - b);
     const median = times.length ? times[Math.floor(times.length / 2)] : 0;
     $("#receipt").replaceChildren(
@@ -611,7 +585,6 @@
       receiptItem("Comparisons", state.responses.length),
       receiptItem("Median response", `${(median / 1000).toFixed(1)} s`)
     );
-    await submitResponses();
   }
 
   function receiptItem(label, value) {
@@ -624,16 +597,18 @@
     const status = $("#delivery-status");
     status.textContent = "Sending the pseudonymous response record to the local study server…";
     const serverPayload = {
-      schema_version: SCHEMA_VERSION,
-      study_version: APP_VERSION,
+      schema_version: state.schema_version ?? SCHEMA_VERSION,
+      study_version: state.app_version ?? "unknown-legacy",
       session_id: state.session_id,
       cohort: cohortFor(state.metadata),
       started_at: state.started_at,
       completed_at: state.completed_at,
       manifest_sha256: state.manifest_sha256,
       eligibility_adult: state.consent?.adult === true,
-      consent_version: state.consent?.version,
+      consent_version: state.consent_version ?? state.consent?.version,
       consented_at: state.consent?.consented_at,
+      paid_experience: state.metadata?.paid_experience,
+      formal_experience: state.metadata?.formal_experience,
       quality_checks: state.quality_checks.map(({ check_id, choice, response_ms, sequence }) => ({
         check_id, choice, response_ms, sequence
       })),
@@ -671,15 +646,16 @@
 
   function downloadCsv() {
     const columns = [
-      "schema_version", "study_id", "session_id", "cohort", "assignment_arm",
+      "schema_version", "study_version", "study_id", "session_id", "cohort", "assignment_arm",
       "sequence", "trial_id", "criterion", "choice", "response_ms", "input_method",
       "intervention_variable", "intervention_family", "positive_on_left", "preferred_level",
       "repeat_of", "repetition", "left_layout_id", "right_layout_id",
       "left_context_id", "right_context_id", "visibility_changes"
     ];
     const rows = state.responses.map(response => ({
-      schema_version: SCHEMA_VERSION,
-      study_id: STUDY_ID,
+      schema_version: state.schema_version ?? SCHEMA_VERSION,
+      study_version: state.app_version ?? "unknown-legacy",
+      study_id: state.study_id ?? STUDY_ID,
       session_id: state.session_id,
       cohort: cohortFor(state.metadata),
       assignment_arm: state.assignment_arm,
@@ -755,11 +731,16 @@
       save();
       $("#pause-dialog").showModal();
     });
-    $("#resume-trial").addEventListener("click", () => {
-      $("#pause-dialog").close();
+    const resumePausedTrial = () => {
+      if ($("#pause-dialog").open) $("#pause-dialog").close();
       trialStartedAt = performance.now();
       acceptingChoice = true;
       save();
+    };
+    $("#resume-trial").addEventListener("click", resumePausedTrial);
+    $("#pause-dialog").addEventListener("cancel", event => {
+      event.preventDefault();
+      resumePausedTrial();
     });
     $("#withdraw-button").addEventListener("click", () => {
       const trialSource = state.trial_source;
@@ -777,33 +758,68 @@
     });
     $("#clear-session").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(RECOVERY_KEY);
       $("#clear-session").disabled = true;
       $("#clear-session").textContent = "Local session cleared";
     });
     $("#resume-button").addEventListener("click", () => {
       const saved = loadSaved();
       if (!saved) return;
-      if (saved.manifest_sha256 !== loadedManifestSha256) {
-        $("#resume-button").textContent = "Saved session uses a different trial manifest";
+      const disposition = studyLogic.savedRecordDisposition(saved, {
+        schemaVersion: SCHEMA_VERSION,
+        appVersion: APP_VERSION,
+        manifestSha256: loadedManifestSha256
+      });
+      if (disposition === "recover") {
+        $("#resume-button").textContent = "Saved session requires recovery";
         $("#resume-button").disabled = true;
         return;
       }
       state = saved;
-      prepareSchedule();
       $("#session-short").textContent = state.session_id.slice(0, 12);
       $("#participant-code").value = `JG_${hashString(state.session_id).toString(36).toUpperCase()}`;
+      const target = studyLogic.resumeTarget(state.status);
+      if (target === "complete") {
+        showScreen("screen-complete");
+        renderCompletionReceipt();
+        if (state.server_receipt) {
+          $("#delivery-status").textContent = `Previously received by the study server. Receipt: ${safeText(state.server_receipt)}.`;
+        } else {
+          submitResponses();
+        }
+        return;
+      }
+      prepareSchedule();
       if (state.metadata) {
         $("#paid-experience").value = state.metadata.paid_experience ?? "";
         $("#formal-experience").value = state.metadata.formal_experience ?? "";
         $("#device").value = state.metadata.device ?? "";
         $("#vision").value = state.metadata.vision ?? "";
       }
-      if (state.status === "metadata") showScreen("screen-metadata");
-      else if (state.status === "instructions") showScreen("screen-instructions");
-      else {
+      if (target === "metadata") showScreen("screen-metadata");
+      else if (target === "instructions") showScreen("screen-instructions");
+      else if (target === "trial") {
         showScreen("screen-trial");
         renderCurrent();
+      } else if (target === "consent") {
+        showScreen("screen-consent");
+      } else {
+        localStorage.setItem(RECOVERY_KEY, JSON.stringify(state));
+        localStorage.removeItem(STORAGE_KEY);
+        $("#resume-button").classList.add("hidden");
+        $("#recovery-button").classList.remove("hidden");
+        showScreen("screen-consent");
       }
+    });
+    $("#recovery-button").addEventListener("click", () => {
+      const saved = loadRecovery();
+      if (!saved) return;
+      state = saved;
+      $("#complete-title").textContent = "Saved session recovery";
+      $("#completion-copy").textContent = "This record uses a different trial manifest or app version and cannot resume. Download its JSON research record before clearing it.";
+      showScreen("screen-complete");
+      renderCompletionReceipt();
+      $("#delivery-status").textContent = "Recovery mode: this incomplete or version-mismatched record will not be submitted automatically.";
     });
   }
 

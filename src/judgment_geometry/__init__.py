@@ -11,7 +11,7 @@ from .interventions import (
     generate_pairwise_trials,
     make_trial,
 )
-from .layouts import default_contexts, generate_layout_specs, layout_render_parameters
+from .layouts import default_contexts, generate_layout_specs
 from .metrics import (
     directional_alignment,
     intervention_delta_metrics,
@@ -68,7 +68,6 @@ __all__ = [
     "generate_pairwise_trials",
     "intervention_delta_metrics",
     "k_shot_adaptation_metrics",
-    "layout_render_parameters",
     "make_shift_splits",
     "make_trial",
     "pairwise_metrics",

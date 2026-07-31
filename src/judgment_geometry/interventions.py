@@ -258,7 +258,7 @@ def generate_pairwise_trials(
                         magnitude=magnitude,
                         positive_on_left=positive_on_left,
                         repetition=repetition,
-                        session=repetition,
+                        session=0,
                         seed=trial_seed,
                     )
                 )

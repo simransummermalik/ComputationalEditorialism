@@ -28,12 +28,14 @@ evaluates models on the pattern of judgment changes.
 
 ## Quick start
 
-Requirements: Python 3.11 or newer. The core pipeline has no third-party
-runtime dependencies.
+Requirements: Python 3.11 or newer and Node.js 18 or newer. The project has no
+third-party runtime packages; Node is used only for browser-code syntax checks
+and the renderer-contract audit.
 
 ```bash
 make test
 make generate
+make audit
 make demo
 make serve
 ```
@@ -57,6 +59,11 @@ The generated balance report verifies complete cell coverage and a current
 cross-arm minimum of four distinct anchors per cell. It deliberately reports
 `analysis_ready: false`: coverage is a software invariant, not evidence of
 statistical power, acceptable duration, or readiness for human collection.
+The generated stimulus audit evaluates the same pure rendering contract used by
+the browser and rejects any pair whose effective visible-control signature is
+identical, including template-specific channels. This catches null renderer
+mappings; it does not replace human perceptibility or manipulation-specificity
+pilots.
 
 ## Research object
 

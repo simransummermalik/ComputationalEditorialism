@@ -113,7 +113,7 @@ Y=\operatorname{high}(x_{b,k,-},x_{b,k,+})\mid q,c
 \]
 
 The vector of effects across intervention families is the evaluator's
-**intervention-response profile**. "Preference geometry" refers to the relations
+**intervention-response profile**. "Judgment geometry" refers to the relations
 among these measured effects. It is not assumed to be a global differentiable
 utility function.
 
@@ -210,9 +210,11 @@ No confirmatory target is asserted in this document. See
     response data.
 
 The participant app may retain those coarse setup fields in a local export. The
-local server persists only the session pseudonym, cohort, allowlisted responses,
-server-scored quality checks, adult/consent linkage, manifest hash, and receipt
-metadata; unapproved fields are stripped. Data are pseudonymous, not anonymous.
+local server persists the two allowlisted experience bands and derives cohort
+from them; it also retains the session pseudonym, allowlisted responses,
+server-scored quality checks, adult/consent linkage, manifest hash, derived
+assignment arm, and receipt metadata. Device, vision, viewport, and other
+unapproved fields are stripped. Data are pseudonymous, not anonymous.
 
 Repeated trials must be separated in position and preserve the same criterion and
 context unless a planned reliability analysis states otherwise. A disagreement on
@@ -243,6 +245,13 @@ trials per cell. Before collection, an automated balance report must be reviewed
 and archived. The current report verifies six complete 108-cell arms, 216
 records per arm, 1,296 total records, and at least four anchors per cell across
 arms, while explicitly marking the design `analysis_ready: false`.
+
+The browser renderer consumes a shared pure control contract. The automated
+stimulus audit must pass for every manifest record and every template: each
+declared intervention must change at least one CSS/text channel that the active
+template actually uses. Passing this software audit rules out identical
+render-control signatures; it does not establish that humans notice the edit or
+that no unintended perceptual property changed.
 
 ## Shift definitions
 

@@ -58,6 +58,7 @@
         <button class="button primary" type="submit">Continue</button>
       </form>
       <button class="text-button hidden" id="resume-button" type="button">Resume saved session</button>
+      <button class="text-button hidden" id="recovery-button" type="button">Recover a saved record from another manifest</button>
     </section>
 
     <section class="screen" id="screen-metadata" aria-labelledby="metadata-title">
@@ -183,6 +184,8 @@
   </footer>
 
   <noscript>This study requires JavaScript to render controlled layouts and record comparisons.</noscript>
+  <script src="./render_contract.js" defer></script>
+  <script src="./study_logic.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

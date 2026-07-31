@@ -21,7 +21,6 @@ from judgment_geometry.io import (
 from judgment_geometry.layouts import (
     default_contexts,
     generate_layout_specs,
-    layout_render_parameters,
 )
 from judgment_geometry.schemas import (
     CONTEXT_PARAMETERS,
@@ -49,8 +48,6 @@ class GenerationTests(unittest.TestCase):
             for value in layout.feature_values():
                 self.assertGreaterEqual(value, 0.18)
                 self.assertLessEqual(value, 0.82)
-            rendered = layout_render_parameters(layout)
-            self.assertIn(rendered["text_align"], {"left", "center", "right"})
 
     def test_trial_changes_exactly_one_parameter_symmetrically(self) -> None:
         layout = generate_layout_specs(1, seed=2)[0]
@@ -101,6 +98,7 @@ class GenerationTests(unittest.TestCase):
             logical.setdefault(trial.logical_comparison_key(), []).append(trial)
         self.assertTrue(all(len(values) == 2 for values in logical.values()))
         self.assertEqual(len({trial.trial_id for trial in trials}), len(trials))
+        self.assertEqual({trial.session for trial in trials}, {0})
 
     def test_full_cycle_balances_criteria_contexts_variables_and_sides(self) -> None:
         trials = generate_pairwise_trials(

@@ -18,11 +18,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Run tests
         run: python -m unittest discover -s tests -v
-      - name: Generate deterministic trials
-        run: python scripts/generate_trials.py --seed 20260731 --evaluators 1 --trials 40 --output /tmp/trials.json
+      - name: Check browser JavaScript
+        run: node --check web/render_contract.js && node --check web/study_logic.js && node --check web/app.js && node --check scripts/audit_web_stimuli.js && node --check scripts/test_web_logic.js && node scripts/test_web_logic.js
+      - name: Regenerate and compare the full frozen manifest
+        run: python scripts/generate_trials.py --seed 20260731 --assignment-arms 6 --comparisons-per-arm 108 --repetitions 2 --output /tmp/trials.json --balance-report /tmp/trial_balance.json --require-complete-cell-coverage && cmp data/trials.json /tmp/trials.json
+      - name: Audit every rendered stimulus signature
+        run: node scripts/audit_web_stimuli.js --trials data/trials.json --output /tmp/stimulus_audit.json
       - name: Run synthetic benchmark
         run: python scripts/run_synthetic_benchmark.py --seed 20260731 --output /tmp/benchmark.json
+      - name: Verify synthetic benchmark repeatability
+        run: python scripts/run_synthetic_benchmark.py --seed 20260731 --output /tmp/benchmark_repeat.json && cmp /tmp/benchmark.json /tmp/benchmark_repeat.json
       - name: Verify generated records
-        run: PYTHONPATH=src python -c "from judgment_geometry.io import read_trials; assert len(read_trials('/tmp/trials.json')) == 40" && python -m json.tool /tmp/benchmark.json >/dev/null
+        run: PYTHONPATH=src python -c "from judgment_geometry.io import read_trials; assert len(read_trials('/tmp/trials.json')) == 1296" && python -m json.tool /tmp/benchmark.json >/dev/null

@@ -97,7 +97,7 @@ unanswered trial.
 | `assignment_arm` | string | yes | Participant-assignment arm (`arm:000` through `arm:005` in the current manifest). This is a design factor, not a person. |
 | `evaluator_id` | string | yes | `unassigned` in the response-free UI manifest. The authorized human-response join replaces it with that observation's random session pseudonym. Synthetic observation manifests use an explicit synthetic-evaluator namespace. |
 | `criterion` | enum string | yes | `beautiful`, `luxurious`, or `timeless` in the implemented pilot. |
-| `session` | integer | yes | Nonnegative within-evaluator session index. The generator currently uses `0` for the initial presentation and the repetition index for planned repeats. It is not a timestamp. |
+| `session` | integer | yes | Nonnegative within-evaluator session index. The current one-session UI manifest uses `0` for both the initial presentation and its planned repeat; `repetition` distinguishes them. It is not a timestamp. |
 | `repetition` | integer | yes | `0` for the first presentation; positive integer for planned repeats. |
 | `seed` | integer | yes | Seed used for deterministic assignment/side randomization. |
 
@@ -210,6 +210,8 @@ The local server accepts a batch:
   "schema_version": "1.0",
   "session_id": "session_R4nd0mToken",
   "cohort": "novice",
+  "paid_experience": "under_one",
+  "formal_experience": "under_two",
   "eligibility_adult": true,
   "consent_version": "approved-consent-v1",
   "consented_at": "2026-07-31T12:00:00Z",
@@ -242,6 +244,8 @@ The POST is accepted only when:
   `data/trials.json` bytes;
 - the session pseudonym, cohort, response fields, and quality-check fields pass
   their strict allowlists; and
+- `paid_experience` and `formal_experience` use the registered coarse bands,
+  from which the server rederives `cohort`; and
 - every `choice` is a string from the permitted set.
 
 The response envelope permits only `"left"`, `"right"`, `"tie"`, and `"skip"`.
@@ -254,11 +258,12 @@ The server owns the answer key and recomputes `expected_choice` and `passed`;
 client-supplied scores are not trusted.
 
 The strict normalizer strips unapproved top-level and nested keys rather than
-preserving them. In particular, the server does not retain the app's local
-experience, device, vision, or viewport fields. It stores the safe session
-pseudonym, cohort, allowed responses, server-scored quality checks, adult
-eligibility, consent version/time, manifest hash, allowed study timestamps/version,
-and receipt time.
+preserving them. It retains only the two registered coarse experience bands
+needed to audit and rederive cohort; it does not retain the app's device,
+vision, viewport, or other local metadata. It stores the safe session pseudonym,
+server-derived cohort, allowed responses, server-scored quality checks, adult
+eligibility, consent version/time, manifest hash, allowed study
+timestamps/version, assignment arm derived from the manifest, and receipt time.
 
 The server adds or returns:
 
@@ -267,6 +272,7 @@ The server adds or returns:
 | `received_at` | ISO 8601 UTC string | Server receipt time; not participant response time. |
 | `session_id` | string | Normalized safe-character session pseudonym, 8–128 characters. |
 | `receipt` | string | Returned to the client after a successful atomic write; not a participant identifier. |
+| `renderer_bundle_sha256` | string | Server-derived hash of the exact renderer contract, session logic, app, and stylesheet sources served for the pilot. |
 
 The server's `tie` and `skip` values do not map to the current binary canonical
 `Observation` class. They remain in the ingestion record until a frozen analysis
@@ -284,8 +290,9 @@ Therefore:
 ## Participant/session table
 
 The participant app holds the following coarse metadata in its local export.
-These fields are separate from trial records and are not accepted into the local
-server's persisted response envelope.
+Only the two experience bands are accepted into the local server's persisted
+response envelope; they are required to audit the server-derived cohort. The
+device, vision, and viewport bands remain local-only.
 
 | Field | Type | Required | Definition |
 |---|---|---:|---|
@@ -293,17 +300,18 @@ server's persisted response envelope.
 | `eligibility_adult` | boolean | yes for humans | Self-confirmed age 18+. Do not store date of birth. |
 | `consent_version` | string | yes for humans | Approved consent-document version. |
 | `consented_at` | ISO 8601 UTC | yes for humans | Consent time. |
-| `experience_years_band` | enum | yes for H1 | Prespecified band, not an exact employer history. |
-| `formal_training_years_band` | enum | yes for H1 | Prespecified band. |
-| `training_stratum` | enum | derived | `design_trained`, `novice`, or `intermediate_or_unknown`. |
+| `paid_experience` | enum | yes for H1 | `none`, `under_one`, `one_plus`, or `prefer_not`; not an exact employer history. Persisted by the server. |
+| `formal_experience` | enum | yes for H1 | `none`, `under_two`, `two_plus`, or `prefer_not`. Persisted by the server. |
+| `cohort` | enum | derived | Server-derived `design_trained`, `novice`, or `unspecified`. |
 | `device_class` | enum | yes | `desktop` or `laptop` for supported pilot. |
 | `vision_category` | enum | yes | Coarse self-reported normal, corrected, color-vision-difference, or prefer-not-to-say category; never inferred from choices. |
 | `viewport_band` | enum | yes | Prespecified coarse viewport range, not a full device fingerprint. |
 
 Do not collect direct identifiers in this table. Payment/contact records live in
 an institution-approved system with a short-lived linkage file held by authorized
-staff, never in the repository. The server derives or accepts only the coarse
-`cohort` needed for stratification and strips the remaining local metadata.
+staff, never in the repository. The server derives `cohort` from the two
+allowlisted bands rather than trusting the client-supplied label, and strips the
+remaining local metadata.
 
 ## Split manifest
 

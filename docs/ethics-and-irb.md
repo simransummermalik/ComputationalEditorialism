@@ -219,7 +219,8 @@ a diagnosis from choices.
 4. It submits over an approved encrypted connection.
 5. The server validates a strict allowlist schema and writes atomically.
 6. Authorized staff move raw data to institution-approved encrypted storage.
-7. A scripted pipeline produces de-identified analysis tables.
+7. A scripted pipeline produces access-controlled pseudonymous analysis tables
+   or genuinely de-identified aggregates under an approved release rule.
 
 ### Prototype boundary
 
@@ -370,4 +371,3 @@ Human collection remains blocked until every item is checked:
 - [ ] investigator dry run completed with synthetic/usability-only records;
 - [ ] public-facing claims reviewed against
   [novelty-boundary.md](novelty-boundary.md).
-
