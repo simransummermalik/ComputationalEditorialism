@@ -272,6 +272,23 @@ def utility(
     score += profile.criterion_interaction_weights[criterion] * (
         (layout.whitespace - 0.5) * (layout.density - 0.5)
     )
+    # Presentation context changes the slope of formal judgments instead of
+    # acting only as an additive halo (which would cancel in a matched pair).
+    # This is a synthetic mechanism for testing context-conditioned response
+    # geometry, not an empirical claim about people.
+    layout_signal = sum(
+        layout_weights[variable] * (layout.parameter(variable) - 0.5)
+        for variable in LAYOUT_PARAMETERS
+    ) / sum(layout_weights.values())
+    context_signal = sum(
+        context.parameter(variable) - 0.5 for variable in CONTEXT_PARAMETERS
+    ) / len(CONTEXT_PARAMETERS)
+    score += (
+        4.0
+        * profile.criterion_interaction_weights[criterion]
+        * layout_signal
+        * context_signal
+    )
     return score
 
 

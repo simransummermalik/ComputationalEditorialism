@@ -194,8 +194,14 @@ class Intervention:
                 "high_value": self.high_value,
             },
         )
-        if not math.isfinite(self.magnitude) or self.magnitude <= 0.0:
+        if isinstance(self.magnitude, bool) or not isinstance(
+            self.magnitude, (int, float)
+        ):
+            raise TypeError("Intervention.magnitude must be a number")
+        if not math.isfinite(float(self.magnitude)) or self.magnitude <= 0.0:
             raise ValueError("Intervention.magnitude must be positive and finite")
+        if not isinstance(self.positive_on_left, bool):
+            raise TypeError("Intervention.positive_on_left must be boolean")
         if not self.low_value < self.high_value:
             raise ValueError("Intervention.low_value must be below high_value")
         if not self.low_value <= self.anchor_value <= self.high_value:
@@ -243,6 +249,7 @@ class PairwiseTrial:
     session: int
     repetition: int
     seed: int
+    assignment_arm: str | None = None
 
     def __post_init__(self) -> None:
         _require_text(
@@ -254,14 +261,88 @@ class PairwiseTrial:
                 "criterion": self.criterion,
             },
         )
+        for name, value in {
+            "session": self.session,
+            "repetition": self.repetition,
+            "seed": self.seed,
+        }.items():
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"PairwiseTrial.{name} must be an integer")
+        if self.assignment_arm is not None and (
+            not isinstance(self.assignment_arm, str)
+            or not self.assignment_arm.strip()
+        ):
+            raise ValueError(
+                "PairwiseTrial.assignment_arm must be a non-empty string when set"
+            )
         if self.session < 0 or self.repetition < 0:
             raise ValueError("session and repetition must be non-negative")
+        midpoint = (
+            self.intervention.low_value + self.intervention.high_value
+        ) / 2.0
+        half_span = (
+            self.intervention.high_value - self.intervention.low_value
+        ) / 2.0
+        if not math.isclose(
+            self.intervention.anchor_value, midpoint, abs_tol=1e-12
+        ):
+            raise ValueError("intervention anchor must be the low/high midpoint")
+        if not math.isclose(
+            self.intervention.magnitude, half_span, abs_tol=1e-12
+        ):
+            raise ValueError("intervention magnitude must equal half the span")
+        for field_name in ("content_id", "template", "domain"):
+            if getattr(self.left_layout, field_name) != getattr(
+                self.right_layout, field_name
+            ):
+                raise ValueError(
+                    f"left/right layouts differ in non-intervened {field_name}"
+                )
+        if self.left_context.publication != self.right_context.publication:
+            raise ValueError("left/right contexts differ in publication")
+
         if self.intervention.variable in LAYOUT_PARAMETERS:
             left = self.left_layout.parameter(self.intervention.variable)
             right = self.right_layout.parameter(self.intervention.variable)
+            for name in LAYOUT_PARAMETERS:
+                if name != self.intervention.variable and not math.isclose(
+                    self.left_layout.parameter(name),
+                    self.right_layout.parameter(name),
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        f"undeclared layout parameter differs: {name}"
+                    )
+            for name in CONTEXT_PARAMETERS:
+                if not math.isclose(
+                    self.left_context.parameter(name),
+                    self.right_context.parameter(name),
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        f"context differs during layout intervention: {name}"
+                    )
         else:
             left = self.left_context.parameter(self.intervention.variable)
             right = self.right_context.parameter(self.intervention.variable)
+            for name in LAYOUT_PARAMETERS:
+                if not math.isclose(
+                    self.left_layout.parameter(name),
+                    self.right_layout.parameter(name),
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        f"layout differs during context intervention: {name}"
+                    )
+            for name in CONTEXT_PARAMETERS:
+                if name != self.intervention.variable and not math.isclose(
+                    self.left_context.parameter(name),
+                    self.right_context.parameter(name),
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        f"undeclared context parameter differs: {name}"
+                    )
         expected_left = (
             self.intervention.high_value
             if self.intervention.positive_on_left
@@ -289,11 +370,13 @@ class PairwiseTrial:
             f"{self.intervention.high_value:.6f}",
         ]
         if include_evaluator:
+            if self.assignment_arm is not None:
+                parts.insert(0, self.assignment_arm)
             parts.insert(0, self.evaluator_id)
         return "|".join(parts)
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        value = {
             "trial_id": self.trial_id,
             "anchor_id": self.anchor_id,
             "left_layout": self.left_layout.to_dict(),
@@ -307,6 +390,9 @@ class PairwiseTrial:
             "repetition": self.repetition,
             "seed": self.seed,
         }
+        if self.assignment_arm is not None:
+            value["assignment_arm"] = self.assignment_arm
+        return value
 
     def to_record(self) -> dict[str, Any]:
         return {"schema_version": SCHEMA_VERSION, "trial": self.to_dict()}
@@ -323,9 +409,10 @@ class PairwiseTrial:
             intervention=Intervention.from_dict(value["intervention"]),
             evaluator_id=value["evaluator_id"],
             criterion=value["criterion"],
-            session=int(value["session"]),
-            repetition=int(value["repetition"]),
-            seed=int(value["seed"]),
+            session=value["session"],
+            repetition=value["repetition"],
+            seed=value["seed"],
+            assignment_arm=value.get("assignment_arm"),
         )
 
     @classmethod
@@ -352,12 +439,20 @@ class Observation:
     choice_probability: float | None = None
 
     def __post_init__(self) -> None:
+        if not isinstance(self.choice_left, bool):
+            raise TypeError("Observation.choice_left must be boolean")
+        if not isinstance(self.noticed, bool):
+            raise TypeError("Observation.noticed must be boolean")
         _validate_unit_interval("Observation", {"confidence": self.confidence})
         if self.choice_probability is not None:
             _validate_unit_interval(
                 "Observation", {"choice_probability": self.choice_probability}
             )
-        if isinstance(self.response_ms, bool) or self.response_ms <= 0:
+        if (
+            isinstance(self.response_ms, bool)
+            or not isinstance(self.response_ms, int)
+            or self.response_ms <= 0
+        ):
             raise ValueError("Observation.response_ms must be a positive integer")
 
     @property
@@ -404,12 +499,12 @@ class Observation:
         response = value["observation"]
         return cls(
             trial=PairwiseTrial.from_dict(value["trial"]),
-            choice_left=bool(response["choice_left"]),
-            noticed=bool(response["noticed"]),
-            confidence=float(response["confidence"]),
-            response_ms=int(response["response_ms"]),
+            choice_left=response["choice_left"],
+            noticed=response["noticed"],
+            confidence=response["confidence"],
+            response_ms=response["response_ms"],
             choice_probability=(
-                float(response["choice_probability"])
+                response["choice_probability"]
                 if "choice_probability" in response
                 else None
             ),

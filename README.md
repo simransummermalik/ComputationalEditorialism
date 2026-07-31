@@ -14,7 +14,7 @@ evaluates models on the pattern of judgment changes.
 - A deterministic editorial-layout renderer with structural, perceptual, and
   contextual interventions.
 - A participant-facing forced-choice study with consent, progress, keyboard
-  controls, reliability trials, and de-identified export.
+  controls, reliability trials, and pseudonymous export.
 - Intervention-defined benchmark splits for unseen artifacts, evaluators,
   contexts, and compound shifts.
 - Pooled and evaluator-conditioned Bradley–Terry baselines.
@@ -44,6 +44,19 @@ Generated trials are written to `data/trials.json`. Synthetic benchmark output
 is written to `results/synthetic_benchmark.json`. Pilot responses submitted to
 the local server are stored under `data/responses/`, which is intentionally
 ignored by Git.
+
+The checked-in manifest contains six participant-assignment arms. Each arm has
+108 logical comparisons—one for every registered
+criterion × context × intervention-variable cell—and one side-mirrored repeat
+of each comparison, for 216 records per arm and 1,296 records in total. A
+participant is assigned one `trial.assignment_arm`. The UI manifest leaves
+`trial.evaluator_id` as `unassigned`; human observations set it to the random
+session pseudonym during the authorized response join.
+
+The generated balance report verifies complete cell coverage and a current
+cross-arm minimum of four distinct anchors per cell. It deliberately reports
+`analysis_ready: false`: coverage is a software invariant, not evidence of
+statistical power, acceptable duration, or readiness for human collection.
 
 ## Research object
 
@@ -86,8 +99,11 @@ approved human-subject study. Before recruiting participants:
 4. establish secure, institution-approved hosting and data retention;
 5. preregister outcomes, exclusions, and the intervention taxonomy.
 
-The included local server is for supervised pilot development. It is not
-hardened or approved for public deployment.
+The included local server is for supervised pilot development. It accepts only
+schema `1.0` pseudonymous batches with adult eligibility, consent version/time,
+and the exact SHA-256 of the raw manifest; it scores the registered interface
+checks server-side and strips unapproved fields. It is not hardened or approved
+for public deployment.
 
 ## Defensible novelty claim
 
@@ -105,4 +121,3 @@ aesthetics, preference learning, invariance, or out-of-distribution learning.
 Code is released under the [MIT License](LICENSE). Stimulus photography is not
 bundled; any future image assets must carry compatible licenses and documented
 provenance.
-

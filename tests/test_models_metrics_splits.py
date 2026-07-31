@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from judgment_geometry.interventions import generate_pairwise_trials
+from judgment_geometry.interventions import generate_pairwise_trials, make_trial
 from judgment_geometry.layouts import default_contexts, generate_layout_specs
 from judgment_geometry.metrics import (
     directional_alignment,
@@ -19,10 +19,12 @@ from judgment_geometry.metrics import (
 )
 from judgment_geometry.models import (
     EvaluatorConditionedBradleyTerry,
+    FeatureEncoder,
     PooledBradleyTerry,
 )
 from judgment_geometry.simulation import (
     generate_evaluator_profiles,
+    probability_left,
     simulate_observations,
 )
 from judgment_geometry.splits import make_shift_splits
@@ -145,6 +147,32 @@ class ModelAndMetricTests(unittest.TestCase):
         )
         self.assertEqual(result["0"]["support_observations"], 0)
         self.assertGreater(result["4"]["support_observations"], 0)
+
+    def test_context_changes_the_response_to_a_matched_layout_edit(self) -> None:
+        layout = generate_layout_specs(1, seed=200)[0]
+        neutral, _, luxury = default_contexts()
+        profile = generate_evaluator_profiles(1, seed=201)[0]
+        common = {
+            "layout": layout,
+            "evaluator_id": profile.evaluator_id,
+            "criterion": "luxurious",
+            "variable": "whitespace",
+            "positive_on_left": True,
+            "seed": 202,
+        }
+        neutral_trial = make_trial(context=neutral, **common)
+        luxury_trial = make_trial(context=luxury, **common)
+
+        self.assertNotAlmostEqual(
+            probability_left(profile, neutral_trial),
+            probability_left(profile, luxury_trial),
+            places=8,
+        )
+        encoder = FeatureEncoder()
+        self.assertNotEqual(
+            encoder.difference(neutral_trial),
+            encoder.difference(luxury_trial),
+        )
 
 
 if __name__ == "__main__":

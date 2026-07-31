@@ -44,6 +44,41 @@ class StudyServerTest(unittest.TestCase):
                 }
             )
 
+    def test_payload_rejects_unknown_schema_and_duplicate_trials(self) -> None:
+        with self.assertRaisesRegex(ValueError, "unsupported schema"):
+            study_server.validate_payload(
+                {
+                    "schema_version": "2.0",
+                    "session_id": "session_1234",
+                    "responses": [{"trial_id": "trial-1", "choice": "left"}],
+                }
+            )
+        with self.assertRaisesRegex(ValueError, "duplicate trial_id"):
+            study_server.validate_payload(
+                {
+                    "session_id": "session_1234",
+                    "responses": [
+                        {"trial_id": "trial-1", "choice": "left"},
+                        {"trial_id": "trial-1", "choice": "right"},
+                    ],
+                }
+            )
+
+    def test_payload_rejects_fractional_integer_fields(self) -> None:
+        with self.assertRaisesRegex(ValueError, "must be an integer"):
+            study_server.validate_payload(
+                {
+                    "session_id": "session_1234",
+                    "responses": [
+                        {
+                            "trial_id": "trial-1",
+                            "choice": "left",
+                            "response_ms": 1.5,
+                        }
+                    ],
+                }
+            )
+
     def test_payload_strips_unapproved_fields(self) -> None:
         result = study_server.validate_payload(
             {
@@ -63,6 +98,31 @@ class StudyServerTest(unittest.TestCase):
         self.assertNotIn("email", result)
         self.assertNotIn("free_text", result["responses"][0])
         self.assertEqual(result["cohort"], "novice")
+
+    def test_attention_answers_are_scored_server_side(self) -> None:
+        result = study_server.validate_payload(
+            {
+                "session_id": "session_1234",
+                "responses": [{"trial_id": "trial-1", "choice": "left"}],
+                "quality_checks": [
+                    {
+                        "check_id": "attention-01",
+                        "choice": "right",
+                        "expected_choice": "left",
+                        "passed": False,
+                    }
+                ],
+            }
+        )
+        self.assertEqual(
+            result["quality_checks"][0],
+            {
+                "check_id": "attention-01",
+                "choice": "right",
+                "expected_choice": "right",
+                "passed": True,
+            },
+        )
 
     def test_encoded_private_paths_are_not_public(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -41,6 +41,7 @@ class AnalyzeResponsesTest(unittest.TestCase):
             (response_dir / "session.json").write_text(json.dumps(payload))
             metadata = {
                 "base": {
+                    "assignment_arm": "arm:001",
                     "criterion": "beautiful",
                     "left_context": {"publication": "control"},
                     "intervention": {
@@ -76,8 +77,10 @@ class AnalyzeResponsesTest(unittest.TestCase):
         self.assertEqual(report["repeat_consistency"]["rate"], 1.0)
         self.assertEqual(report["attention_checks"]["rate"], 1.0)
         self.assertEqual(report["response_time_ms"]["median"], 900)
+        self.assertEqual(rows[0]["evaluator_id"], "session_1234")
+        self.assertEqual(rows[0]["assignment_arm"], "arm:001")
 
-    def test_duplicate_sessions_are_rejected(self) -> None:
+    def test_duplicate_sessions_keep_first_file_deterministically(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             response_dir = Path(directory)
             payload = {
@@ -86,8 +89,14 @@ class AnalyzeResponsesTest(unittest.TestCase):
             }
             (response_dir / "a.json").write_text(json.dumps(payload))
             (response_dir / "b.json").write_text(json.dumps(payload))
-            with self.assertRaisesRegex(ValueError, "duplicate session_id"):
-                analysis.normalize_sessions(response_dir, {})
+            sessions, rows = analysis.normalize_sessions(
+                response_dir,
+                {"base": {"trial_id": "base"}},
+            )
+            self.assertEqual(len(sessions), 1)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(sessions[0]["source_file"], "a.json")
+            self.assertEqual(sessions[0]["duplicate_files_skipped"], 1)
 
     def test_jsonl_manifest_normalizes_reversed_repeat_orientation(self) -> None:
         def trial(trial_id: str, repetition: int, positive_on_left: bool) -> dict:
@@ -158,6 +167,92 @@ class AnalyzeResponsesTest(unittest.TestCase):
                 analysis.normalize_sessions(
                     response_dir,
                     {"known": {"trial_id": "known"}},
+                )
+
+    def test_top_level_quality_checks_are_scored_from_known_answers(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            response_dir = Path(directory)
+            (response_dir / "session.json").write_text(
+                json.dumps(
+                    {
+                        "session_id": "session_1234",
+                        "quality_checks": [
+                            {
+                                "check_id": "attention-01",
+                                "choice": "right",
+                                "passed": False,
+                                "expected_choice": "left",
+                            },
+                            {
+                                "check_id": "attention-02",
+                                "choice": "right",
+                                "passed": True,
+                            },
+                        ],
+                        "responses": [{"trial_id": "known", "choice": "left"}],
+                    }
+                )
+            )
+            sessions, rows = analysis.normalize_sessions(
+                response_dir,
+                {"known": {"trial_id": "known"}},
+            )
+            report = analysis.summarize(sessions, rows)
+
+        self.assertEqual(report["attention_checks"]["correct"], 1)
+        self.assertEqual(report["attention_checks"]["total"], 2)
+        self.assertEqual(report["attention_checks"]["rate"], 0.5)
+
+    def test_mixed_assignment_arms_and_fractional_latency_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            response_dir = Path(directory)
+            response_file = response_dir / "session.json"
+            response_file.write_text(
+                json.dumps(
+                    {
+                        "session_id": "session_1234",
+                        "responses": [
+                            {
+                                "trial_id": "one",
+                                "choice": "left",
+                                "response_ms": 10,
+                            },
+                            {
+                                "trial_id": "two",
+                                "choice": "right",
+                                "response_ms": 11,
+                            },
+                        ],
+                    }
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "mix assignment arms"):
+                analysis.normalize_sessions(
+                    response_dir,
+                    {
+                        "one": {"trial_id": "one", "assignment_arm": "arm:one"},
+                        "two": {"trial_id": "two", "assignment_arm": "arm:two"},
+                    },
+                )
+
+            response_file.write_text(
+                json.dumps(
+                    {
+                        "session_id": "session_1234",
+                        "responses": [
+                            {
+                                "trial_id": "one",
+                                "choice": "left",
+                                "response_ms": 10.5,
+                            }
+                        ],
+                    }
+                )
+            )
+            with self.assertRaisesRegex(ValueError, "invalid response_ms"):
+                analysis.normalize_sessions(
+                    response_dir,
+                    {"one": {"trial_id": "one", "assignment_arm": "arm:one"}},
                 )
 
 

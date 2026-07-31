@@ -31,9 +31,9 @@ class FeatureEncoder:
     """Encode artifact utility so a pair follows the Bradley--Terry form.
 
     The feature map contains linear and quadratic layout terms, linear context
-    terms, and one whitespace-density interaction.  A shared block supports
-    unseen criteria; criterion-specific blocks support different definitions
-    of "beautiful", "luxurious", and "timeless".
+    terms, layout-by-context products, and one whitespace-density interaction.
+    A shared block supports unseen criteria; criterion-specific blocks support
+    different definitions of "beautiful", "luxurious", and "timeless".
     """
 
     def __init__(self, criteria: Iterable[str] = DEFAULT_CRITERIA) -> None:
@@ -44,6 +44,11 @@ class FeatureEncoder:
         base_names = [f"layout:{name}" for name in LAYOUT_PARAMETERS]
         base_names += [f"layout_squared:{name}" for name in LAYOUT_PARAMETERS]
         base_names += [f"context:{name}" for name in CONTEXT_PARAMETERS]
+        base_names += [
+            f"layout_context:{layout_name}*{context_name}"
+            for layout_name in LAYOUT_PARAMETERS
+            for context_name in CONTEXT_PARAMETERS
+        ]
         base_names += ["interaction:whitespace_density"]
         self.base_feature_names = tuple(base_names)
         names = [f"shared/{name}" for name in self.base_feature_names]
@@ -65,11 +70,22 @@ class FeatureEncoder:
             2.0 * value - 1.0 for value in context.feature_values()
         )
         squared = tuple(value * value for value in layout_values)
+        layout_context = tuple(
+            layout_value * context_value
+            for layout_value in layout_values
+            for context_value in context_values
+        )
         interaction = (
             (2.0 * layout.whitespace - 1.0)
             * (2.0 * layout.density - 1.0),
         )
-        return layout_values + squared + context_values + interaction
+        return (
+            layout_values
+            + squared
+            + context_values
+            + layout_context
+            + interaction
+        )
 
     def encode_side(
         self,

@@ -153,8 +153,9 @@ def generate_pairwise_trials(
     """Generate balanced randomized trials for each evaluator.
 
     ``comparisons_per_evaluator`` limits unique logical comparisons before
-    repetitions.  Repetitions preserve the underlying comparison but
-    independently randomize left/right orientation.
+    repetitions. Criterion-by-context cells are cycled before reuse, each full
+    block contains all intervention variables, and repeat 1 mirrors repeat 0
+    left/right orientation to prevent side bias from contaminating reliability.
     """
 
     evaluator_values = tuple(evaluator_ids)
@@ -188,8 +189,31 @@ def generate_pairwise_trials(
     trials: list[PairwiseTrial] = []
     for evaluator_index, evaluator_id in enumerate(evaluator_values):
         selector = random.Random(_stable_int(seed, evaluator_id, "selection"))
-        blocks = list(itertools.product(layouts, criterion_values, contexts))
-        selector.shuffle(blocks)
+        cells = list(itertools.product(criterion_values, contexts))
+        selector.shuffle(cells)
+        layout_queues: dict[tuple[str, str], list[LayoutSpec]] = {}
+        for criterion, context in cells:
+            queue = list(layouts)
+            random.Random(
+                _stable_int(
+                    seed,
+                    evaluator_id,
+                    criterion,
+                    context.context_id,
+                    "layout-order",
+                )
+            ).shuffle(queue)
+            layout_queues[(criterion, context.context_id)] = queue
+
+        blocks: list[tuple[LayoutSpec, str, ContextSpec]] = []
+        for round_index in range(len(layouts)):
+            round_cells = list(cells)
+            random.Random(
+                _stable_int(seed, evaluator_id, round_index, "cell-order")
+            ).shuffle(round_cells)
+            for criterion, context in round_cells:
+                layout = layout_queues[(criterion, context.context_id)][round_index]
+                blocks.append((layout, criterion, context))
 
         # Select complete transformation vectors before partial ones.  This
         # makes local directional-alignment metrics identifiable instead of
@@ -211,8 +235,13 @@ def generate_pairwise_trials(
         for comparison_index, (layout, criterion, context, variable) in enumerate(
             coverage
         ):
+            first_positive_on_left = bool(orientation_rng.getrandbits(1))
             for repetition in range(repetitions):
-                positive_on_left = bool(orientation_rng.getrandbits(1))
+                positive_on_left = (
+                    first_positive_on_left
+                    if repetition % 2 == 0
+                    else not first_positive_on_left
+                )
                 trial_seed = _stable_int(
                     seed,
                     evaluator_id,

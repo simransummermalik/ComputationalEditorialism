@@ -5,11 +5,22 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import io
 import json
+import math
+import os
+import re
 import statistics
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Iterable
+
+
+SAFE_SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{8,128}$")
+SAFE_CHOICES = {"left", "right", "tie", "skip"}
+ATTENTION_EXPECTED = {"attention-01": "right", "attention-02": "left"}
 
 
 def read_json(path: Path) -> Any:
@@ -24,8 +35,10 @@ def first(value: dict[str, Any], *names: str, default: Any = None) -> Any:
 
 
 def load_trial_metadata(path: Path | None) -> dict[str, dict[str, Any]]:
-    if path is None or not path.exists():
+    if path is None:
         return {}
+    if not path.is_file():
+        raise FileNotFoundError(f"trial manifest does not exist: {path}")
     text = path.read_text(encoding="utf-8")
     try:
         raw = json.loads(text)
@@ -51,9 +64,15 @@ def load_trial_metadata(path: Path | None) -> dict[str, dict[str, Any]]:
             continue
         trial_id = first(trial, "trial_id", "trialId", "id")
         if trial_id is not None:
+            normalized_id = str(trial_id)
+            if normalized_id in output:
+                raise ValueError(f"duplicate trial_id in manifest: {normalized_id}")
             value = dict(trial)
             value["_logical_key"] = logical_trial_key(value)
-            output[str(trial_id)] = value
+            output[normalized_id] = value
+
+    if not output:
+        raise ValueError("trial manifest contains no valid trials")
 
     logical_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for trial in output.values():
@@ -70,7 +89,7 @@ def logical_trial_key(trial: dict[str, Any]) -> str:
     intervention = trial.get("intervention", {})
     context = trial.get("left_context", {})
     values = (
-        trial.get("evaluator_id", ""),
+        trial.get("assignment_arm", trial.get("evaluator_id", "")),
         trial.get("anchor_id", ""),
         context.get("publication", "") if isinstance(context, dict) else "",
         trial.get("criterion", ""),
@@ -83,47 +102,102 @@ def logical_trial_key(trial: dict[str, Any]) -> str:
 
 def iter_session_files(directory: Path) -> Iterable[Path]:
     if not directory.exists():
-        return []
+        raise FileNotFoundError(f"response directory does not exist: {directory}")
     return sorted(path for path in directory.glob("*.json") if path.is_file())
 
 
 def normalize_sessions(
     response_dir: Path,
     trial_metadata: dict[str, dict[str, Any]],
+    *,
+    expected_manifest_sha256: str | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     sessions: list[dict[str, Any]] = []
     rows: list[dict[str, Any]] = []
-    seen_sessions: set[str] = set()
+    session_index: dict[str, dict[str, Any]] = {}
 
     for path in iter_session_files(response_dir):
         payload = read_json(path)
         if not isinstance(payload, dict):
             raise ValueError(f"{path}: root must be an object")
         session_id = str(first(payload, "session_id", "sessionId", default=""))
-        if not session_id:
-            raise ValueError(f"{path}: missing session_id")
-        if session_id in seen_sessions:
-            raise ValueError(f"duplicate session_id: {session_id}")
-        seen_sessions.add(session_id)
+        if not SAFE_SESSION_ID.fullmatch(session_id):
+            raise ValueError(f"{path}: invalid session_id")
+        if expected_manifest_sha256 is not None:
+            supplied_hash = payload.get("manifest_sha256")
+            if supplied_hash != expected_manifest_sha256:
+                raise ValueError(f"{path}: manifest_sha256 mismatch")
+        if session_id in session_index:
+            session_index[session_id]["duplicate_files_skipped"] += 1
+            continue
 
         responses = payload.get("responses", [])
         if not isinstance(responses, list):
             raise ValueError(f"{path}: responses must be an array")
-        sessions.append(
-            {
-                "session_id": session_id,
-                "response_count": len(responses),
-                "received_at": payload.get("received_at"),
-                "source_file": path.name,
-            }
-        )
+        cohort = payload.get("cohort", "unspecified")
+        if cohort not in {"design_trained", "novice", "unspecified"}:
+            raise ValueError(f"{path}: invalid cohort")
+        study_version = payload.get("study_version")
+        if study_version is not None and (
+            not isinstance(study_version, str) or len(study_version) > 256
+        ):
+            raise ValueError(f"{path}: invalid study_version")
+        quality_checks = payload.get("quality_checks", [])
+        if not isinstance(quality_checks, list):
+            raise ValueError(f"{path}: quality_checks must be an array")
+        seen_check_ids: set[str] = set()
+        submitted_attention_correct = 0
+        for check_index, check in enumerate(quality_checks):
+            if not isinstance(check, dict):
+                raise ValueError(
+                    f"{path}: quality check {check_index} must be an object"
+                )
+            check_id = check.get("check_id")
+            choice = check.get("choice")
+            if check_id not in ATTENTION_EXPECTED or check_id in seen_check_ids:
+                raise ValueError(f"{path}: invalid quality check id")
+            if choice not in {"left", "right"}:
+                raise ValueError(f"{path}: invalid quality check choice")
+            for integer_field in ("response_ms", "sequence"):
+                number = check.get(integer_field)
+                if number is not None and (
+                    isinstance(number, bool)
+                    or not isinstance(number, int)
+                    or number < 0
+                ):
+                    raise ValueError(
+                        f"{path}: invalid quality check {integer_field}"
+                    )
+            seen_check_ids.add(check_id)
+            submitted_attention_correct += int(
+                choice == ATTENTION_EXPECTED[check_id]
+            )
+        session_record = {
+            "session_id": session_id,
+            "cohort": cohort,
+            "study_version": study_version,
+            "manifest_sha256": payload.get("manifest_sha256"),
+            "response_count": len(responses),
+            "received_at": payload.get("received_at"),
+            "source_file": path.name,
+            "duplicate_files_skipped": 0,
+            "submitted_attention_correct": submitted_attention_correct,
+            "submitted_attention_total": len(quality_checks),
+        }
+        sessions.append(session_record)
+        session_index[session_id] = session_record
 
+        seen_trial_ids: set[str] = set()
+        session_assignment_arm: str | None = None
         for sequence, response in enumerate(responses):
             if not isinstance(response, dict):
                 raise ValueError(f"{path}: response {sequence} must be an object")
             trial_id = str(first(response, "trial_id", "trialId", "id", default=""))
+            if trial_id in seen_trial_ids:
+                raise ValueError(f"{path}: duplicate trial_id {trial_id!r}")
+            seen_trial_ids.add(trial_id)
             metadata = trial_metadata.get(trial_id, {})
-            if trial_metadata and not metadata:
+            if not metadata:
                 raise ValueError(f"{path}: unknown trial_id {trial_id!r}")
             raw_rt = first(
                 response,
@@ -132,18 +206,58 @@ def normalize_sessions(
                 "reaction_time_ms",
                 "reactionTime",
             )
-            try:
-                response_ms = float(raw_rt) if raw_rt is not None else None
-            except (TypeError, ValueError):
+            if raw_rt is None:
                 response_ms = None
+            elif (
+                isinstance(raw_rt, bool)
+                or not isinstance(raw_rt, int)
+                or not 0 <= raw_rt <= 3_600_000
+            ):
+                raise ValueError(f"{path}: invalid response_ms for {trial_id}")
+            else:
+                response_ms = raw_rt
             intervention = metadata.get("intervention", {})
             context = metadata.get("left_context", {})
+            assignment_arm = metadata.get("assignment_arm")
+            if assignment_arm is not None and (
+                not isinstance(assignment_arm, str) or not assignment_arm
+            ):
+                raise ValueError(
+                    f"{path}: invalid assignment_arm for {trial_id}"
+                )
+            if assignment_arm is not None:
+                if session_assignment_arm is None:
+                    session_assignment_arm = assignment_arm
+                elif session_assignment_arm != assignment_arm:
+                    raise ValueError(
+                        f"{path}: responses mix assignment arms"
+                    )
             positive_on_left = (
                 intervention.get("positive_on_left")
                 if isinstance(intervention, dict)
                 else None
             )
             choice = response.get("choice")
+            if choice not in SAFE_CHOICES:
+                raise ValueError(f"{path}: invalid choice for {trial_id}")
+            submitted_sequence = response.get("sequence", sequence)
+            if (
+                isinstance(submitted_sequence, bool)
+                or not isinstance(submitted_sequence, int)
+                or submitted_sequence < 0
+            ):
+                raise ValueError(f"{path}: invalid sequence for {trial_id}")
+            noticed = response.get("noticed")
+            if noticed is not None and not isinstance(noticed, bool):
+                raise ValueError(f"{path}: invalid noticed value for {trial_id}")
+            confidence = response.get("confidence")
+            if confidence is not None and (
+                isinstance(confidence, bool)
+                or not isinstance(confidence, (int, float))
+                or not math.isfinite(float(confidence))
+                or not 0 <= confidence <= 1
+            ):
+                raise ValueError(f"{path}: invalid confidence for {trial_id}")
             preference_high = None
             if choice in {"left", "right"} and isinstance(positive_on_left, bool):
                 preference_high = (
@@ -152,12 +266,19 @@ def normalize_sessions(
             rows.append(
                 {
                     "session_id": session_id,
-                    "sequence": sequence,
+                    "evaluator_id": session_id,
+                    "assignment_arm": assignment_arm,
+                    "cohort": session_record["cohort"],
+                    "study_version": session_record["study_version"],
+                    "manifest_sha256": session_record["manifest_sha256"],
+                    "sequence": submitted_sequence,
                     "trial_id": trial_id,
                     "choice": choice,
                     "preference_high": preference_high,
                     "positive_on_left": positive_on_left,
                     "response_ms": response_ms,
+                    "noticed": noticed,
+                    "confidence": confidence,
                     "criterion": metadata.get("criterion"),
                     "context": (
                         context.get("publication")
@@ -185,6 +306,7 @@ def normalize_sessions(
                     ),
                 }
             )
+        session_record["assignment_arm"] = session_assignment_arm
     return sessions, rows
 
 
@@ -207,8 +329,14 @@ def summarize(
 
     repeat_matches = 0
     repeat_total = 0
-    attention_correct = 0
-    attention_total = 0
+    attention_correct = sum(
+        int(session.get("submitted_attention_correct", 0))
+        for session in sessions
+    )
+    attention_total = sum(
+        int(session.get("submitted_attention_total", 0))
+        for session in sessions
+    )
     per_session: dict[str, dict[str, int]] = defaultdict(
         lambda: {
             "responses": 0,
@@ -218,6 +346,19 @@ def summarize(
             "attention_total": 0,
         }
     )
+    for session in sessions:
+        current = per_session[session["session_id"]]
+        current["attention_correct"] = int(
+            session.get("submitted_attention_correct", 0)
+        )
+        current["attention_total"] = int(
+            session.get("submitted_attention_total", 0)
+        )
+    sessions_with_submitted_checks = {
+        session["session_id"]
+        for session in sessions
+        if int(session.get("submitted_attention_total", 0)) > 0
+    }
     for row in rows:
         current = per_session[row["session_id"]]
         current["responses"] += 1
@@ -229,7 +370,11 @@ def summarize(
                 if original == row["preference_high"]:
                     repeat_matches += 1
                     current["repeat_matches"] += 1
-        if row["attention_check"] and row["expected_choice"] is not None:
+        if (
+            row["attention_check"]
+            and row["expected_choice"] is not None
+            and row["session_id"] not in sessions_with_submitted_checks
+        ):
             attention_total += 1
             current["attention_total"] += 1
             if row["choice"] == row["expected_choice"]:
@@ -258,14 +403,25 @@ def summarize(
             "rate": attention_correct / attention_total if attention_total else None,
         },
         "sessions": [
-            {"session_id": session_id, **values}
-            for session_id, values in sorted(per_session.items())
+            {
+                **session,
+                **per_session.get(
+                    session["session_id"],
+                    {
+                        "responses": 0,
+                        "repeat_matches": 0,
+                        "repeat_total": 0,
+                        "attention_correct": 0,
+                        "attention_total": 0,
+                    },
+                ),
+            }
+            for session in sessions
         ],
     }
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = list(rows[0]) if rows else [
         "session_id",
         "sequence",
@@ -273,10 +429,43 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "choice",
         "response_ms",
     ]
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fieldnames, extrasaction="ignore")
+    writer.writeheader()
+    for row in rows:
+        protected = {
+            key: (
+                "'" + value
+                if isinstance(value, str) and value.startswith(("=", "+", "-", "@"))
+                else value
+            )
+            for key, value in row.items()
+        }
+        writer.writerow(protected)
+    atomic_private_text_write(path, buffer.getvalue())
+
+
+def atomic_private_text_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(
+        dir=path.parent,
+        prefix=f".{path.name}.",
+        suffix=".tmp",
+        text=True,
+    )
+    try:
+        os.fchmod(descriptor, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary_name, path)
+    except BaseException:
+        try:
+            os.unlink(temporary_name)
+        except FileNotFoundError:
+            pass
+        raise
 
 
 def parse_args() -> argparse.Namespace:
@@ -295,13 +484,17 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     metadata = load_trial_metadata(args.trials)
-    sessions, rows = normalize_sessions(args.responses, metadata)
+    manifest_sha256 = hashlib.sha256(args.trials.read_bytes()).hexdigest()
+    sessions, rows = normalize_sessions(
+        args.responses,
+        metadata,
+        expected_manifest_sha256=manifest_sha256,
+    )
     report = summarize(sessions, rows)
     write_csv(args.csv, rows)
-    args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(
+    atomic_private_text_write(
+        args.summary,
         json.dumps(report, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
     )
     print(
         f"Normalized {report['response_count']} responses "

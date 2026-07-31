@@ -95,7 +95,7 @@ alignment is removed, or accuracy fully accounts for alignment within uncertaint
 
 The following are exploratory unless promoted before preregistration is frozen:
 
-- whether continuous years of design experience predicts response effects;
+- whether coarse design-experience bands predict response effects;
 - whether response latency mediates or moderates repeat consistency;
 - whether profiles cluster into recurring patterns;
 - whether few-shot adaptation to a new evaluator outperforms a pooled model;
@@ -160,7 +160,11 @@ No numerical power claim is made yet. Before confirmatory recruitment:
 | Target power | **TBD** |
 | Type-I error rule | **TBD** |
 | Variance assumptions and source | **TBD** |
-| Trials per participant | Generated manifest; proposed default 160 |
+| Assignment arms | 6 |
+| Logical comparisons per assigned arm | 108 |
+| Mirrored records per logical comparison | 2 |
+| Records per assigned arm | 216 |
+| Total records across the six-arm manifest | 1,296 |
 | Anticipated unusable-session allowance | **TBD** |
 | Required analyzable participants per stratum | **TBD** |
 | Recruitment ceiling | **TBD** |
@@ -169,6 +173,12 @@ No numerical power claim is made yet. Before confirmatory recruitment:
 Recruitment stops at the frozen ceiling or when the frozen analyzable target has
 been met, according to the registered rule. Outcomes are not inspected to decide
 whether to continue recruitment.
+
+The current manifest covers all 108 criterion × context × variable cells in
+every arm and has a cross-arm minimum of four distinct anchors per cell. The
+generated balance report nevertheless states `analysis_ready: false`. Neither
+complete coverage nor 1,296 compiled records supplies the missing participant
+count, variance assumptions, duration evidence, or power calculation.
 
 ## Materials and randomization
 
@@ -180,6 +190,14 @@ The exact registered materials are identified by:
 - renderer/font asset hashes: **TBD**;
 - supported browser and viewport range: **TBD**;
 - balance-report hash: **TBD**.
+
+The currently generated candidate manifest has six assignment arms. Within
+each arm, 108 logical comparisons cover the 108 registered cells and each
+comparison has a side-mirrored repeat, producing 216 records per arm. A human
+participant receives one arm. In this UI manifest, `trial.assignment_arm`
+denotes that design assignment and `trial.evaluator_id` is `unassigned`. The
+analyzer sets the joined human observation's evaluator ID to the random session
+pseudonym and preserves assignment arm separately.
 
 Randomization requirements:
 
@@ -193,6 +211,16 @@ Randomization requirements:
 The implementation's canonical A/B labels, not screen position, determine the
 analysis response.
 
+Collection uses pseudonymous, not anonymous or de-identified, records. The local
+server must reject any batch unless it uses schema `1.0`, confirms
+`eligibility_adult: true`, supplies consent version/time, and supplies the exact
+SHA-256 of the raw manifest bytes. Choices are allowlisted strings only.
+Interface checks use a separate server-scored `quality_checks` array. The
+participant app may locally export coarse experience, device, vision, and
+viewport-band metadata, but the server strips them and persists only the
+session pseudonym, cohort, allowlisted responses/checks, consent linkage,
+manifest hash, and receipt metadata.
+
 ## Exclusion rules
 
 All rules are applied without access to group-level hypothesis results. Every
@@ -204,7 +232,7 @@ never deleted.
 Exclude a session from confirmatory analysis if:
 
 - consent is absent or the participant requests withdrawal before the
-  de-identification cutoff;
+  registered withdrawal cutoff;
 - participant is ineligible;
 - the session used the wrong manifest or renderer hash;
 - fewer than **TBD%** of assigned nonpractice trials have a valid response;

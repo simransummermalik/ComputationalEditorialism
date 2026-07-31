@@ -29,26 +29,38 @@ The repository is a local research prototype that:
 - generates deterministic, parameterized editorial-layout variants;
 - compiles a seeded pairwise trial manifest;
 - randomizes left/right presentation without changing the canonical comparison;
-- records de-identified trial responses and response latency;
+- records pseudonymous trial responses and response latency;
 - includes repeated comparisons for within-person reliability;
 - marks trial metadata needed to evaluate artifact, evaluator, context, and
   criterion shift;
 - supports grouped train/validation/test splits and a synthetic end-to-end
   benchmark.
 
-The default command-line trial count is 160. That is a software default, not a
-claim that 160 judgments are optimal or that any enrollment target is powered.
-The manifest, its seed, and its cryptographic hash define the actual protocol run.
+The current generated manifest contains six assignment arms. Each arm covers all
+108 criterion × context × intervention-variable cells once and mirrors every
+logical comparison with the high/low sides reversed: 108 logical comparisons,
+216 records per arm, and 1,296 records overall. A participant is assigned one
+arm. The current cross-arm minimum is four distinct anchors per cell.
+
+The balance report sets `analysis_ready: false`. Complete cell coverage and
+anchor replication are software checks, not claims that 216 judgments are
+tolerable, that the design is powered, or that recruitment may begin. The
+manifest, its seed, the assignment rule, and its raw-byte SHA-256 define the
+actual protocol run.
 
 The local response server is intended for supervised usability and synthetic
 testing. It is not an internet-facing recruitment or production data-collection
-service.
+service. It accepts only schema `1.0` batches with confirmed adult eligibility,
+consent version/time, and the exact SHA-256 of the raw server manifest. Choices
+must be permitted strings. Registered interface checks are scored separately on
+the server, and fields outside strict allowlists are stripped.
 
 ## Experimental units and notation
 
 Let:
 
-- \(e\) denote a participant/evaluator;
+- \(e\) denote a human participant, represented in joined observations by a
+  random session pseudonym;
 - \(b\) denote a base editorial layout;
 - \(k\) denote an intervention family;
 - \(d\) denote the signed intervention direction or level;
@@ -56,6 +68,12 @@ Let:
 - \(q\) denote judgment criterion;
 - \(s\) denote session;
 - \(r\) denote trial position within a session.
+
+The current UI manifest records the design factor in `trial.assignment_arm`
+(`arm:000` through `arm:005`) and leaves `trial.evaluator_id` as `unassigned`.
+The analyzer joins human responses by setting the observation's evaluator ID to
+the random session pseudonym while retaining assignment arm as a separate
+factor.
 
 A rendered stimulus is
 
@@ -161,8 +179,8 @@ consent. Recruitment strata are:
 - **novice:** neither threshold is met.
 
 Participants who fall between or ambiguously span those definitions remain in the
-dataset with their continuous experience fields but are omitted from the
-preregistered binary-group contrast. They may be included in continuous
+dataset with their coarse experience bands but are omitted from the
+preregistered binary-group contrast. They may be included in ordinal
 experience analyses.
 
 Self-description is used only for stratification. "Expert" is shorthand for the
@@ -177,8 +195,10 @@ No confirmatory target is asserted in this document. See
 ## Session procedure
 
 1. Show the consent form and eligibility screen.
-2. Assign a random participant ID; do not collect a name in the response payload.
-3. Collect only the prespecified experience variables.
+2. Assign a random session pseudonym; do not collect a name, email address, or
+   recruitment-platform identifier in the response payload.
+3. Collect only the prespecified coarse paid-experience, formal-training,
+   device, vision, and viewport bands.
 4. Show instructions for the current criterion with nonexperimental examples.
 5. Require an interface-comprehension check. It checks task mechanics, not whether
    a subjective preference is "correct."
@@ -188,6 +208,11 @@ No confirmatory target is asserted in this document. See
 9. Offer a break between blocks and an always-visible withdrawal route.
 10. Show a debrief and a study-contact path that is stored separately from
     response data.
+
+The participant app may retain those coarse setup fields in a local export. The
+local server persists only the session pseudonym, cohort, allowlisted responses,
+server-scored quality checks, adult/consent linkage, manifest hash, and receipt
+metadata; unapproved fields are stripped. Data are pseudonymous, not anonymous.
 
 Repeated trials must be separated in position and preserve the same criterion and
 context unless a planned reliability analysis states otherwise. A disagreement on
@@ -207,14 +232,17 @@ The trial compiler must satisfy these invariants:
 - a base layout and all its variants are assigned to the same artifact split;
 - a repeated trial inherits the original trial's split;
 - no test artifact is rendered from a base layout used for model fitting;
-- evaluator-held-out tests contain participant IDs absent from model fitting;
+- evaluator-held-out tests contain human session pseudonyms absent from model
+  fitting; assignment-arm IDs are not participant IDs;
 - context-held-out and criterion-held-out tests use labels not shown during
   fitting for that test;
 - compound-shift tests satisfy every component holdout simultaneously.
 
 The generated manifest, not this prose, is authoritative about the exact number of
 trials per cell. Before collection, an automated balance report must be reviewed
-and archived.
+and archived. The current report verifies six complete 108-cell arms, 216
+records per arm, 1,296 total records, and at least four anchors per cell across
+arms, while explicitly marking the design `analysis_ready: false`.
 
 ## Shift definitions
 
@@ -243,6 +271,10 @@ Secondary observed outcomes:
 - tie or skip rate;
 - repeat consistency;
 - optional confidence, only if the deployed interface records it.
+
+Interface-comprehension and attention checks are stored in a separate
+`quality_checks` array and scored against a server-held answer key. They are not
+aesthetic outcomes and must not be mixed with repeated-choice consistency.
 
 Derived outcomes:
 
@@ -298,7 +330,7 @@ Archive for every run:
 - trial manifest and SHA-256 hash;
 - renderer version and font assets;
 - balance report and preflight report;
-- anonymous session IDs and raw response payloads;
+- pseudonymous session IDs and raw response payloads;
 - exclusion log with rule-level reasons;
 - analysis environment lock file;
 - untouched raw data plus scripted derived tables.

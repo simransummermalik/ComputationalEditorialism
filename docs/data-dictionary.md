@@ -5,8 +5,11 @@ Canonical exchange format: UTF-8 JSON Lines, one trial record per line
 Schema version: `1.0`
 
 This dictionary covers the benchmark record and the local study server's batch
-payload. The benchmark record is analysis-ready. The batch payload is an
-ingestion format and must be joined to the immutable trial manifest before use.
+payload. The benchmark record is a canonical, joinable format. The current
+balance report nevertheless marks the generated design `analysis_ready: false`;
+schema validity and cell coverage do not establish statistical power or
+collection readiness. A server batch is an ingestion format and must be joined
+to the immutable trial manifest before use.
 
 ## Conventions
 
@@ -21,6 +24,24 @@ ingestion format and must be joined to the immutable trial manifest before use.
 - Raw files are immutable. Corrections create a derived file and an audit entry.
 - Human identifiers are pseudonyms, not anonymity guarantees.
 
+## Current generated manifest
+
+The checked-in manifest contains six assignment arms. Each arm contains 108
+logical comparisons and a side-mirrored repeat of every comparison:
+
+| Unit | Count |
+|---|---:|
+| Assignment arms | 6 |
+| Criterion × context × variable cells per arm | 108 |
+| Logical comparisons per arm | 108 |
+| Records per logical comparison | 2 |
+| Records per arm | 216 |
+| Total records | 1,296 |
+
+Every arm covers all 108 registered cells. Across arms, the current minimum is
+four distinct anchors for any one cell. These are manifest-coverage facts, not a
+power analysis, timing result, or authorization to collect human data.
+
 ## Canonical trial record
 
 ```json
@@ -34,7 +55,8 @@ ingestion format and must be joined to the immutable trial manifest before use.
     "left_context": {},
     "right_context": {},
     "intervention": {},
-    "evaluator_id": "eval_R4nd0mToken",
+    "assignment_arm": "arm:000",
+    "evaluator_id": "unassigned",
     "criterion": "beautiful",
     "session": 1,
     "repetition": 0,
@@ -72,15 +94,19 @@ unanswered trial.
 | `left_context` | context object | yes | Presentation framing for the left layout. |
 | `right_context` | context object | yes | Presentation framing for the right layout. |
 | `intervention` | intervention object | yes | Declared comparison and canonical direction. |
-| `evaluator_id` | string | yes for response data | Random pseudonym. Synthetic evaluators use an explicit synthetic namespace. |
+| `assignment_arm` | string | yes | Participant-assignment arm (`arm:000` through `arm:005` in the current manifest). This is a design factor, not a person. |
+| `evaluator_id` | string | yes | `unassigned` in the response-free UI manifest. The authorized human-response join replaces it with that observation's random session pseudonym. Synthetic observation manifests use an explicit synthetic-evaluator namespace. |
 | `criterion` | enum string | yes | `beautiful`, `luxurious`, or `timeless` in the implemented pilot. |
 | `session` | integer | yes | Nonnegative within-evaluator session index. The generator currently uses `0` for the initial presentation and the repetition index for planned repeats. It is not a timestamp. |
 | `repetition` | integer | yes | `0` for the first presentation; positive integer for planned repeats. |
 | `seed` | integer | yes | Seed used for deterministic assignment/side randomization. |
 
-The evaluator ID must not contain a name, email address, student ID, employee ID,
-phone number, IP address, or a stable identifier copied from a recruitment
-platform.
+For joined human observations, participant identity is represented only by the
+random `session_id` pseudonym in the response batch; the analyzer assigns that
+value to the joined observation's `evaluator_id` while preserving
+`assignment_arm`. Neither identifier may contain a name, email address, student
+ID, employee ID, phone number, IP address, or stable identifier copied from a
+recruitment platform.
 
 ## Layout object
 
@@ -173,7 +199,7 @@ Recommended file-level metadata:
 | `observation_source` | `human`, `synthetic`, `model` |
 | `source_version` | protocol/simulator/model version |
 | `created_at` | ISO 8601 UTC |
-| `manifest_sha256` | hash of the joined trial manifest |
+| `manifest_sha256` | SHA-256 of the exact raw trial-manifest bytes |
 
 ## Local study-server batch payload
 
@@ -183,42 +209,71 @@ The local server accepts a batch:
 {
   "schema_version": "1.0",
   "session_id": "session_R4nd0mToken",
+  "cohort": "novice",
+  "eligibility_adult": true,
+  "consent_version": "approved-consent-v1",
+  "consented_at": "2026-07-31T12:00:00Z",
+  "manifest_sha256": "64-lowercase-hex-characters",
   "responses": [
     {
       "trial_id": "trial:000001",
       "choice": "left",
-      "response_ms": 2418
+      "response_ms": 2418,
+      "sequence": 0
+    }
+  ],
+  "quality_checks": [
+    {
+      "check_id": "attention-01",
+      "choice": "right",
+      "response_ms": 1100,
+      "sequence": 36
     }
   ]
 }
 ```
 
-The server adds:
+The POST is accepted only when:
+
+- `schema_version` is exactly `"1.0"`;
+- `eligibility_adult` is exactly `true`;
+- `consent_version` and `consented_at` are present;
+- `manifest_sha256` exactly matches the SHA-256 of the server's raw
+  `data/trials.json` bytes;
+- the session pseudonym, cohort, response fields, and quality-check fields pass
+  their strict allowlists; and
+- every `choice` is a string from the permitted set.
+
+The response envelope permits only `"left"`, `"right"`, `"tie"`, and `"skip"`.
+Numeric, boolean, and null choice encodings are rejected. The current forced-choice
+interface emits `"left"` or `"right"`.
+
+Quality checks are distinct from aesthetic responses. The client submits only
+the registered check ID, participant choice, and allowed timing/sequence fields.
+The server owns the answer key and recomputes `expected_choice` and `passed`;
+client-supplied scores are not trusted.
+
+The strict normalizer strips unapproved top-level and nested keys rather than
+preserving them. In particular, the server does not retain the app's local
+experience, device, vision, or viewport fields. It stores the safe session
+pseudonym, cohort, allowed responses, server-scored quality checks, adult
+eligibility, consent version/time, manifest hash, allowed study timestamps/version,
+and receipt time.
+
+The server adds or returns:
 
 | Field | Type | Definition |
 |---|---|---|
 | `received_at` | ISO 8601 UTC string | Server receipt time; not participant response time. |
 | `session_id` | string | Normalized safe-character session pseudonym, 8–128 characters. |
-
-Current accepted `choice` values are:
-
-- `"left"`;
-- `"right"`;
-- `"tie"`;
-- `"skip"`;
-- legacy numeric encodings `0`, `1`, `-1`, or `null`.
-
-New deployments should emit string values only. The ingestion script must map
-legacy numeric values using the producer-version registry; it must never guess
-their meaning.
+| `receipt` | string | Returned to the client after a successful atomic write; not a participant identifier. |
 
 The server's `tie` and `skip` values do not map to the current binary canonical
 `Observation` class. They remain in the ingestion record until a frozen analysis
 branch either uses a registered tie model, omits skip, or deploys a schema
 extension. They must not be coerced to `choice_left`.
 
-The local server validates only a minimal envelope and preserves additional JSON
-keys. Therefore:
+Therefore:
 
 - client code must send only approved fields;
 - response files must be access controlled;
@@ -228,11 +283,12 @@ keys. Therefore:
 
 ## Participant/session table
 
-Participant metadata must be stored separately from trial records.
+The participant app holds the following coarse metadata in its local export.
+These fields are separate from trial records and are not accepted into the local
+server's persisted response envelope.
 
 | Field | Type | Required | Definition |
 |---|---|---:|---|
-| `evaluator_id` | string | yes | Random research pseudonym. |
 | `session_id` | string | yes | Random per-session pseudonym. |
 | `eligibility_adult` | boolean | yes for humans | Self-confirmed age 18+. Do not store date of birth. |
 | `consent_version` | string | yes for humans | Approved consent-document version. |
@@ -241,14 +297,13 @@ Participant metadata must be stored separately from trial records.
 | `formal_training_years_band` | enum | yes for H1 | Prespecified band. |
 | `training_stratum` | enum | derived | `design_trained`, `novice`, or `intermediate_or_unknown`. |
 | `device_class` | enum | yes | `desktop` or `laptop` for supported pilot. |
-| `viewport_width` | integer | yes | CSS pixels at study start. |
-| `viewport_height` | integer | yes | CSS pixels at study start. |
-| `browser_family` | string | no | Coarse browser family; do not store a full fingerprint. |
-| `withdrawn` | boolean | yes | Withdrawal status before de-identification cutoff. |
+| `vision_category` | enum | yes | Coarse self-reported normal, corrected, color-vision-difference, or prefer-not-to-say category; never inferred from choices. |
+| `viewport_band` | enum | yes | Prespecified coarse viewport range, not a full device fingerprint. |
 
 Do not collect direct identifiers in this table. Payment/contact records live in
 an institution-approved system with a short-lived linkage file held by authorized
-staff, never in the repository.
+staff, never in the repository. The server derives or accepts only the coarse
+`cohort` needed for stratification and strips the remaining local metadata.
 
 ## Split manifest
 
@@ -261,7 +316,7 @@ Split membership is a derived sidecar, one row per evaluation assignment:
 | `partition` | enum | `train`, `validation`, `test`, or `support`. |
 | `split_seed` | integer | Deterministic split seed. |
 | `held_out_axes` | array of strings | Empty for IID; explicit axes for shift tests. |
-| `group_keys` | object | Actual grouping keys used, such as `content_id` and `evaluator_id`. |
+| `group_keys` | object | Actual grouping keys, such as `content_id`, `assignment_arm`, and—after an authorized human-data join—the participant `evaluator_id`/`session_id` pseudonym. |
 | `split_version` | string | Version of splitting algorithm/configuration. |
 
 The benchmark may serialize each split as a separate file rather than add these
@@ -335,7 +390,7 @@ Each released dataset includes:
 
 1. **Public:** code, synthetic data, manifests without human identifiers, aggregate
    results, and appropriately licensed stimuli.
-2. **Controlled research:** de-identified trial-level human responses when consent
+2. **Controlled research:** pseudonymous trial-level human responses when consent
    and IRB terms permit.
 3. **Restricted operational:** consent records, contact/payment linkage, security
    logs. Never committed or publicly released.

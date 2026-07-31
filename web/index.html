@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Judgment Geometry Study</title>
+  <meta name="description" content="A pairwise editorial-layout judgment study.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to study</a>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="Judgment Geometry study home">
+      <span class="wordmark-mark">JG</span>
+      <span>Editorial judgment study</span>
+    </a>
+    <span class="local-badge">Research session</span>
+  </header>
+
+  <main id="main">
+    <section class="screen active" id="screen-consent" aria-labelledby="consent-title">
+      <div class="intro-grid">
+        <div>
+          <p class="eyebrow">Study 01 · Pairwise comparison</p>
+          <h1 id="consent-title">How do small design changes alter judgment?</h1>
+          <p class="lede">You will compare two editorial compositions at a time. There are no right aesthetic answers; choose the option that best matches the question shown.</p>
+        </div>
+        <dl class="protocol-card">
+          <div><dt>Format</dt><dd>Forced choice</dd></div>
+          <div><dt>Duration</dt><dd>Pilot timing not yet established</dd></div>
+          <div><dt>Input</dt><dd>Mouse, touch, or keyboard</dd></div>
+          <div><dt>Data</dt><dd>No names or email addresses</dd></div>
+        </dl>
+      </div>
+
+      <details class="study-details">
+        <summary>Read the study information</summary>
+        <div class="details-copy">
+          <p><strong>Purpose.</strong> This study examines how people respond to controlled changes in editorial composition.</p>
+          <p><strong>Procedure.</strong> You will make a series of visual comparisons. A small number of checks assess attention and response consistency. Your browser records choices, response time, presentation order, and coarse pseudonymous session metadata.</p>
+          <p><strong>Risks and benefits.</strong> Risks are no greater than ordinary screen use. You may stop at any time. There is no guaranteed personal benefit.</p>
+          <p><strong>Data handling.</strong> If a study server is available, the completed pseudonymous record is sent to <code>/api/responses</code>. Otherwise it remains in this browser until you download or clear it.</p>
+        </div>
+      </details>
+
+      <p class="notice"><strong>Prototype status.</strong> This interface is for supervised software testing. Do not recruit participants until ethics review, power analysis, and pilot timing are complete.</p>
+
+      <form id="consent-form" class="consent-form">
+        <label class="check-row">
+          <input type="checkbox" id="consent-age" required>
+          <span>I confirm that I am at least 18 years old.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="consent-read" required>
+          <span>I have read the information above and voluntarily agree to participate.</span>
+        </label>
+        <button class="button primary" type="submit">Continue</button>
+      </form>
+      <button class="text-button hidden" id="resume-button" type="button">Resume saved session</button>
+    </section>
+
+    <section class="screen" id="screen-metadata" aria-labelledby="metadata-title">
+      <p class="eyebrow">Session setup</p>
+      <h1 id="metadata-title">Before you begin</h1>
+      <p class="lede compact">Use a study code, not your name or email address.</p>
+      <form id="metadata-form" class="metadata-form">
+        <div class="field-display">
+          <span>Random session pseudonym</span>
+          <output id="participant-code"></output>
+          <small>This browser generated it; do not replace it with your name or email.</small>
+        </div>
+        <label>
+          <span>Paid design experience</span>
+          <select id="paid-experience" name="paid_experience" required>
+            <option value="">Select one</option>
+            <option value="none">None</option>
+            <option value="under_one">Less than 1 year</option>
+            <option value="one_plus">1 year or more</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+        </label>
+        <label>
+          <span>Formal design education</span>
+          <select id="formal-experience" name="formal_experience" required>
+            <option value="">Select one</option>
+            <option value="none">None</option>
+            <option value="under_two">Less than 2 years</option>
+            <option value="two_plus">2 years or more</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+        </label>
+        <label>
+          <span>Current viewing device</span>
+          <select id="device" name="device" required>
+            <option value="">Select one</option>
+            <option value="desktop">Desktop</option>
+            <option value="laptop">Laptop</option>
+          </select>
+        </label>
+        <label>
+          <span>Vision while taking this study</span>
+          <select id="vision" name="vision" required>
+            <option value="">Select one</option>
+            <option value="normal">Normal vision</option>
+            <option value="corrected">Corrected with glasses or contacts</option>
+            <option value="color_difference">Known color-vision difference</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+        </label>
+        <button class="button primary" type="submit">Review instructions</button>
+      </form>
+    </section>
+
+    <section class="screen" id="screen-instructions" aria-labelledby="instructions-title">
+      <p class="eyebrow">Instructions</p>
+      <h1 id="instructions-title">Compare the compositions, not the subjects.</h1>
+      <div class="instruction-grid">
+        <article><span class="instruction-number">01</span><h2>Read the criterion</h2><p>The question may ask about coherence, restraint, legibility, or another quality.</p></article>
+        <article><span class="instruction-number">02</span><h2>Choose one</h2><p>Select the composition that better satisfies that criterion. You cannot choose a tie.</p></article>
+        <article><span class="instruction-number">03</span><h2>Trust your first considered response</h2><p>Work steadily, but take enough time to inspect both alternatives.</p></article>
+      </div>
+      <div class="key-guide" aria-label="Keyboard controls">
+        <span><kbd>1</kbd> or <kbd>←</kbd> left</span>
+        <span><kbd>2</kbd> or <kbd>→</kbd> right</span>
+      </div>
+      <p class="notice" id="dataset-notice" role="status">Preparing trial set…</p>
+      <button class="button primary" id="begin-button" type="button" disabled>Begin comparisons</button>
+    </section>
+
+    <section class="screen trial-screen" id="screen-trial" aria-labelledby="trial-question">
+      <header class="trial-header">
+        <div>
+          <p class="eyebrow" id="criterion-label">Judgment criterion</p>
+          <h1 id="trial-question">Which composition feels more coherent?</h1>
+        </div>
+        <div class="progress-copy" aria-live="polite"><span id="progress-current">1</span> / <span id="progress-total">0</span></div>
+      </header>
+      <div class="progress-track" role="progressbar" aria-label="Study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-bar"></span></div>
+
+      <div class="stimulus-grid" id="stimulus-grid">
+        <button class="stimulus-choice" data-side="left" type="button" aria-label="Choose left composition">
+          <span class="choice-tag"><kbd>1</kbd> Left</span>
+          <span class="editorial-frame" id="left-stimulus"></span>
+        </button>
+        <button class="stimulus-choice" data-side="right" type="button" aria-label="Choose right composition">
+          <span class="choice-tag"><kbd>2</kbd> Right</span>
+          <span class="editorial-frame" id="right-stimulus"></span>
+        </button>
+      </div>
+      <p class="trial-hint" id="trial-hint">Choose the stronger match. The next comparison appears automatically.</p>
+      <button class="text-button trial-pause" id="pause-button" type="button">Take a break or withdraw</button>
+      <div class="live-region" id="live-region" aria-live="polite"></div>
+    </section>
+
+    <section class="screen" id="screen-complete" aria-labelledby="complete-title">
+      <p class="eyebrow">Session complete</p>
+      <h1 id="complete-title">Your comparisons are recorded.</h1>
+      <p class="lede compact" id="completion-copy">Keep a local copy until the research team confirms receipt.</p>
+      <div class="receipt" id="receipt"></div>
+      <div class="delivery-status" id="delivery-status" role="status">Preparing pseudonymous study record…</div>
+      <div class="button-row">
+        <button class="button primary" id="download-json" type="button">Download JSON research record</button>
+        <button class="button secondary" id="download-csv" type="button">Download CSV (inspection only)</button>
+      </div>
+      <button class="text-button" id="clear-session" type="button">Clear this session from the browser</button>
+    </section>
+  </main>
+
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <p class="eyebrow">Session paused</p>
+    <h2 id="pause-title">Take the time you need.</h2>
+    <p>The current comparison will restart when you continue, so break time is not included in its response time.</p>
+    <div class="button-row">
+      <button class="button primary" id="resume-trial" type="button">Continue study</button>
+      <button class="button secondary" id="withdraw-button" type="button">Withdraw and clear data</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <span>Judgment Geometry · Research prototype</span>
+    <span id="session-short"></span>
+  </footer>
+
+  <noscript>This study requires JavaScript to render controlled layouts and record comparisons.</noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>
