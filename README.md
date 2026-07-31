@@ -1419,7 +1419,8 @@ envelopes are not expected to be byte-identical across separate executions.
 │   │   ├── 05-strata-vs-coordinates.svg
 │   │   ├── 06-intervention-atlas.svg
 │   │   ├── 07-result-grammar.svg
-│   │   └── 08-study-interface.svg
+│   │   ├── 08-study-interface.svg
+│   │   └── 09-garment-geometry.png
 │   ├── analysis-plan.md                    statistical and benchmark analysis
 │   ├── data-dictionary.md                  canonical schemas and release tiers
 │   ├── ethics-and-irb.md                   review and prelaunch requirements
@@ -1522,6 +1523,186 @@ The architecture is intended to support other domains—fashion silhouettes,
 typography, product interfaces, museum labels, packaging, architecture, or data
 visualization—provided that the extension preserves the measurement contract.
 
+### Fashion example · register the stripes and bow
+
+The same discipline can begin with a garment. Before asking whether one version
+is preferred to another, register which visible structures could become
+controlled interventions. In this photograph, the alternating stripe field and
+the solid-black bow/train are separable geometric systems.
+
+<p align="center">
+  <img
+    src="docs/assets/09-garment-geometry.png"
+    width="100%"
+    alt="Fashion photograph annotated with stripe pitch, white duty cycle, right-loop box, loop reach, and train flare measurements"
+  />
+</p>
+
+<p align="center"><sub>FIGURE 09 · Image-space garment registration separates stripe rhythm from bow-and-train geometry; every value is an approximate 2-D projection.</sub></p>
+
+> **Measurement boundary**
+>
+> Raw-pixel estimates use the underlying source frame ($W\approx816$ px,
+> $H\approx1160$ px); Figure 09 is an annotated derivative exported at
+> $1054\times1492$ px. These are image-space estimates, not dressmaking
+> measurements. A single photograph has no known scale, depth, lens calibration,
+> or unobstructed flat pattern. Folds, pose, perspective, shadows, and occlusion
+> prevent a defensible conversion to inches, centimeters, circumference, or
+> fabric yardage. This figure is a registration example, not experimental
+> evidence or an aesthetic score.
+
+Use top-left image coordinates and normalize them before comparing another
+render:
+
+$$
+(u,v)=\left(\frac{x}{W},\frac{y}{H}\right),
+\qquad
+u,v\in[0,1].
+$$
+
+The visible garment occupies an approximate image-space envelope from
+$(0.36W,0.30H)$ to $(0.72W,0.95H)$. That box is only a locator; it is not a
+segmentation mask and its area is not the fabric area.
+
+#### The stripes are a sampled field
+
+Let $\gamma_k(s)=(x_k(s),y_k(s))$ trace the centerline of visible white stripe
+$k$, and let $\mathbf n_k(s)$ be its local normal. The apparent spacing between
+adjacent stripes is measured normal to the bands:
+
+$$
+p_k(s)
+=
+\left|
+\bigl(\gamma_{k+1}(s)-\gamma_k(s)\bigr)
+\cdot\mathbf n_k(s)
+\right|.
+$$
+
+Across the unobstructed portions of the gown, roughly $10$--$13$ white courses
+can be followed. The range is intentional: the bow, train, arms, and folds hide
+some courses, so the photograph does not reveal the garment's total physical
+stripe count. The visible samples give
+
+$$
+\boxed{
+\widetilde p
+=
+\operatorname{median}_{k,s}p_k(s)
+\approx 50\text{ px}
+\approx0.043H
+}
+$$
+
+with local values of roughly $40$--$60$ px. The change in apparent pitch down
+the skirt is evidence of projection and drape, not necessarily a change in the
+printed repeat.
+
+If $t_{w,k}(s)$ is the apparent thickness of white course $k$ at sample $s$, its
+white duty cycle is
+
+$$
+\boxed{
+D_w
+=
+\operatorname{median}_{k,s}\frac{t_{w,k}(s)}{p_k(s)}
+\approx0.36\text{--}0.40
+}
+$$
+
+so the striped textile reads as approximately $36$--$40\%$ white and
+$60$--$64\%$ black before the solid-black bow and train are included. The local
+stripe tangent
+
+$$
+\theta_k(s)=\operatorname{atan2}\!\left(y'_k(s),x'_k(s)\right)
+$$
+
+also makes the drape measurable: the upper bands remain close to horizontal,
+while lower bands bend around folds. One global stripe angle would erase that
+structure.
+
+#### The bow is an anchored vector; the train is a flare
+
+Treat the gathered bow center as anchor $q$ and the image-right loop tip as
+$r$. Their projected displacement is approximately
+
+$$
+\mathbf b=r-q\approx(130,55)\text{ px},
+$$
+
+which gives
+
+$$
+\boxed{
+\lVert\mathbf b\rVert_2
+=
+\sqrt{130^2+55^2}
+\approx141\text{ px}
+\approx0.17W,
+\qquad
+\angle\mathbf b
+\approx\tan^{-1}\!\left(\frac{55}{130}\right)
+\approx23^\circ
+}
+$$
+
+below the image horizontal. The annotated image-right loop box is about
+$0.16W\times0.09H$. These measurements describe projected asymmetry around the
+waist anchor; they do not identify the wearer's anatomical left or right.
+
+Approximate the long black train by a tapered envelope with top width
+$w_t\approx70$ px, hem width $w_h\approx190$ px, and projected height
+$h\approx650$ px. Its visible flare is
+
+$$
+\boxed{
+F_{\text{train}}
+=
+\frac{w_h}{w_t}
+\approx\frac{190}{70}
+\approx2.7
+}
+$$
+
+and the corresponding trapezoid proxy is
+
+$$
+A_{\text{proxy}}
+=
+\frac{w_t+w_h}{2}h
+\approx8.5\times10^4\text{ px}^2.
+$$
+
+That area includes gaps created by the curved silhouette, so it is a geometric
+envelope rather than a pixel segmentation of the fabric.
+
+Finally, for a garment mask $M$ and disjoint accepted black/white pixel sets
+$B$ and $Q$, where $B\cap Q=\varnothing$, define the shares among classified
+pixels:
+
+$$
+P_{\text{black}}
+=
+\frac{|M\cap B|}{|M\cap B|+|M\cap Q|},
+\qquad
+P_{\text{white}}=1-P_{\text{black}}.
+$$
+
+A conservative visual estimate among the classified pixels of the whole visible
+garment is
+$P_{\text{black}}\approx0.82$--$0.87$, summarized in the annotation as roughly
+$5:1$ black to white. This estimate is threshold-sensitive because satin
+highlights, crystals, deep folds, and shadows create ambiguous gray pixels.
+
+The registered quantities now suggest explicit fashion interventions: stripe
+pitch, stripe duty cycle, band curvature, bow-loop reach, right-loop scale, and
+train flare. A valid style face would change two of them independently while
+holding the garment identity, pose, material, view, and all other registered
+controls fixed.
+
+### Extension contract
+
 For a new intervention:
 
 1. add a normalized parameter to the typed schema;
@@ -1554,5 +1735,7 @@ Evaluator Shift. Version 0.1.0, 2026.
 ## License
 
 Code is released under the [MIT License](LICENSE). Stimulus photography is not
-bundled. Any future image, font, text, or brand assets must have documented
-provenance and compatible research-use rights.
+bundled. Figure 09 is an AI-annotated derivative of a user-supplied photograph,
+is not an experimental stimulus, and is excluded from the code license; reuse
+requires separate rights clearance. Any future image, font, text, or brand
+assets must have documented provenance and compatible research-use rights.
