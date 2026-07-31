@@ -1,82 +1,111 @@
+<a id="garment-geometry-hero"></a>
+
+<p align="center">
+  <img
+    src="docs/assets/00-garment-geometry.png"
+    width="760"
+    alt="Black-and-white gown annotated with approximate 2-D image measurements of stripe rhythm, bow direction, loop dimensions, and train flare; these are not tailoring dimensions"
+  />
+</p>
+
+<p align="center"><sub>THE IDEA IN ONE IMAGE · A stripe has rhythm. A bow has direction. A train has flare.</sub></p>
+
 # Judgment Geometry
 
 <p align="center">
-  <strong>COMPUTATIONAL AESTHETICS · DISCRETE GEOMETRY · HUMAN JUDGMENT</strong>
+  <strong>WHAT IF TASTE IS NOT A SCORE, BUT A SHAPE?</strong>
 </p>
 
 <p align="center">
-  <em>A computational experiment in what rankings erase.</em>
+  <em>A research project about what one-number rankings leave out.</em>
 </p>
+
+<a id="can-taste-be-reduced-to-a-number"></a>
+
+## The idea in 60 seconds
+
+Look at the dress again. Your eye does not see one number. It sees the beat of
+the stripes, the reach of the bow, the widening of the train, and the way all
+three work together.
+
+In the source photograph, the visible stripes repeat about every 50 pixels, the
+bow reaches roughly $17\%$ of the image width, and the train's visible envelope
+is about $2.7$ times wider at the hem than near the waist. These are measurements
+of the garment's 2-D projection in this picture—not the wearer, physical
+tailoring dimensions, or aesthetic preference. They set up the project's
+central question:
+
+> **What if visual judgments do not fit one score? Their directions and
+> strengths may contain a pattern that a ranking leaves out.**
+
+Many visual-ranking systems do something useful and simple: they place designs
+on a leaderboard from best to worst. Judgment Geometry asks what that
+leaderboard cannot show.
+
+**A leaderboard keeps the order. A map keeps the direction and strength of the
+comparisons. This project builds the map.**
+
+The current prototype tests editorial layouts. The dress shows how the same
+method could extend to fashion.
+
+### How the experiment works
+
+| Step | In plain language |
+|---|---|
+| **1 · Hold the content still** | Keep the same subject, words, image, and context. |
+| **2 · Make two isolated style changes** | Change one visual decision at a time—for example, margin and whitespace. |
+| **3 · Create four related versions** | Show neither change, each change alone, and both changes together. |
+| **4 · Ask simple side-by-side questions** | In the planned human study, people make repeated, randomized choices between two versions for one criterion. |
+| **5 · Close the loop** | Estimate the comparison strengths and test whether they balance around the four versions. |
+
+If the loop balances within uncertainty, one score may be enough for those four
+designs. If a repeatable imbalance remains beyond uncertainty, one score cannot
+fully represent those comparisons.
+
+That measured leftover is the heart of the project. Mathematicians call it
+**circulation**. Here, it is a test of what a ranking erases.
 
 <p align="center">
   <img
     src="docs/assets/01-score-vs-field.svg"
     width="100%"
-    alt="A scalar aesthetic ranking contrasted with a closed field of style judgments"
+    alt="A one-number leaderboard contrasted with a map that preserves the directions between design judgments"
   />
 </p>
 
-<p align="center"><sub>FIGURE 01 · A scalar order compresses artifacts; a judgment field preserves oriented relations.</sub></p>
+<p align="center"><sub>FIGURE 01 · A leaderboard keeps one order. A judgment map keeps the directions between designs.</sub></p>
+
+### A small translation guide
+
+| Plain language | Formal term used below |
+|---|---|
+| One-number ranking | Scalar score or utility $U$ |
+| One carefully isolated visual change | Controlled style transformation |
+| Repeated choices between two versions | Estimated pairwise judgment |
+| Four related versions connected in a circuit | Closed style loop |
+| The loop's measured remainder | Face circulation or discrete curl, $d\omega$ |
+
+> **Research status · software built, human result not claimed**
+>
+> The renderer, browser-study prototype, response pipeline, loop mathematics, and
+> synthetic demonstrations are implemented. The opening dress is a worked
+> fashion example; the current experimental renderer uses editorial layouts.
+> The checked-in human manifest contains isolated comparisons, not the complete
+> four-edge loops required for a human circulation estimate. Human recruitment
+> still requires ethics review, perceptibility testing, power analysis,
+> simulations showing that the method can recover known patterns, and a study
+> plan containing every comparison needed to close each loop.
+> **No human finding is claimed.**
 
 <p align="center">
   <strong>
+    <a href="#fashion-math">TRACE THE DRESS</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="#run-the-mathematical-proof-in-30-seconds">RUN THE LOOP</a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="docs/mathematical-framework.md">READ THE MATH</a>
-    &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="docs/protocol.md">OPEN THE PROTOCOL</a>
   </strong>
 </p>
-
-## Can taste be reduced to a number?
-
-Computer science is very good at ranking images.
-
-It can predict which cover wins, which interface converts, which photograph is
-preferred, and which design looks more polished. Nearly every system makes the
-same quiet assumption:
-
-$$
-\boxed{
-\text{there exists one scalar }U(x)\text{ that explains the judgments}
-}
-$$
-
-Judgment Geometry does not accept that assumption for free. It turns it into an
-experiment.
-
-The project renders the **same content** under controlled style transformations,
-asks people to judge the transitions, and measures whether those judgments can
-be integrated back into one consistent score.
-
-$$
-\boxed{
-\text{Does there exist }U:V\rightarrow\mathbb R
-\text{ such that }
-\omega(v,w)=U(w)-U(v)
-\text{ for every measured edge?}
-}
-$$
-
-If yes, taste is locally scoreable.
-
-If no, the choices contain reliable geometric structure that an aesthetic
-ranking must delete.
-
-| The object | The measurement | The test | The model target |
-|---|---|---|---|
-| Controlled style states | Repeated pairwise choices | Does every loop cancel? | Match the human 2-form |
-| Vertices and edges | Oriented choice log-odds | $d\omega=0$ or $d\omega\neq0$ | Right geometry, not only right winner |
-
-> **Research status**
->
-> The renderer, browser pilot, response pipeline, shift benchmark, validated
-> style-square core, potential projection, circulation metrics, and synthetic
-> demonstration are implemented. The checked-in human manifest still contains
-> isolated edges, so it cannot yet support a human circulation result.
-> **No human finding is claimed.** Recruitment remains blocked on ethics review,
-> perceptibility validation, model-recovery simulation, power analysis, and a
-> face-complete manifest.
 
 ## Act I · The score makes a promise
 
@@ -1412,6 +1441,7 @@ envelopes are not expected to be byte-identical across separate executions.
 │   └── trials.json                         frozen JSONL trial manifest
 ├── docs/
 │   ├── assets/                              editorial README figures
+│   │   ├── 00-garment-geometry.png
 │   │   ├── 01-score-vs-field.svg
 │   │   ├── 02-style-loop.svg
 │   │   ├── 03-curvature-matrix.svg
@@ -1419,8 +1449,7 @@ envelopes are not expected to be byte-identical across separate executions.
 │   │   ├── 05-strata-vs-coordinates.svg
 │   │   ├── 06-intervention-atlas.svg
 │   │   ├── 07-result-grammar.svg
-│   │   ├── 08-study-interface.svg
-│   │   └── 09-garment-geometry.png
+│   │   └── 08-study-interface.svg
 │   ├── analysis-plan.md                    statistical and benchmark analysis
 │   ├── data-dictionary.md                  canonical schemas and release tiers
 │   ├── ethics-and-irb.md                   review and prelaunch requirements
@@ -1523,32 +1552,31 @@ The architecture is intended to support other domains—fashion silhouettes,
 typography, product interfaces, museum labels, packaging, architecture, or data
 visualization—provided that the extension preserves the measurement contract.
 
+<a id="fashion-math"></a>
+
 ### Fashion example · register the stripes and bow
 
-The same discipline can begin with a garment. Before asking whether one version
-is preferred to another, register which visible structures could become
-controlled interventions. In this photograph, the alternating stripe field and
-the solid-black bow/train are separable geometric systems.
+The [opening garment plate](#garment-geometry-hero) is a worked registration
+example. Before asking whether one version is preferred to another, it separates
+two visible systems that could become controlled interventions: the alternating
+stripe field and the solid-black bow/train.
 
-<p align="center">
-  <img
-    src="docs/assets/09-garment-geometry.png"
-    width="100%"
-    alt="Fashion photograph annotated with stripe pitch, white duty cycle, right-loop box, loop reach, and train flare measurements"
-  />
-</p>
-
-<p align="center"><sub>FIGURE 09 · Image-space garment registration separates stripe rhythm from bow-and-train geometry; every value is an approximate 2-D projection.</sub></p>
+| Visible detail | Plain-language reading |
+|---|---|
+| **Stripes** | About $10$--$13$ white bands are visible, repeating roughly every $50$ source-image pixels. |
+| **Bow** | The image-right loop reaches about $17\%$ of the frame width at an angle near $23^\circ$. |
+| **Train** | Its visible envelope is about $2.7$ times wider at the hem than near the waist. |
+| **Color balance** | Classified garment pixels are approximately $5:1$ black to white. |
 
 > **Measurement boundary**
 >
 > Raw-pixel estimates use the underlying source frame ($W\approx816$ px,
-> $H\approx1160$ px); Figure 09 is an annotated derivative exported at
+> $H\approx1160$ px); the opening hero is an annotated derivative exported at
 > $1054\times1492$ px. These are image-space estimates, not dressmaking
 > measurements. A single photograph has no known scale, depth, lens calibration,
 > or unobstructed flat pattern. Folds, pose, perspective, shadows, and occlusion
 > prevent a defensible conversion to inches, centimeters, circumference, or
-> fabric yardage. This figure is a registration example, not experimental
+> fabric yardage. This plate is a registration example, not experimental
 > evidence or an aesthetic score.
 
 Use top-left image coordinates and normalize them before comparing another
@@ -1735,7 +1763,8 @@ Evaluator Shift. Version 0.1.0, 2026.
 ## License
 
 Code is released under the [MIT License](LICENSE). Stimulus photography is not
-bundled. Figure 09 is an AI-annotated derivative of a user-supplied photograph,
-is not an experimental stimulus, and is excluded from the code license; reuse
-requires separate rights clearance. Any future image, font, text, or brand
-assets must have documented provenance and compatible research-use rights.
+bundled. The opening hero is an AI-annotated derivative of a user-supplied
+photograph, is not an experimental stimulus, and is excluded from the code
+license; reuse requires separate rights clearance. Any future image, font, text,
+or brand assets must have documented provenance and compatible research-use
+rights.
