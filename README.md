@@ -25,8 +25,69 @@ question:
 > not begin without the required ethics determination, power analysis, and
 > perceptibility pilot.
 
+## New research layer: Does taste admit a potential?
+
+The existing intervention benchmark asks how judgment changes along individual
+style directions. The added geometry layer asks a harder question:
+
+> Can one scalar score reproduce a person's judgments around a closed loop of
+> controlled style changes?
+
+For two compatible renderer transformations \(T_i\) and \(T_j\), construct the
+complete four-state face
+
+\[
+x,\qquad T_ix,\qquad T_jx,\qquad T_iT_jx=T_jT_ix.
+\]
+
+For evaluator \(e\), criterion \(q\), and fixed context \(c\), attach oriented
+choice log-odds to each edge:
+
+\[
+\omega_{e,q,c}(v,w)=\operatorname{logit}P_e(w\succ v\mid q,c).
+\]
+
+If those judgments come from one endpoint score \(U\), every face must cancel:
+
+\[
+\begin{aligned}
+F_{ij}(x)
+=\;&\omega(x,T_ix)
++\omega(T_ix,T_iT_jx)\\
+&-\omega(T_jx,T_iT_jx)
+-\omega(x,T_jx)
+=0.
+\end{aligned}
+\]
+
+A reliable nonzero \(F\) is a local **integrability defect**: no one-number
+Bradley–Terry ranking can represent all four choices on that style face. The
+public translation is **Can taste actually be scored?**
+
+This is an additive research layer. It does not replace the renderer, browser
+study, response pipeline, shift benchmark, or single-edge intervention
+profiles. Those components become the infrastructure for a later face-complete
+human experiment. The checked-in human manifest still contains isolated
+comparisons and therefore cannot yet support a circulation claim.
+
+The detailed math, statistical design, plain-language translation, falsifiers,
+and experiment specification are in
+[docs/mathematical-framework.md](docs/mathematical-framework.md). The scoped
+literature boundary is in
+[docs/novelty-boundary.md](docs/novelty-boundary.md).
+
+Run the dependency-free integrable-versus-non-integrable demonstration:
+
+    make curvature-demo
+
+The command writes results/curvature_demo.json. The report contains the
+validated square, both oriented edge fields, every face circulation, the
+least-squares scalar-potential projection, residual energies, and executable
+checks that distinguish the two cases.
+
 ## Contents
 
+- [New research layer](#new-research-layer-does-taste-admit-a-potential)
 - [The CS idea](#the-cs-idea)
 - [What is new—and what is not](#what-is-newand-what-is-not)
 - [Implemented system at a glance](#implemented-system-at-a-glance)
@@ -125,6 +186,22 @@ That separates ordinary prediction from mechanism-sensitive evaluation.
 
 ## What is new—and what is not
 
+For the added geometry layer, the provisional contribution is a controlled
+visual-style complex whose square cells come from renderer-verified style
+transformations; repeated evaluator- and criterion-specific edge estimates;
+uncertainty-aware tests of \(F=d\omega=0\); and human–model 2-form alignment on
+held-out content and style faces.
+
+The individual ingredients are prior work. Pairwise ranking as an edge flow,
+Hodge decomposition, annotator-specific cyclic preference, context-dependent
+choice, factorial visual experiments, personalized aesthetics, and cubical
+state complexes are not inventions of this project. The contribution must be
+the experimental assembly, estimator, and evaluation target. See the
+[novelty boundary](docs/novelty-boundary.md) for direct collisions and wording
+rules.
+
+The original single-edge pilot has its own narrower benchmark contribution:
+
 The proposed benchmark contribution—if every element is retained in a completed
 human study—is the conjunction of:
 
@@ -150,6 +227,11 @@ claim-removal rules are documented in
 
 | Component | Current status |
 |---|---|
+| Style-complex schemas and square compiler | Implemented synthetic core |
+| Face circulation and judgment 2-form comparison | Implemented synthetic core |
+| Dependency-free scalar-potential projection | Implemented synthetic core |
+| Face-complete human trial manifest | Not implemented; current manifest contains isolated edges |
+| Hierarchical human circulation estimator | Specified, not implemented |
 | Typed schemas and single-parameter trial compiler | Implemented |
 | Shared browser rendering contract | Implemented; control-signature audited |
 | Local forced-choice interface | Implemented research prototype |
@@ -695,6 +777,7 @@ envelopes are not expected to be byte-identical across separate executions.
 │   ├── analysis-plan.md                    statistical and benchmark analysis
 │   ├── data-dictionary.md                  canonical schemas and release tiers
 │   ├── ethics-and-irb.md                   review and prelaunch requirements
+│   ├── mathematical-framework.md           style 1-forms and integrability test
 │   ├── novelty-boundary.md                 scoped literature and claim limits
 │   ├── preregistration.md                  confirmatory hypotheses and rules
 │   └── protocol.md                         complete experimental protocol
@@ -707,11 +790,13 @@ envelopes are not expected to be byte-identical across separate executions.
 │   ├── analyze_responses.py                strict response normalizer
 │   ├── audit_web_stimuli.js                template-aware render audit
 │   ├── generate_trials.py                  manifest compiler
+│   ├── run_curvature_demo.py               exact-versus-cyclic field demo
 │   ├── run_synthetic_benchmark.py          reproducible benchmark entry point
 │   ├── study_server.py                     supervised local response server
 │   └── test_web_logic.js                   browser-state regression suite
 ├── src/judgment_geometry/
 │   ├── benchmark.py                        benchmark orchestration
+│   ├── complex.py                          style cells, circulation, potential fit
 │   ├── interventions.py                    symmetric trial construction
 │   ├── io.py                               atomic JSON/JSONL I/O
 │   ├── layouts.py                          deterministic layout/context creation

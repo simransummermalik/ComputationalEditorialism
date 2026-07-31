@@ -1,4 +1,4 @@
-.PHONY: generate audit demo test serve analyze
+.PHONY: generate audit demo curvature-demo test serve analyze
 
 PYTHON ?= python3
 NODE ?= node
@@ -22,6 +22,9 @@ audit:
 
 demo:
 	$(PYTHON) scripts/run_synthetic_benchmark.py --seed $(SEED) --output results/synthetic_benchmark.json --run-manifest results/synthetic_benchmark_run_manifest.json
+
+curvature-demo:
+	$(PYTHON) scripts/run_curvature_demo.py --seed $(SEED) --output results/curvature_demo.json
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
