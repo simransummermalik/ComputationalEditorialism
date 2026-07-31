@@ -36,11 +36,11 @@ It can predict which cover wins, which interface converts, which photograph is
 preferred, and which design looks more polished. Nearly every system makes the
 same quiet assumption:
 
-\[
+$$
 \boxed{
 \text{there exists one scalar }U(x)\text{ that explains the judgments}
 }
-\]
+$$
 
 Judgment Geometry does not accept that assumption for free. It turns it into an
 experiment.
@@ -49,14 +49,14 @@ The project renders the **same content** under controlled style transformations,
 asks people to judge the transitions, and measures whether those judgments can
 be integrated back into one consistent score.
 
-\[
+$$
 \boxed{
 \text{Does there exist }U:V\rightarrow\mathbb R
 \text{ such that }
 \omega(v,w)=U(w)-U(v)
 \text{ for every measured edge?}
 }
-\]
+$$
 
 If yes, taste is locally scoreable.
 
@@ -66,7 +66,7 @@ ranking must delete.
 | The object | The measurement | The test | The model target |
 |---|---|---|---|
 | Controlled style states | Repeated pairwise choices | Does every loop cancel? | Match the human 2-form |
-| Vertices and edges | Oriented choice log-odds | \(d\omega=0\) or \(d\omega\neq0\) | Right geometry, not only right winner |
+| Vertices and edges | Oriented choice log-odds | $d\omega=0$ or $d\omega\neq0$ | Right geometry, not only right winner |
 
 > **Research status**
 >
@@ -97,7 +97,7 @@ The first act builds a space where that promise can be tested.
 Fix the words, imagery, template, and content identity. Let only registered
 style controls move:
 
-\[
+$$
 x=R(b,\boldsymbol\theta,c),
 \qquad
 \boldsymbol\theta
@@ -106,14 +106,14 @@ x=R(b,\boldsymbol\theta,c),
 \theta_{\text{density}},
 \theta_{\text{type}},
 \ldots).
-\]
+$$
 
 Here:
 
-- \(b\) is the fixed content package;
-- \(\boldsymbol\theta\) is the vector of controllable style coordinates;
-- \(c\) is the fixed presentation context;
-- \(R\) is the deterministic renderer.
+- $b$ is the fixed content package;
+- $\boldsymbol\theta$ is the vector of controllable style coordinates;
+- $c$ is the fixed presentation context;
+- $R$ is the deterministic renderer.
 
 The point is not to generate another image. The point is to create a measured
 neighborhood around the same artifact.
@@ -128,23 +128,23 @@ neighborhood around the same artifact.
 
 Choose two compatible transformations:
 
-\[
+$$
 T_i=\text{change margin},
 \qquad
 T_j=\text{change whitespace}.
-\]
+$$
 
 Apply each move alone and together:
 
-\[
+$$
 x,\qquad T_ix,\qquad T_jx,\qquad T_iT_jx.
-\]
+$$
 
 The two edit orders must reach the same registered terminal state:
 
-\[
+$$
 T_iT_jx=T_jT_ix.
-\]
+$$
 
 That equality creates a real square in the experimental object—not a metaphor,
 not a mood board, and not four unrelated images.
@@ -161,10 +161,10 @@ not a mood board, and not four unrelated images.
 
 | Corner | Renderer state | Plain-language reading |
 |---|---|---|
-| \(x\) | Neither transformation | The starting design |
-| \(T_ix\) | Style move \(i\) only | Change one formal decision |
-| \(T_jx\) | Style move \(j\) only | Change the other decision |
-| \(T_iT_jx\) | Both moves | Combine them without changing content |
+| $x$ | Neither transformation | The starting design |
+| $T_ix$ | Style move $i$ only | Change one formal decision |
+| $T_jx$ | Style move $j$ only | Change the other decision |
+| $T_iT_jx$ | Both moves | Combine them without changing content |
 
 The four states are vertices. A one-variable comparison is an edge. Their
 closed boundary is a **style face**.
@@ -183,23 +183,23 @@ close.
 
 ### 03 · Put human judgment on the edges
 
-For evaluator \(e\), criterion \(q\), and fixed context \(c\), define the
-oriented judgment on an edge \(v\rightarrow w\):
+For evaluator $e$, criterion $q$, and fixed context $c$, define the
+oriented judgment on an edge $v\rightarrow w$:
 
-\[
+$$
 \boxed{
 \omega_{e,q,c}(v,w)
 =
 \operatorname{logit}
 P_e(w\succ v\mid q,c)
 }
-\]
+$$
 
 Reversing an edge reverses its sign:
 
-\[
+$$
 \omega(w,v)=-\omega(v,w).
-\]
+$$
 
 This object is a discrete 1-form, or 1-cochain. The phrase sounds abstract; the
 measurement is concrete.
@@ -208,12 +208,12 @@ measurement is concrete.
 |---|---|
 | Vertex | One renderer-complete version of the same content |
 | Oriented edge | One registered low-to-high style comparison |
-| \(\omega(v,w)\) | How strongly the head defeats the tail on the log-odds scale |
-| Stratum \(s=(e,q,c)\) | One person, one question, one context |
+| $\omega(v,w)$ | How strongly the head defeats the tail on the log-odds scale |
+| Stratum $s=(e,q,c)$ | One person, one question, one context |
 
 One click is not an individual probability. The human experiment therefore
 needs repeats, side randomization, hierarchical estimation, and uncertainty
-propagation before \(\omega\) can be treated as measured.
+propagation before $\omega$ can be treated as measured.
 
 > **Translation**
 >
@@ -226,13 +226,13 @@ propagation before \(\omega\) can be treated as measured.
 
 Orient the face
 
-\[
+$$
 x\rightarrow T_ix\rightarrow T_iT_jx\rightarrow T_jx\rightarrow x.
-\]
+$$
 
 Now sum the four measured edge effects with their boundary signs:
 
-\[
+$$
 \boxed{
 \begin{aligned}
 F_{ij,e,q,c}(x)
@@ -243,23 +243,23 @@ F_{ij,e,q,c}(x)
 -\omega(x,T_jx).
 \end{aligned}
 }
-\]
+$$
 
 This is the face circulation, discrete curl, or judgment 2-form:
 
-\[
+$$
 F=d\omega.
-\]
+$$
 
 If one scalar utility explains every edge,
 
-\[
+$$
 \omega(v,w)=U(w)-U(v),
-\]
+$$
 
 then the loop telescopes:
 
-\[
+$$
 \begin{aligned}
 \oint_{\partial f}\omega
 =\;&
@@ -269,38 +269,38 @@ then the loop telescopes:
 &-[U(T_jx)-U(x)]\\
 =\;&0.
 \end{aligned}
-\]
+$$
 
 The experiment therefore has two interpretable outcomes:
 
 | Result | Mathematical reading | Human translation |
 |---|---|---|
-| \(F\approx0\) within uncertainty | The field is locally integrable | One score can explain this style neighborhood |
-| \(F\neq0\) reliably | No endpoint-only scalar potential fits all four edges | The ranking throws away a structured loop |
+| $F\approx0$ within uncertainty | The field is locally integrable | One score can explain this style neighborhood |
+| $F\neq0$ reliably | No endpoint-only scalar potential fits all four edges | The ranking throws away a structured loop |
 
 #### The result reviewers will try to confuse
 
 A scalar utility can be nonlinear and contain a large mixed interaction:
 
-\[
+$$
 U(\theta_i,\theta_j)
 =
 \alpha\theta_i+\beta\theta_j
 +\gamma\theta_i\theta_j
 +\eta\theta_i^2\theta_j.
-\]
+$$
 
 Its mixed finite difference may be nonzero:
 
-\[
+$$
 \Delta_i\Delta_jU\neq0,
-\]
+$$
 
 while its gradient still satisfies:
 
-\[
+$$
 d(dU)=0.
-\]
+$$
 
 So ordinary factorial interaction is **not** circulation. Judgment Geometry
 tests scalar representability itself, not whether two design variables merely
@@ -323,35 +323,35 @@ which mathematical representation failed.
 
 ### 05 · Make “geometry” literal
 
-Let \(B_1\) be the vertex–edge incidence matrix and \(B_2\) the edge–face
+Let $B_1$ be the vertex–edge incidence matrix and $B_2$ the edge–face
 incidence matrix. A valid cell complex satisfies:
 
-\[
+$$
 \boxed{B_1B_2=0}
 \qquad
 \text{—the boundary of a boundary is empty.}
-\]
+$$
 
 The discrete operators are:
 
-\[
+$$
 d_0U=B_1^\top U,
 \qquad
 d_1\omega=B_2^\top\omega.
-\]
+$$
 
 Therefore:
 
-\[
+$$
 d_1d_0U
 =
 B_2^\top B_1^\top U
 =0.
-\]
+$$
 
 For a noisy empirical edge field, fit the best scalar explanation:
 
-\[
+$$
 U^*
 =
 \arg\min_{\mathbf1^\top U=0}
@@ -360,27 +360,27 @@ w_a
 \left[
 \widehat\omega_a-(B_1^\top U)_a
 \right]^2.
-\]
+$$
 
 Then:
 
-\[
+$$
 \widehat\omega
 =
 \underbrace{B_1^\top U^*}_{\text{scoreable}}
 +
 \underbrace{r}_{\text{what the score cannot represent}}.
-\]
+$$
 
 A compact integrability diagnostic is:
 
-\[
+$$
 \rho_{\mathrm{potential}}
 =
 1-
 \frac{\lVert r\rVert_W^2}
 {\lVert\widehat\omega\rVert_W^2}.
-\]
+$$
 
 This projection is implemented without third-party dependencies.
 
@@ -388,11 +388,11 @@ This projection is implemented without third-party dependencies.
 
 ### 06 · Expand one loop into a judgment 2-form matrix
 
-With \(d\) registered style directions, every direction pair contributes one
-oriented face value. Arrange the \(\binom d2\) values into a skew-symmetric
+With $d$ registered style directions, every direction pair contributes one
+oriented face value. Arrange the $\binom d2$ values into a skew-symmetric
 matrix:
 
-\[
+$$
 \boxed{
 \mathbf F(x)_{ij}=F_{ij}(x),
 \qquad
@@ -400,7 +400,7 @@ matrix:
 \qquad
 \mathbf F(x)_{ii}=0
 }
-\]
+$$
 
 <p align="center">
   <img
@@ -423,9 +423,9 @@ The matrix asks:
 
 Its Frobenius norm
 
-\[
+$$
 \lVert\mathbf F(x)\rVert_F
-\]
+$$
 
 summarizes local non-integrability, but the full matrix is the real object.
 Collapsing the matrix immediately into one number would repeat the original
@@ -434,18 +434,18 @@ mistake.
 A future transfer model can enforce antisymmetry with an exterior
 factorization:
 
-\[
+$$
 \mathbf F_s(x)
 \approx
 \sum_{\ell=1}^{r}
 a_{\ell,s}(x)\wedge b_{\ell,s}(x),
-\]
+$$
 
-\[
+$$
 (a\wedge b)_{ij}
 =
 a_i b_j-a_j b_i.
-\]
+$$
 
 Translated: many observed loops may be mixtures of a few recurring
 two-dimensional tensions in style space.
@@ -478,7 +478,7 @@ judgment structures.
 
 For the same held-out faces, compare the human and model 2-forms:
 
-\[
+$$
 \operatorname{align}_{2}
 =
 \operatorname{corr}
@@ -486,7 +486,7 @@ For the same held-out faces, compare the human and model 2-forms:
 \widehat{\mathbf F}^{\,\mathrm H},
 \widehat{\mathbf F}^{\,\mathrm M}
 \right).
-\]
+$$
 
 The benchmark reports both levels:
 
@@ -497,7 +497,7 @@ The benchmark reports both levels:
 
 The central computational failure case is:
 
-\[
+$$
 \boxed{
 \text{high choice accuracy}
 \quad+\quad
@@ -505,7 +505,7 @@ The central computational failure case is:
 \quad=\quad
 \text{right answers, wrong geometry}
 }
-\]
+$$
 
 ---
 
@@ -524,7 +524,7 @@ transformations.
 | The two edits may not commute | Renderer-state and render-equivalence audit |
 | A style move may be imperceptible | Separate perceptibility preflight |
 | Many faces create false discoveries | Registered hierarchy or multiplicity correction |
-| Noise alone produces nonzero \(F\) | Parametric scalar-null simulation |
+| Noise alone produces nonzero $F$ | Parametric scalar-null simulation |
 
 The scalar null is allowed to win. If reliable circulation is absent, the
 correct conclusion is that the tested style neighborhood is well represented by
@@ -541,8 +541,8 @@ It can end in three scientifically useful places:
 
 | Ending | Evidence | Meaning |
 |---|---|---|
-| **The score survives** | Reliable faces satisfy \(F\approx0\) | Scalar ranking is adequate in the tested neighborhood |
-| **The score breaks locally** | Specific faces replicate with \(F\neq0\) | Scalar representability fails for named style-direction pairs |
+| **The score survives** | Reliable faces satisfy $F\approx0$ | Scalar ranking is adequate in the tested neighborhood |
+| **The score breaks locally** | Specific faces replicate with $F\neq0$ | Scalar representability fails for named style-direction pairs |
 | **The model gets the geometry wrong** | Edge accuracy is high but 2-form alignment is low | Prediction hid a representational mismatch |
 
 The breakthrough is not the word “curvature.” It is an experiment capable of
@@ -556,7 +556,7 @@ distinguishing these endings.
 |---|---|---|
 | Validated style vertices, edges, and faces | **Implemented** | Claimed squares have closed, correctly oriented boundaries |
 | Renderer-controlled square compiler | **Implemented** | Two declared style coordinates generate all four corners |
-| Face circulation \(F=d\omega\) | **Implemented** | Exact signed loop sums are computable |
+| Face circulation $F=d\omega$ | **Implemented** | Exact signed loop sums are computable |
 | Weighted scalar-potential projection | **Implemented** | Scoreable and residual edge energy can be separated |
 | Human–model 2-form alignment | **Implemented** | Two face fields can be compared beyond accuracy |
 | Integrable/non-integrable executable proof | **Implemented** | Mixed utility interaction is separated from circulation |
@@ -579,30 +579,30 @@ The generated report compares two fields on the same controlled square.
 
 ### Case A · nonlinear but integrable
 
-\[
+$$
 U(x,y)=1.25x-0.75y+2.40xy+0.80x^2y.
-\]
+$$
 
 The executable reference run returns:
 
 | Quantity | Value |
 |---|---:|
-| Scalar-utility mixed difference | \(0.1857818071\) |
-| Face circulation | \(0.0\) |
-| Potential residual energy | \(0.0\) |
+| Scalar-utility mixed difference | $0.1857818071$ |
+| Face circulation | $0.0$ |
+| Potential residual energy | $0.0$ |
 
 The interaction is real. The circulation is still zero because the field comes
 from a scalar.
 
 ### Case B · deliberately non-integrable
 
-Perturb one oriented edge logit by \(0.5\). The reference run returns:
+Perturb one oriented edge logit by $0.5$. The reference run returns:
 
 | Quantity | Value |
 |---|---:|
-| Face circulation | \(0.5\) |
-| Potential residual energy | \(0.0625\) |
-| Potential residual fraction | \(0.0533483986\) |
+| Face circulation | $0.5$ |
+| Potential residual energy | $0.0625$ |
+| Potential residual fraction | $0.0533483986$ |
 
 No scalar assignment to the four vertices can reproduce every perturbed edge.
 
@@ -649,26 +649,26 @@ table, and falsifiers live in
 
 Most computational-aesthetics systems learn a mapping of the form
 
-\[
+$$
 f(x) \rightarrow \text{aesthetic score}.
-\]
+$$
 
 That formulation collapses the evaluator, the question, and the viewing context
 into one target. Judgment Geometry changes the computational object. It asks for
 the response to a registered intervention:
 
-\[
+$$
 f(x, e, q, c, k) \rightarrow
 \text{change in judgment under intervention } k,
-\]
+$$
 
 where:
 
-- \(x\) is a fixed base artifact;
-- \(e\) is an evaluator;
-- \(q\) is the criterion being asked, such as `beautiful` or `timeless`;
-- \(c\) is the presentation context;
-- \(k\) is a controlled layout or context intervention.
+- $x$ is a fixed base artifact;
+- $e$ is an evaluator;
+- $q$ is the criterion being asked, such as `beautiful` or `timeless`;
+- $c$ is the presentation context;
+- $k$ is a controlled layout or context intervention.
 
 <p align="center">
   <img
@@ -686,42 +686,42 @@ where:
 
 Let a deterministic renderer produce an artifact
 
-\[
+$$
 x = R(b, \boldsymbol\theta, \boldsymbol\gamma_c),
-\]
+$$
 
-where \(b\) fixes the content and template, \(\boldsymbol\theta\) contains layout
-parameters, and \(\boldsymbol\gamma_c\) contains presentation-context parameters.
-For parameter direction \(v_k\), the trial compiler constructs a symmetric pair:
+where $b$ fixes the content and template, $\boldsymbol\theta$ contains layout
+parameters, and $\boldsymbol\gamma_c$ contains presentation-context parameters.
+For parameter direction $v_k$, the trial compiler constructs a symmetric pair:
 
-\[
+$$
 x^-_{b,k}=R(b,\boldsymbol\theta-\delta v_k,\boldsymbol\gamma_c),
 \qquad
 x^+_{b,k}=R(b,\boldsymbol\theta+\delta v_k,\boldsymbol\gamma_c).
-\]
+$$
 
 Only one registered parameter differs. Near the boundary of the normalized
 parameter range, the compiler reduces both sides equally instead of clipping one
 side and breaking symmetry.
 
-For evaluator \(e\), criterion \(q\), and context \(c\), define the finite
+For evaluator $e$, criterion $q$, and context $c$, define the finite
 response effect
 
-\[
+$$
 \Delta_{e,k,q,c}
 =
 \mathbb E_b\left[
 2P_e\!\left(Y=\operatorname{high}(x^-_{b,k},x^+_{b,k})\mid q,c\right)-1
 \right].
-\]
+$$
 
 The vector
 
-\[
+$$
 \mathbf r_{e,q,c}
 =
 (\Delta_{e,1,q,c},\ldots,\Delta_{e,K,q,c})
-\]
+$$
 
 is an **intervention-response profile**. “Geometry” refers to measurable
 relations among these vectors: direction, angle, agreement, reliability, and
@@ -843,11 +843,11 @@ For the closed-face geometry experiment, the eight layout parameters are
 candidate **style directions**. Evaluator, criterion, and fixed presentation
 context index the judgment field measured on those faces:
 
-\[
+$$
 \underbrace{(\theta_i,\theta_j)}_{\text{style-face coordinates}}
 \qquad\text{versus}\qquad
 \underbrace{(e,q,c)}_{\text{field stratum}}.
-\]
+$$
 
 The original pilot can also manipulate context cues as isolated interventions.
 They do not become style-cube axes merely because they are numeric. Any future
@@ -892,21 +892,21 @@ analysis.
 
 One assignment arm covers every registered cell once:
 
-\[
+$$
 3\text{ criteria}
 \times 3\text{ contexts}
 \times 12\text{ interventions}
 =108\text{ logical comparisons}.
-\]
+$$
 
 Every logical comparison receives a second presentation with high and low sides
 reversed. Therefore:
 
-\[
+$$
 108\times 2=216\text{ records per arm},
 \qquad
 216\times 6=1{,}296\text{ records total}.
-\]
+$$
 
 The balance compiler also checks that:
 
@@ -1176,14 +1176,14 @@ represented by the left-minus-right feature difference.
 
 The pooled Bradley–Terry baseline estimates
 
-\[
+$$
 P(Y=\text{left})
 =
 \sigma\!\left(
 \mathbf w^\top
 [\phi(x_L,q,c)-\phi(x_R,q,c)]
 \right).
-\]
+$$
 
 It is fitted with dependency-free gradient descent and L2 regularization.
 
@@ -1240,9 +1240,9 @@ single-edge metric table alone:
 
 | Unit | Object | Required evaluation |
 |---|---|---|
-| Potential projection | \(U^*\) and residual \(r\) | Gradient/residual energy, calibration, null recovery |
-| Face | \(F=d\omega\) | Uncertainty interval, circulation error, reliable-face sign agreement |
-| Field | \(\mathbf F^{\mathrm H}\) versus \(\mathbf F^{\mathrm M}\) | 2-form cosine/correlation, scale error, reliability ceiling |
+| Potential projection | $U^*$ and residual $r$ | Gradient/residual energy, calibration, null recovery |
+| Face | $F=d\omega$ | Uncertainty interval, circulation error, reliable-face sign agreement |
+| Field | $\mathbf F^{\mathrm H}$ versus $\mathbf F^{\mathrm M}$ | 2-form cosine/correlation, scale error, reliability ceiling |
 | Transfer | Held-out content or direction pair | Face-complete generalization without linked-edge leakage |
 
 > **Pooling can manufacture geometry.** Population logits can circulate even
